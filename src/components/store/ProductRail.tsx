@@ -1,0 +1,46 @@
+import { Link } from "@tanstack/react-router";
+import { ChevronLeft } from "lucide-react";
+import type { Product } from "@/data/catalog";
+import { ProductCard } from "./ProductCard";
+
+type Props = {
+  title: string;
+  subtitle?: string;
+  items: Product[];
+  categorySlug?: string;
+  accent?: "brand" | "orange" | "emerald";
+};
+
+export function ProductRail({ title, subtitle, items, categorySlug, accent = "brand" }: Props) {
+  if (items.length === 0) return null;
+  const bar = accent === "orange" ? "bg-orange" : accent === "emerald" ? "bg-emerald" : "bg-brand";
+
+  return (
+    <section className="py-6">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className={`h-7 w-1.5 shrink-0 rounded-full ${bar}`} aria-hidden />
+          <div className="min-w-0">
+            <h2 className="truncate text-lg font-extrabold sm:text-xl">{title}</h2>
+            {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
+          </div>
+        </div>
+        {categorySlug && (
+          <Link
+            to="/category/$slug"
+            params={{ slug: categorySlug }}
+            className="flex shrink-0 items-center gap-1 text-xs font-bold text-brand hover:underline"
+          >
+            مشاهده همه
+            <ChevronLeft className="size-4" />
+          </Link>
+        )}
+      </div>
+      <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+        {items.map((p) => (
+          <ProductCard key={p.slug} product={p} className="w-40 shrink-0 snap-start sm:w-52" />
+        ))}
+      </div>
+    </section>
+  );
+}
