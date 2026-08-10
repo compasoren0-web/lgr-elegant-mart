@@ -1,24 +1,146 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, Timer } from "lucide-react";
+import {
+  bestSellers,
+  categories,
+  featured,
+  flashSales,
+  newArrivals,
+  posts,
+  products,
+} from "@/data/catalog";
+import { HeroSlider } from "@/components/store/HeroSlider";
+import { ProductRail } from "@/components/store/ProductRail";
+import { ProductCard } from "@/components/store/ProductCard";
+import { useStore } from "@/lib/store";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "الجی گروپ | خرید لوازم خانگی، کالای خواب و مواد غذایی";
+const description =
+  "فروشگاه اینترنتی الجی گروپ؛ خرید تلویزیون، یخچال، لباسشویی، تشک و کالای خواب، برنج و روغن، پلاستیک، لوازم‌التحریر و پوشاک با تضمین اصالت و ارسال سریع.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "LGR Group",
+          url: "https://LGRGroup.ir",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://LGRGroup.ir/search?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
+        }),
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { recent } = useStore();
+  const recentItems = products.filter((p) => recent.includes(p.slug));
+  const recommended = [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="mx-auto max-w-7xl px-4 py-4">
+      <HeroSlider />
+
+      <section className="py-6">
+        <h2 className="mb-4 text-lg font-extrabold sm:text-xl">خرید بر اساس دسته‌بندی</h2>
+        <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+          {categories.map((c) => (
+            <Link
+              key={c.slug}
+              to="/category/$slug"
+              params={{ slug: c.slug }}
+              className="group w-28 shrink-0 rounded-2xl border border-border bg-card p-3 text-center transition-all hover:-translate-y-0.5 hover:border-brand sm:w-auto"
+            >
+              <span className="mx-auto block size-16 overflow-hidden rounded-full ring-2 ring-brand-soft sm:size-20">
+                <img src={c.image} alt={c.title} loading="lazy" className="size-full object-cover" />
+              </span>
+              <p className="mt-2 text-xs font-bold group-hover:text-brand sm:text-sm">{c.title}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="overflow-hidden rounded-3xl gradient-warm p-4 sm:p-6">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2 text-orange-foreground">
+            <Timer className="size-5 shrink-0" />
+            <h2 className="truncate text-lg font-black sm:text-xl">فروش شگفت‌انگیز</h2>
+          </div>
+          <span className="num shrink-0 rounded-full bg-card/90 px-3 py-1 text-xs font-bold text-orange">
+            تا پایان امروز
+          </span>
+        </div>
+        <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
+          {flashSales.map((p) => (
+            <ProductCard key={p.slug} product={p} className="w-40 shrink-0 sm:w-48" />
+          ))}
+        </div>
+      </section>
+
+      <ProductRail title="پیشنهاد ویژه الجی گروپ" subtitle="منتخب کارشناسان ما" items={featured} />
+
+      <section className="grid gap-3 py-4 sm:grid-cols-3">
+        {categories.slice(0, 3).map((c, i) => (
+          <Link
+            key={c.slug}
+            to="/category/$slug"
+            params={{ slug: c.slug }}
+            className="relative h-32 overflow-hidden rounded-2xl"
+          >
+            <img src={c.image} alt={c.title} loading="lazy" className="size-full object-cover" />
+            <div className="absolute inset-0 bg-linear-to-l from-brand-deep/90 to-transparent" />
+            <div className="absolute inset-0 flex flex-col justify-center gap-1 px-4">
+              <p className="text-base font-extrabold text-primary-foreground">{c.title}</p>
+              <p className="text-[11px] text-primary-foreground/80">
+                {i === 0 ? "تا ۳۰٪ تخفیف" : i === 1 ? "خواب بی‌نقص" : "قیمت عمده"}
+              </p>
+              <span className="mt-1 flex items-center gap-1 text-[11px] font-bold text-orange">
+                مشاهده <ArrowLeft className="size-3" />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      <ProductRail title="پرفروش‌ترین‌ها" subtitle="انتخاب هزاران مشتری" items={bestSellers} accent="orange" />
+      <ProductRail title="جدیدترین محصولات" subtitle="تازه رسیده به انبار" items={newArrivals} accent="emerald" />
+      <ProductRail title="پیشنهاد بر اساس سلیقه شما" subtitle="بالاترین امتیاز کاربران" items={recommended} />
+      {recentItems.length > 0 && <ProductRail title="بازدیدهای اخیر شما" items={recentItems} />}
+
+      <section className="py-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-extrabold sm:text-xl">مجله الجی گروپ</h2>
+          <Link to="/blog" className="text-xs font-bold text-brand hover:underline">
+            همه مقالات
+          </Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          {posts.map((p) => (
+            <article key={p.slug} className="rounded-2xl border border-border bg-card p-5">
+              <span className="rounded-full bg-emerald-soft px-3 py-1 text-[11px] font-bold text-emerald">{p.tag}</span>
+              <h3 className="mt-3 text-sm font-extrabold leading-6">{p.title}</h3>
+              <p className="mt-2 text-xs leading-6 text-muted-foreground">{p.excerpt}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
