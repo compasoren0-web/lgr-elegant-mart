@@ -1,6 +1,11 @@
+import ac24000 from "@/assets/ac-24000.jpg.asset.json";
 import heroAppliances from "@/assets/hero-appliances.jpg";
 import heroBedding from "@/assets/hero-bedding.jpg";
 import heroFood from "@/assets/hero-food.jpg";
+
+const customImages: Record<string, string> = {
+  "ac-24000": ac24000.url,
+};
 
 export type SubCategory = { slug: string; title: string };
 
@@ -154,7 +159,7 @@ export const products: Product[] = seeds.map(([slug, title, brand, category, sub
   ...(oldPrice ? { oldPrice } : {}),
   rating,
   reviews,
-  image: img(category),
+  image: customImages[slug] || img(category),
   badges,
   stock: 3 + (reviews % 17),
   description:
