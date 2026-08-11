@@ -119,7 +119,7 @@ const seeds: Seed[] = [
   ["fridge-combi", "یخچال فریزر کمبی ۲۴ فوت", "پارس هوم", "home-appliances", "refrigerator", 64500000, undefined, 4.4, 96, []],
   ["washer-9kg", "ماشین لباسشویی ۹ کیلویی درایو مستقیم", "الجی گروپ", "home-appliances", "washing-machine", 47800000, 55000000, 4.8, 421, ["پرفروش"]],
   ["washer-dryer", "ماشین لباسشویی و خشک‌کن ۱۰ کیلویی", "پارس هوم", "home-appliances", "washing-machine", 72300000, undefined, 4.5, 88, []],
-  ["ac-24000", "کولر گازی اینورتر ۲۴۰۰۰", "کلایم‌تک", "home-appliances", "air-conditioner", 38900000, 44500000, 4.5, 176, ["فروش ویژه"]],
+  ["ac-24000", "کولر گازی اینورتر ۲۴۰۰۰", "کلایم‌تک", "home-appliances", "air-conditioner", 12000, 44500000, 4.5, 176, ["فروش ویژه"]],
   ["air-purifier", "دستگاه تصفیه هوا هوشمند", "کلایم‌تک", "home-appliances", "air-conditioner", 14900000, undefined, 4.3, 61, ["جدید"]],
   ["gas-stove-5", "اجاق گاز ۵ شعله شیشه‌ای", "پارس هوم", "home-appliances", "kitchen-appliances", 26400000, 29900000, 4.4, 133, []],
   ["microwave-30", "مایکروویو ۳۰ لیتری گریل‌دار", "الجی گروپ", "home-appliances", "small-appliances", 15600000, undefined, 4.6, 244, []],
