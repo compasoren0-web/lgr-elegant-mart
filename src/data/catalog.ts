@@ -159,7 +159,7 @@ export const products: Product[] = seeds.map(([slug, title, brand, category, sub
   ...(oldPrice ? { oldPrice } : {}),
   rating,
   reviews,
-  image: img(category),
+  image: customImages[slug] || img(category),
   badges,
   stock: 3 + (reviews % 17),
   description:
