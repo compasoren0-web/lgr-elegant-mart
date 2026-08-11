@@ -2,9 +2,65 @@ import ac24000 from "@/assets/ac-24000.jpg.asset.json";
 import heroAppliances from "@/assets/hero-appliances.jpg";
 import heroBedding from "@/assets/hero-bedding.jpg";
 import heroFood from "@/assets/hero-food.jpg";
+import tvQled55 from "@/assets/products/tv-qled-55.jpg";
+import tvOled65 from "@/assets/products/tv-oled-65.jpg";
+import fridgeSideBySide from "@/assets/products/fridge-side-by-side.jpg";
+import fridgeCombi from "@/assets/products/fridge-combi.jpg";
+import washer9kg from "@/assets/products/washer-9kg.jpg";
+import washerDryer from "@/assets/products/washer-dryer.jpg";
+import airPurifier from "@/assets/products/air-purifier.jpg";
+import gasStove5 from "@/assets/products/gas-stove-5.jpg";
+import microwave30 from "@/assets/products/microwave-30.jpg";
+import vacuum2200 from "@/assets/products/vacuum-2200.jpg";
+import mattressMedical from "@/assets/products/mattress-medical.jpg";
+import mattressMemory from "@/assets/products/mattress-memory.jpg";
+import pillowFiber from "@/assets/products/pillow-fiber.jpg";
+import blanketDouble from "@/assets/products/blanket-double.jpg";
+import sheetSet from "@/assets/products/sheet-set.jpg";
+import riceHashemi10 from "@/assets/products/rice-hashemi-10.jpg";
+import riceTarom5 from "@/assets/products/rice-tarom-5.jpg";
+import oilSunflower3 from "@/assets/products/oil-sunflower-3.jpg";
+import legumesPack from "@/assets/products/legumes-pack.jpg";
+import teaEarlgrey from "@/assets/products/tea-earlgrey.jpg";
+import sugarCube from "@/assets/products/sugar-cube.jpg";
+import containerSet from "@/assets/products/container-set.jpg";
+import kitchenToolsSet from "@/assets/products/kitchen-tools-set.jpg";
+import notebookPack from "@/assets/products/notebook-pack.jpg";
+import penSet from "@/assets/products/pen-set.jpg";
+import menShirt from "@/assets/products/men-shirt.jpg";
+import womenManto from "@/assets/products/women-manto.jpg";
+import kidsSet from "@/assets/products/kids-set.jpg";
 
 const customImages: Record<string, string> = {
   "ac-24000": ac24000.url,
+  "tv-qled-55": tvQled55,
+  "tv-oled-65": tvOled65,
+  "fridge-side-by-side": fridgeSideBySide,
+  "fridge-combi": fridgeCombi,
+  "washer-9kg": washer9kg,
+  "washer-dryer": washerDryer,
+  "air-purifier": airPurifier,
+  "gas-stove-5": gasStove5,
+  "microwave-30": microwave30,
+  "vacuum-2200": vacuum2200,
+  "mattress-medical": mattressMedical,
+  "mattress-memory": mattressMemory,
+  "pillow-fiber": pillowFiber,
+  "blanket-double": blanketDouble,
+  "sheet-set": sheetSet,
+  "rice-hashemi-10": riceHashemi10,
+  "rice-tarom-5": riceTarom5,
+  "oil-sunflower-3": oilSunflower3,
+  "legumes-pack": legumesPack,
+  "tea-earlgrey": teaEarlgrey,
+  "sugar-cube": sugarCube,
+  "container-set": containerSet,
+  "kitchen-tools-set": kitchenToolsSet,
+  "notebook-pack": notebookPack,
+  "pen-set": penSet,
+  "men-shirt": menShirt,
+  "women-manto": womenManto,
+  "kids-set": kidsSet,
 };
 
 export type SubCategory = { slug: string; title: string };
