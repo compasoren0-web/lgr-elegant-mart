@@ -4,6 +4,9 @@ import { ArrowLeft } from "lucide-react";
 import heroAppliances from "@/assets/hero-appliances.jpg";
 import heroBedding from "@/assets/hero-bedding.jpg";
 import heroFood from "@/assets/hero-food.jpg";
+import ashkhaaneAsset from "@/assets/ashkhaane.png.asset.json";
+import lavazemTahrirAsset from "@/assets/lavazem-tahrir.png.asset.json";
+import pooshakAsset from "@/assets/pooshak-2.png.asset.json";
 
 const slides = [
   {
