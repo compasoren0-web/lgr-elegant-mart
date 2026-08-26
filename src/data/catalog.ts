@@ -137,7 +137,7 @@ export const categories: Category[] = [
     slug: "plastic-kitchenware",
     title: "پلاستیک و لوازم آشپزخانه",
     tagline: "ظروف نگهدارنده و ابزار آشپزخانه",
-    image: heroFood,
+    image: ashkhaaneAsset.url,
     children: [
       { slug: "storage", title: "ظروف نگهدارنده" },
       { slug: "kitchen-tools", title: "ابزار آشپزخانه" },
