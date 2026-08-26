@@ -33,6 +33,30 @@ const slides = [
     to: "/category/food",
     cta: "خرید مواد غذایی",
   },
+  {
+    image: ashkhaaneAsset.url,
+    kicker: "آشپزخانه مرتب",
+    title: "پلاستیک و لوازم آشپزخانه باکیفیت",
+    text: "ظروف نگهدارنده و ابزار آشپزخانه با قیمت مناسب",
+    to: "/category/plastic-kitchenware",
+    cta: "مشاهده لوازم آشپزخانه",
+  },
+  {
+    image: lavazemTahrirAsset.url,
+    kicker: "مهر مدرسه",
+    title: "لوازم‌التحریر اداری و مدرسه",
+    text: "دفتر، خودکار و لوازم اداری با تخفیف ویژه",
+    to: "/category/stationery",
+    cta: "خرید لوازم‌التحریر",
+  },
+  {
+    image: pooshakAsset.url,
+    kicker: "استایل روز",
+    title: "پوشاک مردانه، زنانه و بچگانه",
+    text: "جدیدترین مدل‌های لباس با کیفیت درجه یک",
+    to: "/category/clothing",
+    cta: "مشاهده پوشاک",
+  },
 ];
 
 export function HeroSlider() {
