@@ -170,7 +170,13 @@ export const categories: Category[] = [
 ];
 
 const img = (c: string) =>
-  c === "home-appliances" ? heroAppliances : c === "bedding" || c === "clothing" || c === "stationery" ? heroBedding : heroFood;
+  c === "home-appliances"
+    ? heroAppliances
+    : c === "plastic-kitchenware"
+      ? ashkhaaneAsset.url
+      : c === "bedding" || c === "clothing" || c === "stationery"
+        ? heroBedding
+        : heroFood;
 
 type Seed = [string, string, string, string, string, number, number | undefined, number, number, string[]];
 
