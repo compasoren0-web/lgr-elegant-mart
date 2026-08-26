@@ -150,7 +150,7 @@ export const categories: Category[] = [
     slug: "stationery",
     title: "لوازم‌التحریر",
     tagline: "اداری، مدرسه و نوشت‌افزار",
-    image: heroBedding,
+    image: lavazemTahrirAsset.url,
     children: [
       { slug: "office", title: "لوازم اداری" },
       { slug: "school", title: "لوازم مدرسه" },
