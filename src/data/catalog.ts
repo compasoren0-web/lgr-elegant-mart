@@ -178,9 +178,11 @@ const img = (c: string) =>
       ? ashkhaaneAsset.url
       : c === "stationery"
         ? lavazemTahrirAsset.url
-        : c === "bedding" || c === "clothing"
-          ? heroBedding
-          : heroFood;
+        : c === "clothing"
+          ? pooshakAsset.url
+          : c === "bedding"
+            ? heroBedding
+            : heroFood;
 
 type Seed = [string, string, string, string, string, number, number | undefined, number, number, string[]];
 
