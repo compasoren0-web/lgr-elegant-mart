@@ -4,6 +4,7 @@ import heroAppliances from "@/assets/hero-appliances.jpg";
 import heroBedding from "@/assets/hero-bedding.jpg";
 import heroFood from "@/assets/hero-food.jpg";
 import lavazemTahrirAsset from "@/assets/lavazem-tahrir.png.asset.json";
+import pooshakAsset from "@/assets/pooshak-2.png.asset.json";
 import tvQled55 from "@/assets/products/tv-qled-55.jpg";
 import tvOled65 from "@/assets/products/tv-oled-65.jpg";
 import fridgeSideBySide from "@/assets/products/fridge-side-by-side.jpg";
@@ -161,7 +162,7 @@ export const categories: Category[] = [
     slug: "clothing",
     title: "پوشاک",
     tagline: "مردانه، زنانه و بچگانه",
-    image: heroBedding,
+    image: pooshakAsset.url,
     children: [
       { slug: "men", title: "مردانه" },
       { slug: "women", title: "زنانه" },
@@ -177,9 +178,11 @@ const img = (c: string) =>
       ? ashkhaaneAsset.url
       : c === "stationery"
         ? lavazemTahrirAsset.url
-        : c === "bedding" || c === "clothing"
-          ? heroBedding
-          : heroFood;
+        : c === "clothing"
+          ? pooshakAsset.url
+          : c === "bedding"
+            ? heroBedding
+            : heroFood;
 
 type Seed = [string, string, string, string, string, number, number | undefined, number, number, string[]];
 
