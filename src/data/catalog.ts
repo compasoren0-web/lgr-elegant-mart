@@ -162,7 +162,7 @@ export const categories: Category[] = [
     slug: "clothing",
     title: "پوشاک",
     tagline: "مردانه، زنانه و بچگانه",
-    image: heroBedding,
+    image: pooshakAsset.url,
     children: [
       { slug: "men", title: "مردانه" },
       { slug: "women", title: "زنانه" },
