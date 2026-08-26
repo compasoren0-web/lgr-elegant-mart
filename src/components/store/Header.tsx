@@ -24,7 +24,7 @@ export function Header() {
       <div className="gradient-brand text-primary-foreground">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] sm:text-xs">
           <p className="truncate">ارسال رایگان برای خریدهای بالای ۵ میلیون تومان</p>
-          <p className="hidden shrink-0 sm:block num">پشتیبانی: ۰۲۱-۹330303882</p>
+          <p className="hidden shrink-0 sm:block num">پشتیبانی: 09330303882</p>
         </div>
       </div>
 
