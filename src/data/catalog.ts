@@ -1,4 +1,5 @@
 import ac24000 from "@/assets/ac-24000.jpg.asset.json";
+import ashkhaaneAsset from "@/assets/ashkhaane.png.asset.json";
 import heroAppliances from "@/assets/hero-appliances.jpg";
 import heroBedding from "@/assets/hero-bedding.jpg";
 import heroFood from "@/assets/hero-food.jpg";
