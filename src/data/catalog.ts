@@ -1,4 +1,5 @@
 import ac24000 from "@/assets/ac-24000.jpg.asset.json";
+import ashkhaaneAsset from "@/assets/ashkhaane.png.asset.json";
 import heroAppliances from "@/assets/hero-appliances.jpg";
 import heroBedding from "@/assets/hero-bedding.jpg";
 import heroFood from "@/assets/hero-food.jpg";
@@ -136,7 +137,7 @@ export const categories: Category[] = [
     slug: "plastic-kitchenware",
     title: "پلاستیک و لوازم آشپزخانه",
     tagline: "ظروف نگهدارنده و ابزار آشپزخانه",
-    image: heroFood,
+    image: ashkhaaneAsset.url,
     children: [
       { slug: "storage", title: "ظروف نگهدارنده" },
       { slug: "kitchen-tools", title: "ابزار آشپزخانه" },
@@ -169,7 +170,13 @@ export const categories: Category[] = [
 ];
 
 const img = (c: string) =>
-  c === "home-appliances" ? heroAppliances : c === "bedding" || c === "clothing" || c === "stationery" ? heroBedding : heroFood;
+  c === "home-appliances"
+    ? heroAppliances
+    : c === "plastic-kitchenware"
+      ? ashkhaaneAsset.url
+      : c === "bedding" || c === "clothing" || c === "stationery"
+        ? heroBedding
+        : heroFood;
 
 type Seed = [string, string, string, string, string, number, number | undefined, number, number, string[]];
 
