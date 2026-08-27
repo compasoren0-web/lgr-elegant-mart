@@ -76,7 +76,7 @@ export const categories: Category[] = [
   {
     slug: "home-appliances",
     title: "لوازم خانگی",
-    tagline: "تلویزیون، یخچال، لباسشویی و کولر",
+    tagline: "اتو، سرخ‌کن، پلوپز، خردکن، جاروبرقی و لوازم آشپزخانه",
     image: heroAppliances,
     children: [
       { slug: "iron", title: "اتو" },
