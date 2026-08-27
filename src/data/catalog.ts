@@ -190,7 +190,7 @@ const seeds: Seed[] = [
   ["kids-set", "ست تیشرت و شلوار بچگانه", "لومینا", "clothing", "kids", 980000, 1250000, 4.7, 265, ["پرفروش"]],
 ];
 
-export const products: Product[] = seeds.map(([slug, title, brand, category, sub, price, oldPrice, rating, reviews, badges]) => ({
+const baseProducts: Product[] = seeds.map(([slug, title, brand, category, sub, price, oldPrice, rating, reviews, badges]) => ({
   slug,
   title,
   brand,
