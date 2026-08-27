@@ -213,6 +213,36 @@ const baseProducts: Product[] = seeds.map(([slug, title, brand, category, sub, p
   ],
 }));
 
+const applianceProducts: Product[] = applianceSeeds.map((s, i) => {
+  const reviews = 37 + ((i * 53) % 480);
+  const rating = Number((4.1 + ((i * 7) % 9) / 10).toFixed(1));
+  const badges = s.oldPrice ? ["فروش ویژه"] : i % 5 === 0 ? ["پرفروش"] : i % 5 === 2 ? ["جدید"] : [];
+  return {
+    slug: s.slug,
+    title: s.title,
+    brand: s.brand,
+    category: "home-appliances",
+    sub: s.sub,
+    price: s.price,
+    ...(s.oldPrice ? { oldPrice: s.oldPrice } : {}),
+    rating,
+    reviews,
+    image: s.image,
+    badges,
+    stock: 3 + (reviews % 17),
+    description: `${s.title} با تضمین اصالت کالا و گارانتی رسمی الجی گروپ عرضه می‌شود. قیمت این محصول بر اساس آخرین قیمت بازار به‌روزرسانی شده و پیش از ارسال توسط کارشناسان ما بازرسی می‌شود.`,
+    specs: [
+      { label: "برند", value: s.brand },
+      { label: "گارانتی", value: "۱۸ ماه گارانتی رسمی" },
+      { label: "ارسال", value: "ارسال سریع از انبار تهران" },
+      { label: "کد کالا", value: s.slug.toUpperCase() },
+    ],
+  };
+});
+
+export const products: Product[] = [...applianceProducts, ...baseProducts];
+
+
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const byCategory = (slug: string) => products.filter((p) => p.category === slug);
