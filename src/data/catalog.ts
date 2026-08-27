@@ -1,20 +1,9 @@
-import ac24000 from "@/assets/ac-24000.jpg.asset.json";
 import ashkhaaneAsset from "@/assets/ashkhaane.png.asset.json";
 import heroAppliances from "@/assets/hero-appliances.jpg";
 import heroBedding from "@/assets/hero-bedding.jpg";
 import heroFood from "@/assets/hero-food.jpg";
 import lavazemTahrirAsset from "@/assets/lavazem-tahrir.png.asset.json";
 import pooshakAsset from "@/assets/pooshak-2.png.asset.json";
-import tvQled55 from "@/assets/products/tv-qled-55.jpg";
-import tvOled65 from "@/assets/products/tv-oled-65.jpg";
-import fridgeSideBySide from "@/assets/products/fridge-side-by-side.jpg";
-import fridgeCombi from "@/assets/products/fridge-combi.jpg";
-import washer9kg from "@/assets/products/washer-9kg.jpg";
-import washerDryer from "@/assets/products/washer-dryer.jpg";
-import airPurifier from "@/assets/products/air-purifier.jpg";
-import gasStove5 from "@/assets/products/gas-stove-5.jpg";
-import microwave30 from "@/assets/products/microwave-30.jpg";
-import vacuum2200 from "@/assets/products/vacuum-2200.jpg";
 import mattressMedical from "@/assets/products/mattress-medical.jpg";
 import mattressMemory from "@/assets/products/mattress-memory.jpg";
 import pillowFiber from "@/assets/products/pillow-fiber.jpg";
@@ -33,19 +22,9 @@ import penSet from "@/assets/products/pen-set.jpg";
 import menShirt from "@/assets/products/men-shirt.jpg";
 import womenManto from "@/assets/products/women-manto.jpg";
 import kidsSet from "@/assets/products/kids-set.jpg";
+import { applianceSeeds } from "./appliances";
 
 const customImages: Record<string, string> = {
-  "ac-24000": ac24000.url,
-  "tv-qled-55": tvQled55,
-  "tv-oled-65": tvOled65,
-  "fridge-side-by-side": fridgeSideBySide,
-  "fridge-combi": fridgeCombi,
-  "washer-9kg": washer9kg,
-  "washer-dryer": washerDryer,
-  "air-purifier": airPurifier,
-  "gas-stove-5": gasStove5,
-  "microwave-30": microwave30,
-  "vacuum-2200": vacuum2200,
   "mattress-medical": mattressMedical,
   "mattress-memory": mattressMemory,
   "pillow-fiber": pillowFiber,
@@ -97,15 +76,19 @@ export const categories: Category[] = [
   {
     slug: "home-appliances",
     title: "لوازم خانگی",
-    tagline: "تلویزیون، یخچال، لباسشویی و کولر",
+    tagline: "اتو، سرخ‌کن، پلوپز، خردکن، جاروبرقی و لوازم آشپزخانه",
     image: heroAppliances,
     children: [
-      { slug: "tv", title: "تلویزیون" },
-      { slug: "refrigerator", title: "یخچال و فریزر" },
-      { slug: "washing-machine", title: "ماشین لباسشویی" },
-      { slug: "air-conditioner", title: "کولر و تصفیه هوا" },
-      { slug: "kitchen-appliances", title: "لوازم آشپزخانه" },
-      { slug: "small-appliances", title: "لوازم خانگی کوچک" },
+      { slug: "iron", title: "اتو" },
+      { slug: "air-fryer", title: "سرخ‌کن و هواپز" },
+      { slug: "rice-cooker", title: "پلوپز" },
+      { slug: "food-prep", title: "خردکن، مخلوط‌کن و همزن" },
+      { slug: "juicer", title: "آبمیوه‌گیری" },
+      { slug: "coffee-tea", title: "قهوه، چای و صبحانه" },
+      { slug: "vacuum", title: "جاروبرقی" },
+      { slug: "dishwasher", title: "ظرفشویی" },
+      { slug: "cookware", title: "ظروف و لوازم آشپزخانه" },
+      { slug: "personal-care", title: "مراقبت شخصی" },
     ],
   },
   {
@@ -187,17 +170,6 @@ const img = (c: string) =>
 type Seed = [string, string, string, string, string, number, number | undefined, number, number, string[]];
 
 const seeds: Seed[] = [
-  ["tv-qled-55", "تلویزیون هوشمند QLED ۵۵ اینچ", "الجی گروپ", "home-appliances", "tv", 42900000, 51900000, 4.7, 318, ["پرفروش"]],
-  ["tv-oled-65", "تلویزیون OLED ۶۵ اینچ سری پرمیوم", "الجی گروپ", "home-appliances", "tv", 89500000, undefined, 4.9, 142, ["جدید"]],
-  ["fridge-side-by-side", "یخچال ساید بای ساید ۳۰ فوت", "الجی گروپ", "home-appliances", "refrigerator", 118000000, 129000000, 4.6, 205, ["فروش ویژه"]],
-  ["fridge-combi", "یخچال فریزر کمبی ۲۴ فوت", "پارس هوم", "home-appliances", "refrigerator", 64500000, undefined, 4.4, 96, []],
-  ["washer-9kg", "ماشین لباسشویی ۹ کیلویی درایو مستقیم", "الجی گروپ", "home-appliances", "washing-machine", 47800000, 55000000, 4.8, 421, ["پرفروش"]],
-  ["washer-dryer", "ماشین لباسشویی و خشک‌کن ۱۰ کیلویی", "پارس هوم", "home-appliances", "washing-machine", 72300000, undefined, 4.5, 88, []],
-  ["ac-24000", "کولر گازی اینورتر ۲۴۰۰۰", "کلایم‌تک", "home-appliances", "air-conditioner", 12000, 44500000, 4.5, 176, ["فروش ویژه"]],
-  ["air-purifier", "دستگاه تصفیه هوا هوشمند", "کلایم‌تک", "home-appliances", "air-conditioner", 14900000, undefined, 4.3, 61, ["جدید"]],
-  ["gas-stove-5", "اجاق گاز ۵ شعله شیشه‌ای", "پارس هوم", "home-appliances", "kitchen-appliances", 26400000, 29900000, 4.4, 133, []],
-  ["microwave-30", "مایکروویو ۳۰ لیتری گریل‌دار", "الجی گروپ", "home-appliances", "small-appliances", 15600000, undefined, 4.6, 244, []],
-  ["vacuum-2200", "جاروبرقی ۲۲۰۰ وات سایلنت", "الجی گروپ", "home-appliances", "small-appliances", 9800000, 11500000, 4.5, 312, ["پرفروش"]],
   ["mattress-medical", "تشک طبی فنر منفصل دو نفره", "خواب آرام", "bedding", "mattress", 32500000, 38900000, 4.8, 189, ["فروش ویژه"]],
   ["mattress-memory", "تشک مموری فوم یک نفره", "خواب آرام", "bedding", "mattress", 18700000, undefined, 4.6, 74, []],
   ["pillow-fiber", "بالش الیاف میکروژل", "خواب آرام", "bedding", "pillow", 1250000, 1690000, 4.4, 520, ["پرفروش"]],
@@ -218,7 +190,7 @@ const seeds: Seed[] = [
   ["kids-set", "ست تیشرت و شلوار بچگانه", "لومینا", "clothing", "kids", 980000, 1250000, 4.7, 265, ["پرفروش"]],
 ];
 
-export const products: Product[] = seeds.map(([slug, title, brand, category, sub, price, oldPrice, rating, reviews, badges]) => ({
+const baseProducts: Product[] = seeds.map(([slug, title, brand, category, sub, price, oldPrice, rating, reviews, badges]) => ({
   slug,
   title,
   brand,
@@ -240,6 +212,36 @@ export const products: Product[] = seeds.map(([slug, title, brand, category, sub
     { label: "کد کالا", value: slug.toUpperCase() },
   ],
 }));
+
+const applianceProducts: Product[] = applianceSeeds.map((s, i) => {
+  const reviews = 37 + ((i * 53) % 480);
+  const rating = Number((4.1 + ((i * 7) % 9) / 10).toFixed(1));
+  const badges = s.oldPrice ? ["فروش ویژه"] : i % 5 === 0 ? ["پرفروش"] : i % 5 === 2 ? ["جدید"] : [];
+  return {
+    slug: s.slug,
+    title: s.title,
+    brand: s.brand,
+    category: "home-appliances",
+    sub: s.sub,
+    price: s.price,
+    ...(s.oldPrice ? { oldPrice: s.oldPrice } : {}),
+    rating,
+    reviews,
+    image: s.image,
+    badges,
+    stock: 3 + (reviews % 17),
+    description: `${s.title} با تضمین اصالت کالا و گارانتی رسمی الجی گروپ عرضه می‌شود. قیمت این محصول بر اساس آخرین قیمت بازار به‌روزرسانی شده و پیش از ارسال توسط کارشناسان ما بازرسی می‌شود.`,
+    specs: [
+      { label: "برند", value: s.brand },
+      { label: "گارانتی", value: "۱۸ ماه گارانتی رسمی" },
+      { label: "ارسال", value: "ارسال سریع از انبار تهران" },
+      { label: "کد کالا", value: s.slug.toUpperCase() },
+    ],
+  };
+});
+
+export const products: Product[] = [...applianceProducts, ...baseProducts];
+
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
