@@ -16,7 +16,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "فیلیپس",
     "sub": "iron",
     "price": 28700000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/e2fcac989ea9c602e0c0093d7a35b79ab62ffbb8_1786574599.jpg"
+    "image": "/__l5e/assets-v1/fea395f2-0114-4e87-8bc7-391d0c7f65ce/lg-11967551.jpg"
   },
   {
     "slug": "lg-2071254",
@@ -24,7 +24,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "تفال",
     "sub": "iron",
     "price": 18605590,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/6102555fc9929535e12516bb4252f227a0bf9136_1786574543.jpg"
+    "image": "/__l5e/assets-v1/816126d5-98ef-43a7-876a-8f8f1eab74c6/lg-2071254.jpg"
   },
   {
     "slug": "lg-9114178",
@@ -32,7 +32,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "تفال",
     "sub": "iron",
     "price": 12679300,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/cd22cb2405296209c032085d471ad8bd0c0f25de_1786574579.jpg"
+    "image": "/__l5e/assets-v1/5c76b5f3-a677-444e-834f-d25d2d589cf9/lg-9114178.jpg"
   },
   {
     "slug": "lg-19802004",
@@ -40,7 +40,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "مایر",
     "sub": "coffee-tea",
     "price": 18400000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/baf5be243c95deb09db46af36526d6fc9c520d12_1780064997.jpg"
+    "image": "/__l5e/assets-v1/e4a990ff-b6ff-45ab-b04d-cf8fba5c2b7f/lg-19802004.jpg"
   },
   {
     "slug": "lg-21886955",
@@ -49,7 +49,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "cookware",
     "price": 47500000,
     "oldPrice": 52000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/db1215633f294b04bb2023842a18503c4950bb25_1779779712.jpg"
+    "image": "/__l5e/assets-v1/117a75b3-9096-4034-977a-1a20e7cfdb9d/lg-21886955.jpg"
   },
   {
     "slug": "lg-19418651",
@@ -58,7 +58,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "food-prep",
     "price": 3690000,
     "oldPrice": 4500000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/36354b483ce262af9ffda7bdebcb345c6928c48b_1748968439.jpg"
+    "image": "/__l5e/assets-v1/c1c83cce-29f5-4c26-9408-30abf181e109/lg-19418651.jpg"
   },
   {
     "slug": "lg-9402206",
@@ -66,7 +66,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "جیپاس",
     "sub": "air-fryer",
     "price": 31700000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/aadc245e64b25ecac75502aa69a81a3b4527bc52_1662540661.jpg"
+    "image": "/__l5e/assets-v1/df2f2127-9649-4071-9338-d7243a15e0c5/lg-9402206.jpg"
   },
   {
     "slug": "lg-4227144",
@@ -75,7 +75,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "rice-cooker",
     "price": 6854400,
     "oldPrice": 7425200,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/72df7af904e397d8d368046f86afcb04408f3706_1610525798.jpg"
+    "image": "/__l5e/assets-v1/78a0a1cd-aaca-4ea4-afe7-9eda70a6c42b/lg-4227144.jpg"
   },
   {
     "slug": "lg-52239",
@@ -84,7 +84,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "rice-cooker",
     "price": 9019600,
     "oldPrice": 11458600,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/f1026fc567efea81f71027ef6dbee82349e0aca4_1785874562.jpg"
+    "image": "/__l5e/assets-v1/4ebf73a4-161b-4d15-a836-ba6823114604/lg-52239.jpg"
   },
   {
     "slug": "lg-18625784",
@@ -92,7 +92,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "کنوود",
     "sub": "coffee-tea",
     "price": 5500000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/651ddc2b7a5e6f2b5710749f8db7220c05e54093_1741901912.jpg"
+    "image": "/__l5e/assets-v1/6d5fb9b0-b4b9-4cf5-9e08-131f73ecaf85/lg-18625784.jpg"
   },
   {
     "slug": "lg-21123243",
@@ -101,7 +101,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "air-fryer",
     "price": 25350000,
     "oldPrice": 33000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/292625b007fcb3fafb16a05fff7650fc8012aadc_1786652490.jpg"
+    "image": "/__l5e/assets-v1/485e434c-03fc-4c1f-8f79-31a728b4b586/lg-21123243.jpg"
   },
   {
     "slug": "lg-4126415",
@@ -109,7 +109,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بوش",
     "sub": "food-prep",
     "price": 16500000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/dab36b1d4c116b2954b907ae2d1fa3dbe0dd3f41_1609331205.jpg"
+    "image": "/__l5e/assets-v1/1db657c0-7c47-4a64-9746-c844467ce23f/lg-4126415.jpg"
   },
   {
     "slug": "lg-213765",
@@ -117,7 +117,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بوش",
     "sub": "juicer",
     "price": 34743440,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/1022933.jpg"
+    "image": "/__l5e/assets-v1/6bdea5d8-bec4-44fc-abe8-2359e343907a/lg-213765.jpg"
   },
   {
     "slug": "lg-197391",
@@ -125,7 +125,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بوش",
     "sub": "juicer",
     "price": 20934000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/657178.jpg"
+    "image": "/__l5e/assets-v1/b89bdc3c-b5ee-4a7d-aab7-997760061d7c/lg-197391.jpg"
   },
   {
     "slug": "lg-1487946",
@@ -133,7 +133,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "زیرووات",
     "sub": "dishwasher",
     "price": 132000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/110465766.jpg"
+    "image": "/__l5e/assets-v1/e9519e1d-06d2-4663-91a9-612e6b57499c/lg-1487946.jpg"
   },
   {
     "slug": "lg-10161841",
@@ -141,7 +141,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "تکنو",
     "sub": "coffee-tea",
     "price": 19290000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/5e3f91348cee1a3a05fe3b8b0364b77df9ec9ea7_1786911756.jpg"
+    "image": "/__l5e/assets-v1/cb3c7a86-5f8f-429c-a6d8-9df7ffaf3bb0/lg-10161841.jpg"
   },
   {
     "slug": "lg-20862933",
@@ -149,7 +149,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "سامسونگ",
     "sub": "vacuum",
     "price": 17300000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/657e34d92b0a9d14c63c0d510abdba8f5e1d433c_1786910244.jpg"
+    "image": "/__l5e/assets-v1/58ac1c36-a1fb-43e0-a406-23f1948f252c/lg-20862933.jpg"
   },
   {
     "slug": "lg-636805",
@@ -157,7 +157,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "تفال",
     "sub": "rice-cooker",
     "price": 21200000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/2801962.jpg"
+    "image": "/__l5e/assets-v1/7970728e-f0f8-44d0-9e61-94d1c13f4c19/lg-636805.jpg"
   },
   {
     "slug": "lg-221716",
@@ -165,7 +165,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بلک اند دکر",
     "sub": "coffee-tea",
     "price": 10000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/1287075.jpg"
+    "image": "/__l5e/assets-v1/5d554cc1-ef6c-4636-b10a-f69072db163e/lg-221716.jpg"
   },
   {
     "slug": "lg-21319278",
@@ -173,7 +173,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "سیلور کرست",
     "sub": "air-fryer",
     "price": 16350000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/0d73e4aaf11952f652b5e49c9b15817b33784789_1769511219.jpg"
+    "image": "/__l5e/assets-v1/0fe80f69-77bd-4f55-b5ab-5871b059408b/lg-21319278.jpg"
   },
   {
     "slug": "lg-19974151",
@@ -181,7 +181,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "گوسونیک",
     "sub": "air-fryer",
     "price": 9500000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/b14afca3ecf4dc5abd91c381ff0e7a58beb82e0f_1785681628.jpg"
+    "image": "/__l5e/assets-v1/055bddfe-f170-4142-ac87-a5c14b427e87/lg-19974151.jpg"
   },
   {
     "slug": "lg-14358634",
@@ -189,7 +189,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "مباشی",
     "sub": "air-fryer",
     "price": 22500000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/627e35cf175b5b4c91c9d4cfdbf84186dfb3bef3_1707326785.jpg"
+    "image": "/__l5e/assets-v1/e90cb53c-9419-4019-a4c4-ef52b842e48d/lg-14358634.jpg"
   },
   {
     "slug": "lg-14659347",
@@ -197,7 +197,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "تفال",
     "sub": "air-fryer",
     "price": 29000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/81d82421a993ec719e86859fb55ec1ff96ed62f2_1786652497.jpg"
+    "image": "/__l5e/assets-v1/5443fffc-1aab-421b-9632-5a26bb455c4b/lg-14659347.jpg"
   },
   {
     "slug": "lg-20703523",
@@ -206,7 +206,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "air-fryer",
     "price": 19000000,
     "oldPrice": 20000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/9e386692f6f010c0bac7620657556da4f99a75c7_1786652488.jpg"
+    "image": "/__l5e/assets-v1/0d291374-6a40-4f3a-87c4-6e779cf235ee/lg-20703523.jpg"
   },
   {
     "slug": "lg-18452436",
@@ -214,7 +214,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "فیلیپس",
     "sub": "air-fryer",
     "price": 22299000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/818f136759fe23fac83e2f718cda176f296a395d_1786652482.jpg"
+    "image": "/__l5e/assets-v1/712be6f5-24e4-47c2-b210-55dde865f71a/lg-18452436.jpg"
   },
   {
     "slug": "lg-12352938",
@@ -223,7 +223,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "air-fryer",
     "price": 28665600,
     "oldPrice": 29860000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/688f53338d2f472464264e1eca09e22beb88c85e_1786652495.jpg"
+    "image": "/__l5e/assets-v1/dee0f704-b518-4488-b9cd-30f928a8c705/lg-12352938.jpg"
   },
   {
     "slug": "lg-7425398",
@@ -231,7 +231,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "فیلیپس",
     "sub": "air-fryer",
     "price": 17501300,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/b73bb59690194bd320d13fa69c148f83846de3d6_1786652491.jpg"
+    "image": "/__l5e/assets-v1/bba1e194-148c-4dd3-bc5e-9a10bc7f04e2/lg-7425398.jpg"
   },
   {
     "slug": "lg-595070",
@@ -239,7 +239,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "دلونگی",
     "sub": "coffee-tea",
     "price": 30946800,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/5dd0e6cfcf8cd99fccf41203a71f85dbf540faf7_1754485305.jpg"
+    "image": "/__l5e/assets-v1/8c406ebf-3256-40fc-bf5e-484353e6b524/lg-595070.jpg"
   },
   {
     "slug": "lg-12100646",
@@ -247,7 +247,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "سنکور",
     "sub": "coffee-tea",
     "price": 9070000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/74bf2fdd79156527c102ba7b60f2d0ebae828813_1689841699.jpg"
+    "image": "/__l5e/assets-v1/56f04d31-6083-406b-8148-b0d70502a912/lg-12100646.jpg"
   },
   {
     "slug": "lg-4073171",
@@ -255,7 +255,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بوش",
     "sub": "food-prep",
     "price": 6493000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/94001ec40020eef51c7eda7038603774b503137b_1787422997.jpg"
+    "image": "/__l5e/assets-v1/1c551379-1cdf-4fcb-a8c0-c38d760a657c/lg-4073171.jpg"
   },
   {
     "slug": "lg-19172352",
@@ -263,7 +263,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "سیلور کرست",
     "sub": "food-prep",
     "price": 3400000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/ebe88ddee9fe4fee001cbce8ab0ecf87fc49602a_1786911767.jpg"
+    "image": "/__l5e/assets-v1/efc3c177-dc0c-4327-a2ee-9ff585eaac4c/lg-19172352.jpg"
   },
   {
     "slug": "lg-8302401",
@@ -271,7 +271,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "کنوود",
     "sub": "food-prep",
     "price": 8800000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/53092c42e7c02d7aeb32281cb379100d7b73042b_1650633872.jpg"
+    "image": "/__l5e/assets-v1/92ad3868-1cae-428d-b42c-dd5b825f2b3f/lg-8302401.jpg"
   },
   {
     "slug": "lg-20760515",
@@ -279,7 +279,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "فیلیپس",
     "sub": "food-prep",
     "price": 4400000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/7b5a505341f04f0cb996f7a6e485cf5de07a27a4_1761417155.jpg"
+    "image": "/__l5e/assets-v1/a4f6f52f-44a9-46a9-8c8a-ae418e38b3c0/lg-20760515.jpg"
   },
   {
     "slug": "lg-16544039",
@@ -287,7 +287,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "تفال",
     "sub": "food-prep",
     "price": 23100000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/5942481b398497dae0e0c23cd37b6e9e33ce7b85_1724669117.jpg"
+    "image": "/__l5e/assets-v1/c2ce2ebc-bb6f-4d6a-ad8f-b4a63bacc07f/lg-16544039.jpg"
   },
   {
     "slug": "lg-26794",
@@ -295,7 +295,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "پارس خزر",
     "sub": "food-prep",
     "price": 4900000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/59bd6568080e694cd3d6ba4968e78df631cbd875_1787422992.jpg"
+    "image": "/__l5e/assets-v1/dadbf084-a51d-4067-917f-e480abcfe095/lg-26794.jpg"
   },
   {
     "slug": "lg-19838641",
@@ -303,7 +303,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "سیلور کرست",
     "sub": "food-prep",
     "price": 4600000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/f34f19ed5323787383861cd69178d7d659339b63_1786911769.jpg"
+    "image": "/__l5e/assets-v1/8fedc945-7a19-4561-985e-fbb2020f0732/lg-19838641.jpg"
   },
   {
     "slug": "lg-17151979",
@@ -312,7 +312,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "food-prep",
     "price": 4200000,
     "oldPrice": 5400000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/73df7098a941364f8d48b50100bd290d22dd8128_1729853204.jpg"
+    "image": "/__l5e/assets-v1/a14ed52d-a515-43e6-83ae-9429d6fc56a3/lg-17151979.jpg"
   },
   {
     "slug": "lg-21496650",
@@ -321,7 +321,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "food-prep",
     "price": 12900000,
     "oldPrice": 15100000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/07dc5ce6633531e71024b855dd8784f125fbc7ac_1771525597.jpg"
+    "image": "/__l5e/assets-v1/cde0a3ac-3945-4519-bd6d-48cf531d2429/lg-21496650.jpg"
   },
   {
     "slug": "lg-400168",
@@ -329,7 +329,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "نسپرسو",
     "sub": "coffee-tea",
     "price": 31514440,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/daa10777f8fd2ddd799f2a726e9b595a51a4f325_1786910157.jpg"
+    "image": "/__l5e/assets-v1/75409d83-0a0c-46e5-b921-debd93a9ecbe/lg-400168.jpg"
   },
   {
     "slug": "lg-6121861",
@@ -338,7 +338,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "food-prep",
     "price": 9350000,
     "oldPrice": 10250000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/0b814ba5b77919af240b6aba9466b447e652d65c_1628943027.jpg"
+    "image": "/__l5e/assets-v1/3fa1fec9-6429-488c-8d62-20e0cb523cf8/lg-6121861.jpg"
   },
   {
     "slug": "lg-20381935",
@@ -346,7 +346,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "کرکماز",
     "sub": "cookware",
     "price": 47800000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/0c3aebcda0fc18147cf33077c15952028326a772_1757322384.jpg"
+    "image": "/__l5e/assets-v1/7ef1eec7-fe21-4861-8306-b53243da523d/lg-20381935.jpg"
   },
   {
     "slug": "lg-20740027",
@@ -354,7 +354,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "متئو",
     "sub": "coffee-tea",
     "price": 5350000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/7a088f85da84569e2b0db05547fc2ce9b209c42a_1761561959.jpg"
+    "image": "/__l5e/assets-v1/5eba2317-9690-46a8-9484-963c47559459/lg-20740027.jpg"
   },
   {
     "slug": "lg-33694",
@@ -362,7 +362,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "پاناسونیک",
     "sub": "iron",
     "price": 15100000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/4bc857c142782d45dfa8147ff3b472541011b520_1786574532.jpg"
+    "image": "/__l5e/assets-v1/35ed57b6-50e0-4aa5-8cd5-96b7c10c395b/lg-33694.jpg"
   },
   {
     "slug": "lg-18304740",
@@ -371,7 +371,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "coffee-tea",
     "price": 9240000,
     "oldPrice": 10500000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/bef1c2e5b1e009e110d03ebf58a17d5847b1abdb_1754240119.jpg"
+    "image": "/__l5e/assets-v1/70ad15e9-aab2-4cc1-a659-7bb3c3a03004/lg-18304740.jpg"
   },
   {
     "slug": "lg-761211",
@@ -379,7 +379,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بوش",
     "sub": "vacuum",
     "price": 40514000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/e24583227227eb28b305bf54261442f60424c0b8_1786910161.jpg"
+    "image": "/__l5e/assets-v1/2c3dcf1c-c3a8-4545-a086-065b065493ad/lg-761211.jpg"
   },
   {
     "slug": "lg-9307318",
@@ -387,7 +387,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "فیلیپس",
     "sub": "vacuum",
     "price": 70990000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/96c6123a48396f4136876c2271ba0c361cfd2e5c_1754249051.jpg"
+    "image": "/__l5e/assets-v1/a65b7ae8-7a52-464b-9389-f4b64396d5b8/lg-9307318.jpg"
   },
   {
     "slug": "lg-8061112",
@@ -395,7 +395,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "دنارکس",
     "sub": "coffee-tea",
     "price": 27500000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/9337884fa639ee727519e07e18a2e2c69fd411e6_1786911754.jpg"
+    "image": "/__l5e/assets-v1/f0c1368e-b7d7-4319-9a50-8d1f6c91bf55/lg-8061112.jpg"
   },
   {
     "slug": "lg-407488",
@@ -403,7 +403,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بلک اند دکر",
     "sub": "vacuum",
     "price": 9934950,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/3783e1042a7290c2ed346ea1280d132c830ced92_1786910157.jpg"
+    "image": "/__l5e/assets-v1/7e9565c7-9ab4-416d-95c2-bdde222cb07a/lg-407488.jpg"
   },
   {
     "slug": "lg-20868969",
@@ -411,7 +411,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بیم",
     "sub": "coffee-tea",
     "price": 19980000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/8dea6e991bb63db85f47e1816fefc0dde59c7e60_1763281010.jpg"
+    "image": "/__l5e/assets-v1/e5721980-8122-4fbf-a9f7-eed1dccacda7/lg-20868969.jpg"
   },
   {
     "slug": "lg-2505842",
@@ -419,7 +419,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "مایر",
     "sub": "food-prep",
     "price": 12119290,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/119497883.jpg"
+    "image": "/__l5e/assets-v1/9802f2bd-5751-4a53-8ed5-5df79287637e/lg-2505842.jpg"
   },
   {
     "slug": "lg-27959",
@@ -428,7 +428,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "juicer",
     "price": 6815100,
     "oldPrice": 6954200,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/136140.jpg"
+    "image": "/__l5e/assets-v1/4b32f599-87f9-456b-a7be-225739540a35/lg-27959.jpg"
   },
   {
     "slug": "lg-11972644",
@@ -436,7 +436,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "کنوود",
     "sub": "juicer",
     "price": 16322500,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/638d3dccc11f9319881a36de2fe8fd40902d862b_1688904904.jpg"
+    "image": "/__l5e/assets-v1/ad7f522d-21ae-4f02-a128-cee843e9448c/lg-11972644.jpg"
   },
   {
     "slug": "lg-8661407",
@@ -445,7 +445,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "juicer",
     "price": 13600000,
     "oldPrice": 14100000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/9b252481406a631260e9dad2609d42a6c2e82f98_1654180074.jpg"
+    "image": "/__l5e/assets-v1/c09f22c1-a98d-4f95-bf48-27f179fe5ce3/lg-8661407.jpg"
   },
   {
     "slug": "lg-63284",
@@ -453,7 +453,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "پاناسونیک",
     "sub": "juicer",
     "price": 32870910,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/453807.jpg"
+    "image": "/__l5e/assets-v1/25fceed4-4d62-438a-811e-d2bcf1ea0a62/lg-63284.jpg"
   },
   {
     "slug": "lg-100383",
@@ -462,7 +462,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "juicer",
     "price": 22000000,
     "oldPrice": 26000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/620320.jpg"
+    "image": "/__l5e/assets-v1/bd38f04c-7b5f-468f-8595-6422c36983ee/lg-100383.jpg"
   },
   {
     "slug": "lg-7593408",
@@ -470,7 +470,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "بوش",
     "sub": "food-prep",
     "price": 30807000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/68475877d197cd4f6e1f1a611d881000b6e92a1e_1642506232.jpg"
+    "image": "/__l5e/assets-v1/3c9c0c78-16e5-425a-a043-7a0181b3a5ba/lg-7593408.jpg"
   },
   {
     "slug": "lg-2127835",
@@ -479,7 +479,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "cookware",
     "price": 9990000,
     "oldPrice": 10800000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/4cdad08cd69fe2c6fe17142fa43b2a9006aff5d0_1782136000.jpg"
+    "image": "/__l5e/assets-v1/752dbecf-6b1b-4b51-ad61-cdb23f5fe1e2/lg-2127835.jpg"
   },
   {
     "slug": "lg-13446421",
@@ -487,7 +487,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "یونیک",
     "sub": "coffee-tea",
     "price": 716420,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/a6ef4d6e96c11c3341c1db7b61c93bf277af7024_1700570756.jpg"
+    "image": "/__l5e/assets-v1/840069a8-596b-463c-a824-e7451f53477f/lg-13446421.jpg"
   },
   {
     "slug": "lg-21237153",
@@ -496,7 +496,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "coffee-tea",
     "price": 10070000,
     "oldPrice": 19000000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/893c01757dca9d3facf128299d2c2f70ab2e805a_1767788722.jpg"
+    "image": "/__l5e/assets-v1/adb59a5b-39e3-4a9a-8b6b-8af3d4b74a4a/lg-21237153.jpg"
   },
   {
     "slug": "lg-4034184",
@@ -504,7 +504,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "فلر",
     "sub": "coffee-tea",
     "price": 31200000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/22e26e89d6eab3e62f2ba93de362174a8afedf44_1608198415.jpg"
+    "image": "/__l5e/assets-v1/07d56e3c-c372-487b-9292-a725d6432cbd/lg-4034184.jpg"
   },
   {
     "slug": "lg-18310342",
@@ -512,7 +512,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "مایر",
     "sub": "food-prep",
     "price": 9393990,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/28cdb8bbdcc93d9f10714a6dc553ddfd656d35e7_1786911765.jpg"
+    "image": "/__l5e/assets-v1/4653d8cf-b6b5-4c25-910f-ba7c5c9f0d1b/lg-18310342.jpg"
   },
   {
     "slug": "lg-5131867",
@@ -520,7 +520,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "سنکور",
     "sub": "personal-care",
     "price": 12645970,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/5fa6b28fa34f2177d419c8166a21fc44d632a58a_1620634577.jpg"
+    "image": "/__l5e/assets-v1/5694d473-3dd2-4502-97c5-3dc2ab5ca74c/lg-5131867.jpg"
   },
   {
     "slug": "lg-22028505",
@@ -528,7 +528,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "الجی گروپ",
     "sub": "coffee-tea",
     "price": 3020000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/243391e6d79efb38e3b7a0f2e6345309a9267a59_1781540167.jpg"
+    "image": "/__l5e/assets-v1/e2788b89-8b88-4f6e-a9c1-724ea7bb1667/lg-22028505.jpg"
   },
   {
     "slug": "lg-21948810",
@@ -537,7 +537,7 @@ export const applianceSeeds: ApplianceSeed[] = [
     "sub": "vacuum",
     "price": 10375000,
     "oldPrice": 11657300,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/3a17b60767b1c290cb2123492a5cfb83df9e3ef4_1786910260.jpg"
+    "image": "/__l5e/assets-v1/48eb7a3f-e2e3-4514-8c93-e5883711dd02/lg-21948810.jpg"
   },
   {
     "slug": "lg-21255632",
@@ -545,6 +545,6 @@ export const applianceSeeds: ApplianceSeed[] = [
     "brand": "دیاکو",
     "sub": "cookware",
     "price": 7350000,
-    "image": "https://dkstatics-public.digikala.com/digikala-products/5122e189bc2e7bc4cfc9ecf45aad6fb0ace28214_1768293614.jpg"
+    "image": "/__l5e/assets-v1/b0f282eb-e8c5-445f-9a7d-febaf1e77f28/lg-21255632.jpg"
   }
 ];
