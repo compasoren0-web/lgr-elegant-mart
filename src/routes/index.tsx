@@ -87,9 +87,9 @@ function Index() {
             تا پایان امروز
           </span>
         </div>
-        <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
           {flashSales.map((p) => (
-            <ProductCard key={p.slug} product={p} className="w-40 shrink-0 sm:w-48" />
+            <ProductCard key={p.slug} product={p} className="w-40 shrink-0 snap-start sm:w-44 lg:w-48" />
           ))}
         </div>
       </section>
