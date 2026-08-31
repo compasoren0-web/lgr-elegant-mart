@@ -1,5 +1,6 @@
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Product } from "@/data/catalog";
 import { ProductCard } from "./ProductCard";
 
