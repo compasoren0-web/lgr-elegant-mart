@@ -13,6 +13,13 @@ type Props = {
 };
 
 export function ProductRail({ title, subtitle, items, categorySlug, accent = "brand" }: Props) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const scrollBy = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.8), behavior: "smooth" });
+  };
+
   if (items.length === 0) return null;
   const bar = accent === "orange" ? "bg-orange" : accent === "emerald" ? "bg-emerald" : "bg-brand";
 
