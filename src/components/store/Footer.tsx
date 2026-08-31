@@ -3,10 +3,10 @@ import { Headphones, Instagram, Send, ShieldCheck, Truck, Undo2 } from "lucide-r
 import { categories } from "@/data/catalog";
 
 const trust = [
-  { icon: Truck, title: "ارسال سریع", text: "تهران و کرج زیر ۲۴ ساعت" },
-  { icon: ShieldCheck, title: "ضمانت اصالت", text: "گارانتی رسمی کالا" },
+  { icon: Truck, title: "ارسال سریع", text: "قزوین یک روز کاری (رایگان)\nتهران و کرج 24 ساعته کاری (رایگان)\nمابقی شهرها در اسرع وقت" },
+  { icon: ShieldCheck, title: "ضمانت اصالت کالا", text: "گارانتی کالا" },
   { icon: Undo2, title: "۷ روز بازگشت", text: "بدون قید و شرط" },
-  { icon: Headphones, title: "پشتیبانی ۲۴/۷", text: "مشاوره تخصصی خرید" },
+  { icon: Headphones, title: "پشتیبانی روزهای کاری هفته مستمر", text: "مشاوره تخصصی خرید کالا" },
 ];
 
 export function Footer() {
