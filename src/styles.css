@@ -197,7 +197,7 @@
 }
 
 @utility gradient-warm {
-  background-image: linear-gradient(135deg, var(--orange), oklch(0.76 0.16 65));
+  background-image: linear-gradient(135deg, oklch(0.53 0.21 28), oklch(0.62 0.21 40) 55%, oklch(0.66 0.2 48));
 }
 
 @utility no-scrollbar {
