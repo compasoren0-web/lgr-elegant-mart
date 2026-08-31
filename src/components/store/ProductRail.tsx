@@ -1,5 +1,6 @@
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Product } from "@/data/catalog";
 import { ProductCard } from "./ProductCard";
 
@@ -12,6 +13,13 @@ type Props = {
 };
 
 export function ProductRail({ title, subtitle, items, categorySlug, accent = "brand" }: Props) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const scrollBy = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.8), behavior: "smooth" });
+  };
+
   if (items.length === 0) return null;
   const bar = accent === "orange" ? "bg-orange" : accent === "emerald" ? "bg-emerald" : "bg-brand";
 
@@ -36,10 +44,32 @@ export function ProductRail({ title, subtitle, items, categorySlug, accent = "br
           </Link>
         )}
       </div>
-      <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-        {items.map((p) => (
-          <ProductCard key={p.slug} product={p} className="w-40 shrink-0 snap-start sm:w-52" />
-        ))}
+      <div className="group relative">
+        <div
+          ref={trackRef}
+          className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+        >
+          {items.map((p) => (
+            <ProductCard key={p.slug} product={p} className="w-40 shrink-0 snap-start sm:w-52" />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          aria-label="محصولات بعدی"
+          onClick={() => scrollBy(-1)}
+          className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card p-2 opacity-0 shadow-float transition-opacity hover:bg-accent group-hover:opacity-100 sm:flex"
+        >
+          <ChevronRight className="size-5" />
+        </button>
+        <button
+          type="button"
+          aria-label="محصولات قبلی"
+          onClick={() => scrollBy(1)}
+          className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card p-2 opacity-0 shadow-float transition-opacity hover:bg-accent group-hover:opacity-100 sm:flex"
+        >
+          <ChevronLeft className="size-5" />
+        </button>
       </div>
     </section>
   );

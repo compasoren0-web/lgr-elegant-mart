@@ -248,9 +248,9 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 export const byCategory = (slug: string) => products.filter((p) => p.category === slug);
 
 export const bestSellers = products.filter((p) => p.badges?.includes("پرفروش"));
-export const flashSales = products.filter((p) => p.oldPrice).slice(0, 8);
+export const flashSales = products.filter((p) => p.oldPrice).slice(0, 6);
 export const newArrivals = products.filter((p) => p.badges?.includes("جدید"));
-export const featured = products.slice(0, 8);
+export const featured = products.slice(0, 6);
 
 export const relatedTo = (p: Product) =>
   products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 6);
@@ -258,7 +258,7 @@ export const relatedTo = (p: Product) =>
 export const searchProducts = (q: string) => {
   const t = q.trim();
   if (!t) return [];
-  return products.filter((p) => p.title.includes(t) || p.brand.includes(t)).slice(0, 8);
+  return products.filter((p) => p.title.includes(t) || p.brand.includes(t)).slice(0, 6);
 };
 
 export const posts = [
