@@ -71,7 +71,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>شرایط ارسال و مرجوعی</li>
-              <li>تماس با ما: 09330303882</li>
+              <li>تماس با ما: ۰۹۳۳۰۳۰۳۸۸۲</li>
             </ul>
           </div>
         </div>
