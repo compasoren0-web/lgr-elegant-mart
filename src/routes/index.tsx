@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Timer } from "lucide-react";
+import { ArrowLeft, Flame } from "lucide-react";
 import {
   bestSellers,
   categories,
