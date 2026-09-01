@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Timer } from "lucide-react";
+import { ArrowLeft, Flame } from "lucide-react";
 import {
   bestSellers,
   categories,
@@ -12,6 +12,7 @@ import {
 import { HeroSlider } from "@/components/store/HeroSlider";
 import { ProductRail } from "@/components/store/ProductRail";
 import { ProductCard } from "@/components/store/ProductCard";
+import { FlashCountdown } from "@/components/store/FlashCountdown";
 import { useStore } from "@/lib/store";
 
 const title = "الجی گروپ | خرید لوازم خانگی، کالای خواب و مواد غذایی";
@@ -52,7 +53,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { recent } = useStore();
   const recentItems = products.filter((p) => recent.includes(p.slug));
-  const recommended = [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-4">
@@ -80,12 +80,12 @@ function Index() {
       <section className="overflow-hidden rounded-3xl gradient-warm p-4 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2 text-orange-foreground">
-            <Timer className="size-5 shrink-0" />
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-card/90 shadow-float">
+              <Flame className="size-5 text-orange" fill="currentColor" />
+            </span>
             <h2 className="truncate text-lg font-black sm:text-xl">فروش شگفت‌انگیز</h2>
           </div>
-          <span className="num shrink-0 rounded-full bg-card/90 px-3 py-1 text-xs font-bold text-orange">
-            تا پایان امروز
-          </span>
+          <FlashCountdown />
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {flashSales.map((p) => (
@@ -121,7 +121,7 @@ function Index() {
 
       <ProductRail title="پرفروش‌ترین‌ها" subtitle="انتخاب هزاران مشتری" items={bestSellers} accent="orange" />
       <ProductRail title="جدیدترین محصولات" subtitle="تازه رسیده به انبار" items={newArrivals} accent="emerald" />
-      <ProductRail title="پیشنهاد بر اساس سلیقه شما" subtitle="بالاترین امتیاز کاربران" items={recommended} />
+      
       {recentItems.length > 0 && <ProductRail title="بازدیدهای اخیر شما" items={recentItems} />}
 
       <section className="py-6">

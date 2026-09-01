@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Headphones, Instagram, Send, ShieldCheck, Truck, Undo2 } from "lucide-react";
+import { Headphones, Instagram, Send, ShieldCheck, Truck } from "lucide-react";
 import { categories } from "@/data/catalog";
 
 const trust = [
   { icon: Truck, title: "ارسال سریع", text: "قزوین یک روز کاری (رایگان)\nتهران و کرج 24 ساعته کاری (رایگان)\nمابقی شهرها در اسرع وقت" },
   { icon: ShieldCheck, title: "ضمانت اصالت کالا", text: "گارانتی کالا" },
-  { icon: Undo2, title: "۷ روز بازگشت", text: "بدون قید و شرط" },
+  
   { icon: Headphones, title: "پشتیبانی روزهای کاری هفته مستمر", text: "مشاوره تخصصی خرید کالا" },
 ];
 
@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <footer className="mt-10 border-t border-border bg-card">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-2 gap-4 border-b border-border py-8 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 border-b border-border py-8 lg:grid-cols-3">
           {trust.map((t) => (
             <div key={t.title} className="flex min-w-0 items-center gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
@@ -35,11 +35,31 @@ export function Footer() {
               با تضمین اصالت و قیمت منصفانه.
             </p>
             <div className="mt-4 flex gap-2">
-              <span className="grid size-10 place-items-center rounded-xl bg-secondary text-muted-foreground">
+              <span
+                aria-label="اینستاگرام"
+                className="grid size-10 place-items-center rounded-xl bg-secondary text-muted-foreground"
+              >
                 <Instagram className="size-4" />
               </span>
-              <span className="grid size-10 place-items-center rounded-xl bg-secondary text-muted-foreground">
+              <span
+                aria-label="تلگرام"
+                className="grid size-10 place-items-center rounded-xl bg-secondary text-muted-foreground"
+              >
                 <Send className="size-4" />
+              </span>
+              <span
+                aria-label="واتساپ"
+                className="grid size-10 place-items-center rounded-xl bg-secondary text-muted-foreground"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden>
+                  <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.75 1.46 5.3L2 22l4.98-1.6a9.85 9.85 0 0 0 5.06 1.4h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.16-4.77-4.2-4.92-4.4-.14-.2-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.24-.27.53-.34.72-.34l.53.01c.17 0 .4-.06.62.48.24.58.8 1.98.87 2.12.07.15.12.32.02.51-.1.2-.34.5-.51.68-.17.19-.25.27-.13.53.12.24.55.94 1.18 1.52.8.75 1.48 1 1.72 1.12.24.12.38.1.53-.06.14-.17.6-.7.77-.94.17-.24.34-.2.56-.12.24.08 1.5.7 1.76.83.26.12.43.19.5.29.06.1.06.6-.18 1.27Z" />
+                </svg>
+              </span>
+              <span
+                aria-label="روبیکا"
+                className="grid size-10 place-items-center rounded-xl bg-secondary text-xs font-black text-muted-foreground"
+              >
+                Ru
               </span>
             </div>
           </div>
@@ -71,7 +91,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>شرایط ارسال و مرجوعی</li>
-              <li>تماس با ما: 09330303882</li>
+              <li>تماس با ما: ۰۹۳۳۰۳۰۳۸۸۲</li>
             </ul>
           </div>
         </div>
