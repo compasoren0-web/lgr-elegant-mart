@@ -57,7 +57,7 @@ export function ProductRail({ title, subtitle, items, categorySlug, accent = "br
         <button
           type="button"
           aria-label="محصولات بعدی"
-          onClick={() => scrollBy(-1)}
+          onClick={() => scrollBy(1)}
           className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card p-2 opacity-0 shadow-float transition-opacity hover:bg-accent group-hover:opacity-100 sm:flex"
         >
           <ChevronRight className="size-5" />
@@ -65,7 +65,7 @@ export function ProductRail({ title, subtitle, items, categorySlug, accent = "br
         <button
           type="button"
           aria-label="محصولات قبلی"
-          onClick={() => scrollBy(1)}
+          onClick={() => scrollBy(-1)}
           className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card p-2 opacity-0 shadow-float transition-opacity hover:bg-accent group-hover:opacity-100 sm:flex"
         >
           <ChevronLeft className="size-5" />
