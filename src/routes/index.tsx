@@ -53,7 +53,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { recent } = useStore();
   const recentItems = products.filter((p) => recent.includes(p.slug));
-  const recommended = [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-4">
