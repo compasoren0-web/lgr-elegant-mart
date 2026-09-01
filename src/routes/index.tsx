@@ -12,6 +12,7 @@ import {
 import { HeroSlider } from "@/components/store/HeroSlider";
 import { ProductRail } from "@/components/store/ProductRail";
 import { ProductCard } from "@/components/store/ProductCard";
+import { FlashCountdown } from "@/components/store/FlashCountdown";
 import { useStore } from "@/lib/store";
 
 const title = "الجی گروپ | خرید لوازم خانگی، کالای خواب و مواد غذایی";
