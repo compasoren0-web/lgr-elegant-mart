@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <footer className="mt-10 border-t border-border bg-card">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-2 gap-4 border-b border-border py-8 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 border-b border-border py-8 lg:grid-cols-3">
           {trust.map((t) => (
             <div key={t.title} className="flex min-w-0 items-center gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
