@@ -81,12 +81,12 @@ function Index() {
       <section className="overflow-hidden rounded-3xl gradient-warm p-4 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2 text-orange-foreground">
-            <Timer className="size-5 shrink-0" />
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-card/90 shadow-float">
+              <Flame className="size-5 text-orange" fill="currentColor" />
+            </span>
             <h2 className="truncate text-lg font-black sm:text-xl">فروش شگفت‌انگیز</h2>
           </div>
-          <span className="num shrink-0 rounded-full bg-card/90 px-3 py-1 text-xs font-bold text-orange">
-            تا پایان امروز
-          </span>
+          <FlashCountdown />
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {flashSales.map((p) => (
