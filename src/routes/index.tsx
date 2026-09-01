@@ -122,7 +122,7 @@ function Index() {
 
       <ProductRail title="پرفروش‌ترین‌ها" subtitle="انتخاب هزاران مشتری" items={bestSellers} accent="orange" />
       <ProductRail title="جدیدترین محصولات" subtitle="تازه رسیده به انبار" items={newArrivals} accent="emerald" />
-      <ProductRail title="پیشنهاد بر اساس سلیقه شما" subtitle="بالاترین امتیاز کاربران" items={recommended} />
+      
       {recentItems.length > 0 && <ProductRail title="بازدیدهای اخیر شما" items={recentItems} />}
 
       <section className="py-6">
