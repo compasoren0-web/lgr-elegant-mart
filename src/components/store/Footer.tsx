@@ -5,7 +5,7 @@ import { categories } from "@/data/catalog";
 const trust = [
   { icon: Truck, title: "ارسال سریع", text: "قزوین یک روز کاری (رایگان)\nتهران و کرج 24 ساعته کاری (رایگان)\nمابقی شهرها در اسرع وقت" },
   { icon: ShieldCheck, title: "ضمانت اصالت کالا", text: "گارانتی کالا" },
-  { icon: Undo2, title: "۷ روز بازگشت", text: "بدون قید و شرط" },
+  
   { icon: Headphones, title: "پشتیبانی روزهای کاری هفته مستمر", text: "مشاوره تخصصی خرید کالا" },
 ];
 
