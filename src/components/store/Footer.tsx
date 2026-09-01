@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Headphones, Instagram, Send, ShieldCheck, Truck, Undo2 } from "lucide-react";
+import { Headphones, Instagram, Send, ShieldCheck, Truck } from "lucide-react";
 import { categories } from "@/data/catalog";
 
 const trust = [
