@@ -9,8 +9,6 @@ import mattressMemory from "@/assets/products/mattress-memory.jpg";
 import pillowFiber from "@/assets/products/pillow-fiber.jpg";
 import blanketDouble from "@/assets/products/blanket-double.jpg";
 import sheetSet from "@/assets/products/sheet-set.jpg";
-import riceHashemi10 from "@/assets/products/rice-hashemi-10.jpg";
-import riceTarom5 from "@/assets/products/rice-tarom-5.jpg";
 import oilSunflower3 from "@/assets/products/oil-sunflower-3.jpg";
 import legumesPack from "@/assets/products/legumes-pack.jpg";
 import teaEarlgrey from "@/assets/products/tea-earlgrey.jpg";
@@ -23,6 +21,7 @@ import menShirt from "@/assets/products/men-shirt.jpg";
 import womenManto from "@/assets/products/women-manto.jpg";
 import kidsSet from "@/assets/products/kids-set.jpg";
 import { applianceSeeds } from "./appliances";
+import { riceSeeds } from "./rice";
 
 const customImages: Record<string, string> = {
   "mattress-medical": mattressMedical,
@@ -30,8 +29,6 @@ const customImages: Record<string, string> = {
   "pillow-fiber": pillowFiber,
   "blanket-double": blanketDouble,
   "sheet-set": sheetSet,
-  "rice-hashemi-10": riceHashemi10,
-  "rice-tarom-5": riceTarom5,
   "oil-sunflower-3": oilSunflower3,
   "legumes-pack": legumesPack,
   "tea-earlgrey": teaEarlgrey,
@@ -175,8 +172,6 @@ const seeds: Seed[] = [
   ["pillow-fiber", "بالش الیاف میکروژل", "خواب آرام", "bedding", "pillow", 1250000, 1690000, 4.4, 520, ["پرفروش"]],
   ["blanket-double", "پتو مینک دو نفره درجه یک", "خواب آرام", "bedding", "blanket", 3480000, undefined, 4.7, 210, []],
   ["sheet-set", "ست ملحفه نخ پنبه ۴ تکه", "خواب آرام", "bedding", "bed-sheet", 2790000, 3200000, 4.5, 143, ["جدید"]],
-  ["rice-hashemi-10", "برنج هاشمی ممتاز ۱۰ کیلویی", "شالیزار", "food", "rice", 9850000, 10900000, 4.7, 860, ["پرفروش"]],
-  ["rice-tarom-5", "برنج طارم عطری ۵ کیلویی", "شالیزار", "food", "rice", 5290000, undefined, 4.6, 402, []],
   ["oil-sunflower-3", "روغن آفتابگردان ۳ لیتری", "طلای مایع", "food", "oil", 1290000, 1450000, 4.3, 611, ["فروش ویژه"]],
   ["legumes-pack", "پک حبوبات مخلوط ۵ کیلویی", "شالیزار", "food", "legumes", 3150000, undefined, 4.5, 178, []],
   ["tea-earlgrey", "چای ارل گری ممتاز ۵۰۰ گرمی", "چای بهار", "food", "tea", 1980000, 2350000, 4.8, 297, ["پرفروش"]],
@@ -240,7 +235,34 @@ const applianceProducts: Product[] = applianceSeeds.map((s, i) => {
   };
 });
 
-export const products: Product[] = [...applianceProducts, ...baseProducts];
+
+const riceProducts: Product[] = riceSeeds.map((s, i) => {
+  const reviews = 42 + ((i * 37) % 520);
+  const rating = Number((4.3 + ((i * 3) % 7) / 10).toFixed(1));
+  return {
+    slug: s.slug,
+    title: s.title,
+    brand: s.brand,
+    category: "food",
+    sub: s.sub,
+    price: s.price,
+    ...(s.oldPrice ? { oldPrice: s.oldPrice } : {}),
+    rating,
+    reviews,
+    image: s.image,
+    badges: i % 4 === 0 ? ["پرفروش"] : i % 4 === 1 ? ["جدید"] : ["فروش ویژه"],
+    stock: 5 + (reviews % 21),
+    description: `${s.title} مستقیم از شالیزارهای شمال کشور، تازه، معطر و خوش‌پخت. وزن بسته ${s.weight} و قیمت آن بر اساس آخرین نرخ بازار به‌روزرسانی شده است.`,
+    specs: [
+      { label: "نوع برنج", value: s.title.replace("برنج ایرانی ", "").replace(/\(.*\)/, "").trim() },
+      { label: "وزن", value: s.weight },
+      { label: "منطقه کشت", value: "شالیزارهای گیلان و مازندران" },
+      { label: "کد کالا", value: s.slug.toUpperCase() },
+    ],
+  };
+});
+
+export const products: Product[] = [...applianceProducts, ...riceProducts, ...baseProducts];
 
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
