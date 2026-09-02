@@ -22,6 +22,12 @@ export function ProductRail({ title, subtitle, items, categorySlug, accent = "br
 
   if (items.length === 0) return null;
   const bar = accent === "orange" ? "bg-orange" : accent === "emerald" ? "bg-emerald" : "bg-brand";
+  const wash =
+    accent === "orange"
+      ? "bg-orange-soft/30"
+      : accent === "emerald"
+        ? "bg-emerald-soft/30"
+        : "bg-brand-soft/30";
 
   return (
     <section className="py-6">
@@ -44,10 +50,10 @@ export function ProductRail({ title, subtitle, items, categorySlug, accent = "br
           </Link>
         )}
       </div>
-      <div className="group relative">
+      <div className={`group relative rounded-2xl ${wash} p-3 sm:p-4`}>
         <div
           ref={trackRef}
-          className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+          className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2"
         >
           {items.map((p) => (
             <ProductCard key={p.slug} product={p} className="w-40 shrink-0 snap-start sm:w-52" />
