@@ -14,6 +14,7 @@ import { Route as AccountRouteImport } from './routes/account'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as InstallmentsRouteImport } from './routes/installments'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
@@ -44,6 +45,11 @@ const CategoriesRoute = CategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstallmentsRoute = InstallmentsRouteImport.update({
+  id: '/installments',
+  path: '/installments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRoute
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
+  '/installments': typeof InstallmentsRoute
   '/search': typeof SearchRoute
   '/wishlist': typeof WishlistRoute
   '/category/$slug': typeof CategorySlugRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogRoute
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
+  '/installments': typeof InstallmentsRoute
   '/search': typeof SearchRoute
   '/wishlist': typeof WishlistRoute
   '/category/$slug': typeof CategorySlugRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/blog': typeof BlogRoute
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
+  '/installments': typeof InstallmentsRoute
   '/search': typeof SearchRoute
   '/wishlist': typeof WishlistRoute
   '/category/$slug': typeof CategorySlugRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/cart'
     | '/categories'
+    | '/installments'
     | '/search'
     | '/wishlist'
     | '/category/$slug'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/cart'
     | '/categories'
+    | '/installments'
     | '/search'
     | '/wishlist'
     | '/category/$slug'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/cart'
     | '/categories'
+    | '/installments'
     | '/search'
     | '/wishlist'
     | '/category/$slug'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRoute
   CartRoute: typeof CartRoute
   CategoriesRoute: typeof CategoriesRoute
+  InstallmentsRoute: typeof InstallmentsRoute
   SearchRoute: typeof SearchRoute
   WishlistRoute: typeof WishlistRoute
   CategorySlugRoute: typeof CategorySlugRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/installments': {
+      id: '/installments'
+      path: '/installments'
+      fullPath: '/installments'
+      preLoaderRoute: typeof InstallmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRoute,
   CartRoute: CartRoute,
   CategoriesRoute: CategoriesRoute,
+  InstallmentsRoute: InstallmentsRoute,
   SearchRoute: SearchRoute,
   WishlistRoute: WishlistRoute,
   CategorySlugRoute: CategorySlugRoute,
