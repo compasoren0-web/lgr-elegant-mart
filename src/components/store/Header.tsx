@@ -154,7 +154,19 @@ export function Header() {
           <Link to="/blog" className="rounded-xl px-3 py-2.5 text-sm font-bold text-emerald hover:bg-emerald-soft">
             مجله
           </Link>
+          <Link
+            to="/installments"
+            className="group ms-auto flex items-center gap-2 rounded-lg border border-emerald/40 bg-emerald-soft px-3 py-1.5 text-xs font-extrabold text-emerald transition-all hover:border-emerald hover:shadow-[var(--shadow-card)]"
+          >
+            <CreditCard className="size-4 shrink-0" />
+            <span>خرید اقساطی</span>
+            <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] font-bold text-emerald-foreground">
+              ۴ تا ۱۲ قسط
+            </span>
+            <ChevronLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+          </Link>
         </nav>
+
       </div>
 
       {mobileMenu && (
