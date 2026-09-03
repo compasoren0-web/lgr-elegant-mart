@@ -83,7 +83,12 @@ function Index() {
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-card/90 shadow-float">
               <Flame className="size-5 text-orange" fill="currentColor" />
             </span>
-            <h2 className="truncate text-lg font-black sm:text-xl">فروش شگفت‌انگیز</h2>
+            <div className="min-w-0">
+              <h2 className="truncate text-lg font-black sm:text-xl">فروش شگفت‌انگیز (جمعه بازار)</h2>
+              <p className="truncate text-[11px] font-bold opacity-90">
+                این تخفیف‌ها فقط روزهای جمعه فعال است
+              </p>
+            </div>
           </div>
           <FlashCountdown />
         </div>

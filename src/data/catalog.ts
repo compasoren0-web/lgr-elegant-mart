@@ -270,7 +270,14 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 export const byCategory = (slug: string) => products.filter((p) => p.category === slug);
 
 export const bestSellers = products.filter((p) => p.badges?.includes("پرفروش"));
-export const flashSales = products.filter((p) => p.oldPrice).slice(0, 6);
+/** جمعه بازار: از هر دسته‌بندی، یک کالا با بیشترین درصد تخفیف */
+export const flashSales = categories
+  .map((c) =>
+    products
+      .filter((p) => p.category === c.slug && p.oldPrice)
+      .sort((a, b) => discountPercent(b) - discountPercent(a))[0],
+  )
+  .filter((p): p is Product => Boolean(p));
 export const newArrivals = products.filter((p) => p.badges?.includes("جدید"));
 export const featured = products.slice(0, 6);
 
