@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronLeft, CreditCard, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { categories, formatPrice, searchProducts } from "@/data/catalog";
 import { useStore } from "@/lib/store";
 
@@ -154,7 +154,19 @@ export function Header() {
           <Link to="/blog" className="rounded-xl px-3 py-2.5 text-sm font-bold text-emerald hover:bg-emerald-soft">
             مجله
           </Link>
+          <Link
+            to="/installments"
+            className="group ms-auto flex items-center gap-2 rounded-lg border border-emerald/40 bg-emerald-soft px-3 py-1.5 text-xs font-extrabold text-emerald transition-all hover:border-emerald hover:shadow-[var(--shadow-card)]"
+          >
+            <CreditCard className="size-4 shrink-0" />
+            <span>خرید اقساطی</span>
+            <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] font-bold text-emerald-foreground">
+              ۴ تا ۱۲ قسط
+            </span>
+            <ChevronLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+          </Link>
         </nav>
+
       </div>
 
       {mobileMenu && (
@@ -172,6 +184,17 @@ export function Header() {
                 <X className="size-5" />
               </button>
             </div>
+            <Link
+              to="/installments"
+              onClick={() => setMobileMenu(false)}
+              className="mb-3 flex items-center justify-between rounded-xl border border-emerald/40 bg-emerald-soft px-3 py-2.5 text-sm font-extrabold text-emerald"
+            >
+              <span className="flex items-center gap-2">
+                <CreditCard className="size-4" />
+                خرید اقساطی
+              </span>
+              <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] text-emerald-foreground">۴ تا ۱۲ قسط</span>
+            </Link>
             <ul className="space-y-3">
               {categories.map((c) => (
                 <li key={c.slug}>
