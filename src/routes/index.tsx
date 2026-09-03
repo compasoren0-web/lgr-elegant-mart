@@ -59,14 +59,14 @@ function Index() {
       <HeroSlider />
 
       <section className="py-6">
-        <h2 className="mb-4 text-lg font-extrabold sm:text-xl">خرید بر اساس دسته‌بندی</h2>
-        <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+        <h2 className="mb-5 text-lg font-extrabold sm:text-xl">خرید بر اساس دسته‌بندی</h2>
+        <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pt-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
           {categories.map((c) => (
             <Link
               key={c.slug}
               to="/category/$slug"
               params={{ slug: c.slug }}
-              className="group w-28 shrink-0 rounded-2xl border border-border bg-card p-3 text-center transition-all hover:-translate-y-0.5 hover:border-brand sm:w-auto"
+              className="group w-28 shrink-0 rounded-2xl border border-border bg-card p-3 text-center transition-all hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_0_12px_5px_oklch(0.19_0.03_260/0.4)] sm:w-auto"
             >
               <span className="mx-auto block size-16 overflow-hidden rounded-full ring-2 ring-brand-soft sm:size-20">
                 <img src={c.image} alt={c.title} loading="lazy" className="size-full object-cover" />
