@@ -275,7 +275,7 @@ export const flashSales = categories
   .map((c) =>
     products
       .filter((p) => p.category === c.slug && p.oldPrice)
-      .sort((a, b) => discountPercent(b) - discountPercent(a))[0],
+      .sort((a, b) => (b.oldPrice! - b.price) / b.oldPrice! - (a.oldPrice! - a.price) / a.oldPrice!)[0],
   )
   .filter((p): p is Product => Boolean(p));
 export const newArrivals = products.filter((p) => p.badges?.includes("جدید"));
