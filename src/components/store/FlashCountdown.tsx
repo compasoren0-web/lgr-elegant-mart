@@ -37,8 +37,12 @@ export function FlashCountdown() {
   const isFriday = days === 0;
 
   return (
-    <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-card/90 px-3 py-1 text-xs font-bold text-orange">
-      <span>{isFriday ? "تا پایان امروز" : "تا پایان جمعه"}</span>
+    <span
+      className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
+        isFriday ? "bg-emerald-soft text-emerald" : "bg-card/90 text-orange"
+      }`}
+    >
+      <span>{isFriday ? "شروع جمعه بازار" : "تا جمعه بازار"}</span>
       <span dir="ltr" className="num tabular-nums">
         {days > 0 && `${days}:`}
         {two(hours)}:{two(minutes)}:{two(seconds)}
