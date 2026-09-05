@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absUrl, SITE_URL } from "@/lib/seo";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { formatPrice } from "@/data/catalog";
@@ -12,10 +13,10 @@ export const Route = createFileRoute("/cart")({
       { property: "og:title", content: "سبد خرید | الجی گروپ" },
       { property: "og:description", content: "تکمیل سفارش و پرداخت امن در فروشگاه الجی گروپ." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/cart" },
+      { property: "og:url", content: absUrl("/cart") },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "/cart" }],
+    links: [{ rel: "canonical", href: absUrl("/cart") }],
   }),
   component: CartPage,
 });

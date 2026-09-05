@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl, SITE_URL } from "@/lib/seo";
 import { z } from "zod";
 import { products } from "@/data/catalog";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -12,10 +13,10 @@ export const Route = createFileRoute("/search")({
       { property: "og:title", content: "جستجوی کالا | الجی گروپ" },
       { property: "og:description", content: "جستجوی هوشمند کالا در الجی گروپ." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/search" },
+      { property: "og:url", content: absUrl("/search") },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "/search" }],
+    links: [{ rel: "canonical", href: absUrl("/search") }],
   }),
   component: SearchPage,
 });

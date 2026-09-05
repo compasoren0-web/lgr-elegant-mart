@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { absUrl, SITE_URL } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Check, Heart, MessageCircleQuestion, PlayCircle, ShieldCheck, Truck, Undo2 } from "lucide-react";
 import { toast } from "sonner";
@@ -26,9 +27,9 @@ export const Route = createFileRoute("/product/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
-        { property: "og:url", content: `/product/${params.slug}` },
+        { property: "og:url", content: absUrl(`/product/${params.slug}`) },
       ],
-      links: [{ rel: "canonical", href: `/product/${params.slug}` }],
+      links: [{ rel: "canonical", href: absUrl(`/product/${params.slug}`) }],
       scripts: [
         {
           type: "application/ld+json",

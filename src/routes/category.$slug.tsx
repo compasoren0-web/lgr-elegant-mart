@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { absUrl, SITE_URL } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { byCategory, formatPrice, getCategory } from "@/data/catalog";
@@ -27,9 +28,9 @@ export const Route = createFileRoute("/category/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: loaderData.tagline },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: `/category/${params.slug}` },
+        { property: "og:url", content: absUrl(`/category/${params.slug}`) },
       ],
-      links: [{ rel: "canonical", href: `/category/${params.slug}` }],
+      links: [{ rel: "canonical", href: absUrl(`/category/${params.slug}`) }],
     };
   },
   component: CategoryPage,
