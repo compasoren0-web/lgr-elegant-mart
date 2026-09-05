@@ -17,9 +17,9 @@ export const Route = createFileRoute("/product/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData)
-      return { meta: [{ title: "کالا یافت نشد | الجی گروپ" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.title} | الجی گروپ`;
-    const description = `خرید ${loaderData.title} از برند ${loaderData.brand} با گارانتی رسمی، ضمانت اصالت کالا و ارسال سریع در فروشگاه الجی گروپ.`;
+      return { meta: [{ title: "کالا یافت نشد | گروه لشگری" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.title} | گروه لشگری`;
+    const description = `خرید ${loaderData.title} از برند ${loaderData.brand} با گارانتی رسمی، ضمانت اصالت کالا و ارسال سریع در فروشگاه گروه لشگری.`;
     return {
       meta: [
         { title },

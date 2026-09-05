@@ -317,7 +317,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   {
     "slug": "lg-21496650",
     "title": "همزن کاسه دار مدل 3730",
-    "brand": "الجی گروپ",
+    "brand": "گروه لشگری",
     "sub": "food-prep",
     "price": 12900000,
     "oldPrice": 15100000,
@@ -525,7 +525,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   {
     "slug": "lg-22028505",
     "title": "کتری قوری سرامیکی سرمه ای",
-    "brand": "الجی گروپ",
+    "brand": "گروه لشگری",
     "sub": "coffee-tea",
     "price": 3020000,
     "image": "/__l5e/assets-v1/e2788b89-8b88-4f6e-a9c1-724ea7bb1667/lg-22028505.jpg"

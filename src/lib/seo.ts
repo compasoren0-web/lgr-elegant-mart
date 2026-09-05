@@ -1,5 +1,5 @@
 export const SITE_URL = "https://lashgarigroup.ir";
-export const SITE_NAME = "لشکری گروپ";
+export const SITE_NAME = "گروه لشگری";
 export const SITE_NAME_EN = "Lashgari Group";
 
 /** Absolute URL for a site path, e.g. absUrl("/cart") */

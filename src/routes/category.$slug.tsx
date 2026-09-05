@@ -19,12 +19,12 @@ export const Route = createFileRoute("/category/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData)
-      return { meta: [{ title: "دسته‌بندی یافت نشد | الجی گروپ" }, { name: "robots", content: "noindex" }] };
-    const title = `خرید ${loaderData.title} | الجی گروپ`;
+      return { meta: [{ title: "دسته‌بندی یافت نشد | گروه لشگری" }, { name: "robots", content: "noindex" }] };
+    const title = `خرید ${loaderData.title} | گروه لشگری`;
     return {
       meta: [
         { title },
-        { name: "description", content: `${loaderData.tagline} — خرید آنلاین ${loaderData.title} با گارانتی رسمی و ارسال سریع از الجی گروپ.` },
+        { name: "description", content: `${loaderData.tagline} — خرید آنلاین ${loaderData.title} با گارانتی رسمی و ارسال سریع از گروه لشگری.` },
         { property: "og:title", content: title },
         { property: "og:description", content: loaderData.tagline },
         { property: "og:type", content: "website" },

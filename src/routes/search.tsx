@@ -8,10 +8,10 @@ export const Route = createFileRoute("/search")({
   validateSearch: z.object({ q: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "جستجوی کالا | الجی گروپ" },
-      { name: "description", content: "جستجوی سریع در میان هزاران کالای فروشگاه الجی گروپ بر اساس نام محصول یا برند." },
-      { property: "og:title", content: "جستجوی کالا | الجی گروپ" },
-      { property: "og:description", content: "جستجوی هوشمند کالا در الجی گروپ." },
+      { title: "جستجوی کالا | گروه لشگری" },
+      { name: "description", content: "جستجوی سریع در میان هزاران کالای فروشگاه گروه لشگری بر اساس نام محصول یا برند." },
+      { property: "og:title", content: "جستجوی کالا | گروه لشگری" },
+      { property: "og:description", content: "جستجوی هوشمند کالا در گروه لشگری." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/search") },
       { name: "robots", content: "noindex" },
