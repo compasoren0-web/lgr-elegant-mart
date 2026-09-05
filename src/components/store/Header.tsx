@@ -40,9 +40,9 @@ export function Header() {
               <Menu className="size-5" />
             </button>
             <Link to="/" className="flex shrink-0 flex-col leading-none">
-              <span className="text-lg font-black text-brand sm:text-xl">LGR Group</span>
+              <span className="text-lg font-black text-brand sm:text-xl">Lashgari Group</span>
               <span className="hidden text-[10px] font-medium text-muted-foreground sm:block">
-                فروشگاه چند دسته‌ای الجی گروپ
+                فروشگاه چند منظوره گروه لشگری
               </span>
             </Link>
           </div>
@@ -179,7 +179,7 @@ export function Header() {
           />
           <div className="absolute inset-y-0 end-0 w-[86%] max-w-sm overflow-y-auto bg-card p-4">
             <div className="mb-4 flex items-center justify-between">
-              <span className="text-lg font-black text-brand">LGR Group</span>
+              <span className="text-lg font-black text-brand">Lashgari Group</span>
               <button type="button" aria-label="بستن منو" onClick={() => setMobileMenu(false)}>
                 <X className="size-5" />
               </button>

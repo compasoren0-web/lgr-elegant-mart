@@ -7,9 +7,9 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "ورود و حساب کاربری | الجی گروپ" },
-      { name: "description", content: "ورود با رمز عبور یا کد یک‌بار مصرف پیامکی و مدیریت سفارش‌های شما در الجی گروپ." },
-      { property: "og:title", content: "ورود و حساب کاربری | الجی گروپ" },
+      { title: "ورود و حساب کاربری | گروه لشگری" },
+      { name: "description", content: "ورود با رمز عبور یا کد یک‌بار مصرف پیامکی و مدیریت سفارش‌های شما در گروه لشگری." },
+      { property: "og:title", content: "ورود و حساب کاربری | گروه لشگری" },
       { property: "og:description", content: "ورود سریع با کد پیامکی و پیگیری سفارش‌ها." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/account") },
@@ -27,7 +27,7 @@ function AccountPage() {
     <div className="mx-auto max-w-7xl px-4 py-6">
       <div className="grid gap-5 lg:grid-cols-[380px_minmax(0,1fr)]">
         <section className="rounded-3xl border border-border bg-card p-5">
-          <h1 className="text-xl font-black">ورود به الجی گروپ</h1>
+          <h1 className="text-xl font-black">ورود به گروه لشگری</h1>
           <p className="mt-1 text-xs text-muted-foreground">برای پیگیری سفارش‌ها و خرید سریع‌تر وارد شوید.</p>
 
           <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-secondary p-1 text-xs font-bold">

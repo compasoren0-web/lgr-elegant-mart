@@ -83,16 +83,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "الجی گروپ | فروشگاه اینترنتی چند دسته‌ای" },
+      { title: "گروه لشگری | فروشگاه اینترنتی چند منظوره" },
       {
         name: "description",
         content:
-          "خرید لوازم خانگی، کالای خواب، مواد غذایی، پلاستیک، لوازم‌التحریر و پوشاک با تضمین اصالت از الجی گروپ.",
+          "خرید لوازم خانگی، کالای خواب، مواد غذایی، پلاستیک، لوازم‌التحریر و پوشاک با تضمین اصالت از گروه لشگری.",
       },
       { name: "author", content: "Lashgari Group" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "theme-color", content: "#1e3a8a" },
-      { property: "og:site_name", content: "لشکری گروپ" },
+      { property: "og:site_name", content: "گروه لشگری" },
       { property: "og:locale", content: "fa_IR" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -118,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "OnlineStore",
           "@id": `${SITE_URL}/#organization`,
-          name: "لشکری گروپ",
+          name: "گروه لشگری",
           alternateName: ["Lashgari Group", "LGR Group"],
           url: `${SITE_URL}/`,
           inLanguage: "fa-IR",

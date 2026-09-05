@@ -29,9 +29,9 @@ export function Footer() {
 
         <div className="grid gap-8 py-10 md:grid-cols-4">
           <div className="md:col-span-1">
-            <p className="text-xl font-black text-brand">LGR Group</p>
+            <p className="text-xl font-black text-brand">Lashgari Group</p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              فروشگاه اینترنتی الجی گروپ؛ عرضه‌کننده لوازم خانگی، کالای خواب، مواد غذایی، پلاستیک، لوازم‌التحریر و پوشاک
+              فروشگاه اینترنتی گروه لشگری؛ عرضه‌کننده لوازم خانگی، کالای خواب، مواد غذایی، پلاستیک، لوازم‌التحریر و پوشاک
               با تضمین اصالت و قیمت منصفانه.
             </p>
             <div className="mt-4 flex gap-2">
@@ -82,7 +82,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link to="/blog" className="hover:text-brand">
-                  مجله الجی گروپ
+                  مجله گروه لشگری
                 </Link>
               </li>
               <li>
@@ -97,7 +97,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-border py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© تمامی حقوق این سایت برای لشکری گروپ (lashgarigroup.ir) محفوظ است.</p>
+          <p>© تمامی حقوق این سایت برای گروه لشگری (lashgarigroup.ir) محفوظ است.</p>
           <p>پرداخت امن با درگاه‌های زرین‌پال، آیدی‌پی و نکست‌پی</p>
         </div>
       </div>

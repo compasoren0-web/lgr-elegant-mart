@@ -5,10 +5,10 @@ import { posts } from "@/data/catalog";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "مجله الجی گروپ | راهنمای خرید و سبک زندگی" },
-      { name: "description", content: "راهنمای خرید لوازم خانگی، کالای خواب و مواد غذایی؛ مقالات کاربردی تیم کارشناسان الجی گروپ." },
-      { property: "og:title", content: "مجله الجی گروپ | راهنمای خرید" },
-      { property: "og:description", content: "مقالات و راهنمای خرید تخصصی تیم الجی گروپ." },
+      { title: "مجله گروه لشگری | راهنمای خرید و سبک زندگی" },
+      { name: "description", content: "راهنمای خرید لوازم خانگی، کالای خواب و مواد غذایی؛ مقالات کاربردی تیم کارشناسان گروه لشگری." },
+      { property: "og:title", content: "مجله گروه لشگری | راهنمای خرید" },
+      { property: "og:description", content: "مقالات و راهنمای خرید تخصصی تیم گروه لشگری." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/blog") },
     ],
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog")({
 function BlogPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
-      <h1 className="mb-1 text-2xl font-black">مجله الجی گروپ</h1>
+      <h1 className="mb-1 text-2xl font-black">مجله گروه لشگری</h1>
       <p className="mb-5 text-sm text-muted-foreground">راهنمای خرید و نکات کاربردی از کارشناسان ما</p>
       <div className="grid gap-4 md:grid-cols-3">
         {posts.map((p) => (

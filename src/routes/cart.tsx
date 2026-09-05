@@ -8,10 +8,10 @@ import { useStore } from "@/lib/store";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "سبد خرید | الجی گروپ" },
+      { title: "سبد خرید | گروه لشگری" },
       { name: "description", content: "بررسی سبد خرید و تکمیل سفارش با پرداخت امن از طریق درگاه‌های زرین‌پال، آیدی‌پی و نکست‌پی." },
-      { property: "og:title", content: "سبد خرید | الجی گروپ" },
-      { property: "og:description", content: "تکمیل سفارش و پرداخت امن در فروشگاه الجی گروپ." },
+      { property: "og:title", content: "سبد خرید | گروه لشگری" },
+      { property: "og:description", content: "تکمیل سفارش و پرداخت امن در فروشگاه گروه لشگری." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/cart") },
       { name: "robots", content: "noindex" },

@@ -7,10 +7,10 @@ import { useStore } from "@/lib/store";
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
     meta: [
-      { title: "علاقه‌مندی‌ها | الجی گروپ" },
-      { name: "description", content: "لیست کالاهای مورد علاقه شما در فروشگاه الجی گروپ برای مقایسه و خرید بعدی." },
-      { property: "og:title", content: "علاقه‌مندی‌ها | الجی گروپ" },
-      { property: "og:description", content: "کالاهای ذخیره‌شده شما در الجی گروپ." },
+      { title: "علاقه‌مندی‌ها | گروه لشگری" },
+      { name: "description", content: "لیست کالاهای مورد علاقه شما در فروشگاه گروه لشگری برای مقایسه و خرید بعدی." },
+      { property: "og:title", content: "علاقه‌مندی‌ها | گروه لشگری" },
+      { property: "og:description", content: "کالاهای ذخیره‌شده شما در گروه لشگری." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/wishlist") },
       { name: "robots", content: "noindex" },

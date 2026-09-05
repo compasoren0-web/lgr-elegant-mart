@@ -16,9 +16,9 @@ import { ProductCard } from "@/components/store/ProductCard";
 import { FlashCountdown } from "@/components/store/FlashCountdown";
 import { useStore } from "@/lib/store";
 
-const title = "الجی گروپ | خرید لوازم خانگی، کالای خواب و مواد غذایی";
+const title = "گروه لشگری | خرید لوازم خانگی، کالای خواب و مواد غذایی";
 const description =
-  "فروشگاه اینترنتی الجی گروپ؛ خرید تلویزیون، یخچال، لباسشویی، تشک و کالای خواب، برنج و روغن، پلاستیک، لوازم‌التحریر و پوشاک با تضمین اصالت و ارسال سریع.";
+  "فروشگاه اینترنتی گروه لشگری؛ خرید تلویزیون، یخچال، لباسشویی، تشک و کالای خواب، برنج و روغن، پلاستیک، لوازم‌التحریر و پوشاک با تضمین اصالت و ارسال سریع.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebSite",
           "@id": `${SITE_URL}/#website`,
-          name: "لشکری گروپ",
+          name: "گروه لشگری",
           alternateName: "Lashgari Group",
           url: `${SITE_URL}/`,
           inLanguage: "fa-IR",
@@ -108,7 +108,7 @@ function Index() {
         </div>
       </section>
 
-      <ProductRail title="پیشنهاد ویژه الجی گروپ" subtitle="منتخب کارشناسان ما" items={featured} />
+      <ProductRail title="پیشنهاد ویژه گروه لشگری" subtitle="منتخب کارشناسان ما" items={featured} />
 
       <section className="grid gap-3 py-4 sm:grid-cols-3">
         {categories.slice(0, 3).map((c, i) => (
@@ -140,7 +140,7 @@ function Index() {
 
       <section className="py-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-extrabold sm:text-xl">مجله الجی گروپ</h2>
+          <h2 className="text-lg font-extrabold sm:text-xl">مجله گروه لشگری</h2>
           <Link to="/blog" className="text-xs font-bold text-brand hover:underline">
             همه مقالات
           </Link>

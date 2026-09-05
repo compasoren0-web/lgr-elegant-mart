@@ -5,10 +5,10 @@ import { categories } from "@/data/catalog";
 export const Route = createFileRoute("/categories")({
   head: () => ({
     meta: [
-      { title: "دسته‌بندی محصولات | الجی گروپ" },
-      { name: "description", content: "همه دسته‌بندی‌های فروشگاه الجی گروپ؛ از لوازم خانگی و کالای خواب تا مواد غذایی و پوشاک." },
-      { property: "og:title", content: "دسته‌بندی محصولات | الجی گروپ" },
-      { property: "og:description", content: "مرور سریع تمام دسته‌بندی‌ها و زیرشاخه‌های فروشگاه الجی گروپ." },
+      { title: "دسته‌بندی محصولات | گروه لشگری" },
+      { name: "description", content: "همه دسته‌بندی‌های فروشگاه گروه لشگری؛ از لوازم خانگی و کالای خواب تا مواد غذایی و پوشاک." },
+      { property: "og:title", content: "دسته‌بندی محصولات | گروه لشگری" },
+      { property: "og:description", content: "مرور سریع تمام دسته‌بندی‌ها و زیرشاخه‌های فروشگاه گروه لشگری." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/categories") },
     ],
