@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { absUrl, SITE_URL } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 import { categories } from "@/data/catalog";
 
 export const Route = createFileRoute("/categories")({

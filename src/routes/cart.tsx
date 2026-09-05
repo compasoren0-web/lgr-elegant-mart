@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { absUrl, SITE_URL } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { formatPrice } from "@/data/catalog";

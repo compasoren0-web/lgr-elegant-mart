@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { absUrl, SITE_URL } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Check, Heart, MessageCircleQuestion, PlayCircle, ShieldCheck, Truck, Undo2 } from "lucide-react";
 import { toast } from "sonner";

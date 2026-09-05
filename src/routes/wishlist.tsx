@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { absUrl, SITE_URL } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 import { products } from "@/data/catalog";
 import { ProductCard } from "@/components/store/ProductCard";
 import { useStore } from "@/lib/store";

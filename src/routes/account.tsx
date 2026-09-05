@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { absUrl, SITE_URL } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bell, Package, Smartphone, User } from "lucide-react";
 import { toast } from "sonner";
@@ -13,6 +13,7 @@ export const Route = createFileRoute("/account")({
       { property: "og:description", content: "ورود سریع با کد پیامکی و پیگیری سفارش‌ها." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/account") },
+      { name: "robots", content: "noindex, follow" },
     ],
     links: [{ rel: "canonical", href: absUrl("/account") }],
   }),

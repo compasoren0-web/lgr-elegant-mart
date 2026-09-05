@@ -97,7 +97,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-border py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© تمامی حقوق این سایت برای الجی گروپ (LGRGroup.ir) محفوظ است.</p>
+          <p>© تمامی حقوق این سایت برای لشکری گروپ (lashgarigroup.ir) محفوظ است.</p>
           <p>پرداخت امن با درگاه‌های زرین‌پال، آیدی‌پی و نکست‌پی</p>
         </div>
       </div>

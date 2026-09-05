@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { absUrl, SITE_URL } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 import { z } from "zod";
 import { BadgeCheck, CalendarClock, FileCheck2, Phone, ShieldCheck } from "lucide-react";
 import nikartImg from "@/assets/installments/nikart.png";

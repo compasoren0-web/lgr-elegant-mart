@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { absUrl, SITE_URL } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { byCategory, formatPrice, getCategory } from "@/data/catalog";
