@@ -22,12 +22,18 @@ function msUntilFridayEnd(now: Date) {
 const two = (n: number) => String(n).padStart(2, "0");
 
 export function FlashCountdown() {
-  const [left, setLeft] = useState(() => msUntilFridayEnd(new Date()));
+  const [left, setLeft] = useState<number | null>(null);
 
   useEffect(() => {
+    setLeft(msUntilFridayEnd(new Date()));
     const id = setInterval(() => setLeft(msUntilFridayEnd(new Date())), 1000);
     return () => clearInterval(id);
   }, []);
+
+  if (left === null) {
+    return <span className="flex h-[26px] w-32 shrink-0 rounded-full bg-card/60" aria-hidden />;
+  }
+
 
   const total = Math.max(0, Math.floor(left / 1000));
   const days = Math.floor(total / 86400);
