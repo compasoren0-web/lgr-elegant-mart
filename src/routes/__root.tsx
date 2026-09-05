@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "گروه لشگری | فروشگاه اینترنتی چند دسته‌ای" },
+      { title: "گروه لشگری | فروشگاه اینترنتی چند منظوره" },
       {
         name: "description",
         content:
@@ -119,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "OnlineStore",
           "@id": `${SITE_URL}/#organization`,
           name: "گروه لشگری",
-          alternateName: ["Lashgari Group", "Lashgari Group"],
+          alternateName: ["Lashgari Group", "LGR Group"],
           url: `${SITE_URL}/`,
           inLanguage: "fa-IR",
           areaServed: "IR",
