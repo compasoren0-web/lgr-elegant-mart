@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { StoreProvider } from "@/lib/store";
+import { SITE_URL } from "@/lib/seo";
 import { Header } from "../components/store/Header";
 import { Footer } from "../components/store/Footer";
 import { MobileTabBar } from "../components/store/MobileTabBar";
