@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absUrl } from "@/lib/seo";
 import { z } from "zod";
 import { BadgeCheck, CalendarClock, FileCheck2, Phone, ShieldCheck } from "lucide-react";
 import nikartImg from "@/assets/installments/nikart.png";
@@ -21,9 +22,9 @@ export const Route = createFileRoute("/installments")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/installments" },
+      { property: "og:url", content: absUrl("/installments") },
     ],
-    links: [{ rel: "canonical", href: "/installments" }],
+    links: [{ rel: "canonical", href: absUrl("/installments") }],
   }),
   component: InstallmentsPage,
 });

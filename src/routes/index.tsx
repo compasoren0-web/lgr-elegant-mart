@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absUrl, SITE_URL } from "@/lib/seo";
 import { ArrowLeft, Flame } from "lucide-react";
 import {
   bestSellers,
@@ -27,25 +28,33 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: absUrl("/") },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: absUrl("/") }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "LGR Group",
-          url: "https://LGRGroup.ir",
+          "@id": `${SITE_URL}/#website`,
+          name: "لشکری گروپ",
+          alternateName: "Lashgari Group",
+          url: `${SITE_URL}/`,
+          inLanguage: "fa-IR",
+          publisher: { "@id": `${SITE_URL}/#organization` },
           potentialAction: {
             "@type": "SearchAction",
-            target: "https://LGRGroup.ir/search?q={search_term_string}",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+            },
             "query-input": "required name=search_term_string",
           },
         }),
       },
     ],
+
   }),
   component: Index,
 });

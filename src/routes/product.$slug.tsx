@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { absUrl } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Check, Heart, MessageCircleQuestion, PlayCircle, ShieldCheck, Truck, Undo2 } from "lucide-react";
 import { toast } from "sonner";
@@ -26,9 +27,9 @@ export const Route = createFileRoute("/product/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
-        { property: "og:url", content: `/product/${params.slug}` },
+        { property: "og:url", content: absUrl(`/product/${params.slug}`) },
       ],
-      links: [{ rel: "canonical", href: `/product/${params.slug}` }],
+      links: [{ rel: "canonical", href: absUrl(`/product/${params.slug}`) }],
       scripts: [
         {
           type: "application/ld+json",
@@ -36,6 +37,9 @@ export const Route = createFileRoute("/product/$slug")({
             "@context": "https://schema.org",
             "@type": "Product",
             name: loaderData.title,
+            description,
+            sku: params.slug,
+            url: absUrl(`/product/${params.slug}`),
             brand: { "@type": "Brand", name: loaderData.brand },
             aggregateRating: {
               "@type": "AggregateRating",
@@ -46,11 +50,31 @@ export const Route = createFileRoute("/product/$slug")({
               "@type": "Offer",
               price: loaderData.price,
               priceCurrency: "IRR",
+              url: absUrl(`/product/${params.slug}`),
               availability: "https://schema.org/InStock",
+              itemCondition: "https://schema.org/NewCondition",
             },
           }),
         },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "خانه", item: absUrl("/") },
+              { "@type": "ListItem", position: 2, name: "محصولات", item: absUrl("/categories") },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: loaderData.title,
+                item: absUrl(`/product/${params.slug}`),
+              },
+            ],
+          }),
+        },
       ],
+
     };
   },
   component: ProductPage,

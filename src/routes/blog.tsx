@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/seo";
 import { posts } from "@/data/catalog";
 
 export const Route = createFileRoute("/blog")({
@@ -9,9 +10,9 @@ export const Route = createFileRoute("/blog")({
       { property: "og:title", content: "مجله الجی گروپ | راهنمای خرید" },
       { property: "og:description", content: "مقالات و راهنمای خرید تخصصی تیم الجی گروپ." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/blog" },
+      { property: "og:url", content: absUrl("/blog") },
     ],
-    links: [{ rel: "canonical", href: "/blog" }],
+    links: [{ rel: "canonical", href: absUrl("/blog") }],
   }),
   component: BlogPage,
 });

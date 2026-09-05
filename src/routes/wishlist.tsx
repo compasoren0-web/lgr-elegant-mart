@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absUrl } from "@/lib/seo";
 import { products } from "@/data/catalog";
 import { ProductCard } from "@/components/store/ProductCard";
 import { useStore } from "@/lib/store";
@@ -11,10 +12,10 @@ export const Route = createFileRoute("/wishlist")({
       { property: "og:title", content: "علاقه‌مندی‌ها | الجی گروپ" },
       { property: "og:description", content: "کالاهای ذخیره‌شده شما در الجی گروپ." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/wishlist" },
+      { property: "og:url", content: absUrl("/wishlist") },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "/wishlist" }],
+    links: [{ rel: "canonical", href: absUrl("/wishlist") }],
   }),
   component: WishlistPage,
 });
