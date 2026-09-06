@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { categories, products } from "@/data/catalog";
+import { articles } from "@/data/articles";
 import { SITE_URL } from "@/lib/seo";
 
 function urlEntry(path: string, priority: string, changefreq: string) {
