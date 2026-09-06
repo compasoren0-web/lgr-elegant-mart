@@ -7,9 +7,9 @@ import {
   featured,
   flashSales,
   newArrivals,
-  posts,
   products,
 } from "@/data/catalog";
+import { articles } from "@/data/articles";
 import { HeroSlider } from "@/components/store/HeroSlider";
 import { ProductRail } from "@/components/store/ProductRail";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -146,12 +146,27 @@ function Index() {
           </Link>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
-          {posts.map((p) => (
-            <article key={p.slug} className="rounded-2xl border border-border bg-card p-5">
-              <span className="rounded-full bg-emerald-soft px-3 py-1 text-[11px] font-bold text-emerald">{p.tag}</span>
-              <h3 className="mt-3 text-sm font-extrabold leading-6">{p.title}</h3>
-              <p className="mt-2 text-xs leading-6 text-muted-foreground">{p.excerpt}</p>
-            </article>
+          {articles.map((p) => (
+            <Link
+              key={p.slug}
+              to="/blog/$slug"
+              params={{ slug: p.slug }}
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_oklch(0.53_0.03_258/0.18),0_8px_22px_-10px_oklch(0.53_0.03_258/0.35)]"
+            >
+              <img
+                src={p.cover}
+                alt={p.title}
+                loading="lazy"
+                width={1280}
+                height={720}
+                className="aspect-video w-full object-cover"
+              />
+              <div className="p-5">
+                <span className="rounded-full bg-emerald-soft px-3 py-1 text-[11px] font-bold text-emerald">{p.tag}</span>
+                <h3 className="mt-3 text-sm font-extrabold leading-6 group-hover:text-brand">{p.title}</h3>
+                <p className="mt-2 text-xs leading-6 text-muted-foreground">{p.excerpt}</p>
+              </div>
+            </Link>
           ))}
         </div>
       </section>

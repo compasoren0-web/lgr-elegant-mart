@@ -3,7 +3,7 @@ import { Headphones, Instagram, Send, ShieldCheck, Truck } from "lucide-react";
 import { categories } from "@/data/catalog";
 
 const trust = [
-  { icon: Truck, title: "ارسال سریع", text: "قزوین یک روز کاری (رایگان)\nتهران و کرج 24 ساعته کاری (رایگان)\nمابقی شهرها در اسرع وقت" },
+  { icon: Truck, title: "ارسال سریع", text: "ارسال در سریع ترین زمان ممکن" },
   { icon: ShieldCheck, title: "ضمانت اصالت کالا", text: "گارانتی کالا" },
   
   { icon: Headphones, title: "پشتیبانی روزهای کاری هفته مستمر", text: "مشاوره تخصصی خرید کالا" },
