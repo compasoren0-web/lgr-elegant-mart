@@ -15,6 +15,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as InstallmentsRouteImport } from './routes/installments'
+import { Route as OrderRequestRouteImport } from './routes/order-request'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -50,6 +51,11 @@ const CategoriesRoute = CategoriesRouteImport.update({
 const InstallmentsRoute = InstallmentsRouteImport.update({
   id: '/installments',
   path: '/installments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderRequestRoute = OrderRequestRouteImport.update({
+  id: '/order-request',
+  path: '/order-request',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
   '/installments': typeof InstallmentsRoute
+  '/order-request': typeof OrderRequestRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wishlist': typeof WishlistRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
   '/installments': typeof InstallmentsRoute
+  '/order-request': typeof OrderRequestRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wishlist': typeof WishlistRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
   '/installments': typeof InstallmentsRoute
+  '/order-request': typeof OrderRequestRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wishlist': typeof WishlistRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/categories'
     | '/installments'
+    | '/order-request'
     | '/search'
     | '/sitemap.xml'
     | '/wishlist'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/categories'
     | '/installments'
+    | '/order-request'
     | '/search'
     | '/sitemap.xml'
     | '/wishlist'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/categories'
     | '/installments'
+    | '/order-request'
     | '/search'
     | '/sitemap.xml'
     | '/wishlist'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CategoriesRoute: typeof CategoriesRoute
   InstallmentsRoute: typeof InstallmentsRoute
+  OrderRequestRoute: typeof OrderRequestRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WishlistRoute: typeof WishlistRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/installments'
       fullPath: '/installments'
       preLoaderRoute: typeof InstallmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-request': {
+      id: '/order-request'
+      path: '/order-request'
+      fullPath: '/order-request'
+      preLoaderRoute: typeof OrderRequestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -291,6 +311,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CategoriesRoute: CategoriesRoute,
   InstallmentsRoute: InstallmentsRoute,
+  OrderRequestRoute: OrderRequestRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WishlistRoute: WishlistRoute,
