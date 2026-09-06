@@ -7,9 +7,9 @@ import {
   featured,
   flashSales,
   newArrivals,
-  posts,
   products,
 } from "@/data/catalog";
+import { articles } from "@/data/articles";
 import { HeroSlider } from "@/components/store/HeroSlider";
 import { ProductRail } from "@/components/store/ProductRail";
 import { ProductCard } from "@/components/store/ProductCard";
