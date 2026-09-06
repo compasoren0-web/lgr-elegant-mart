@@ -15,6 +15,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           urlEntry("/categories", "0.8", "weekly"),
           urlEntry("/installments", "0.7", "monthly"),
           urlEntry("/blog", "0.6", "weekly"),
+          ...articles.map((a) => urlEntry(`/blog/${a.slug}`, "0.6", "monthly")),
           ...categories.map((c) => urlEntry(`/category/${c.slug}`, "0.8", "daily")),
           ...products.map((p) => urlEntry(`/product/${p.slug}`, "0.7", "weekly")),
         ];
