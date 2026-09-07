@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft, CreditCard, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronLeft, CreditCard, Menu, PackagePlus, Search, ShoppingBag, User, X } from "lucide-react";
 import { categories, formatPrice, searchProducts } from "@/data/catalog";
 import { useStore } from "@/lib/store";
 
 export function Header() {
-  const { count, wishlist } = useStore();
+  const { count } = useStore();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -194,6 +194,14 @@ export function Header() {
                 خرید اقساطی
               </span>
               <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] text-emerald-foreground">۴ تا ۱۲ قسط</span>
+            </Link>
+            <Link
+              to="/order-request"
+              onClick={() => setMobileMenu(false)}
+              className="mb-3 flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-extrabold"
+            >
+              <PackagePlus className="size-4" />
+              سفارش محصول
             </Link>
             <ul className="space-y-3">
               {categories.map((c) => (
