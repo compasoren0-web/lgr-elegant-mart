@@ -81,7 +81,7 @@ export function Header() {
             )}
           </form>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5 lg:me-8">
             <Link
               to="/account"
               className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
@@ -90,13 +90,13 @@ export function Header() {
               ورود | ثبت‌نام
             </Link>
             <Link
-              to="/wishlist"
-              aria-label="علاقه‌مندی‌ها"
-              className="relative hidden size-10 place-items-center rounded-xl bg-secondary lg:grid"
+              to="/order-request"
+              className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
             >
-              <Heart className="size-5" />
-              {wishlist.length > 0 && <span className="absolute top-1 size-2 rounded-full bg-orange end-1.5" />}
+              <PackagePlus className="size-4" />
+              سفارش محصول
             </Link>
+
             <Link
               to="/cart"
               aria-label="سبد خرید"
