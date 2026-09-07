@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft, CreditCard, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronLeft, CreditCard, Menu, PackagePlus, Search, ShoppingBag, User, X } from "lucide-react";
 import { categories, formatPrice, searchProducts } from "@/data/catalog";
 import { useStore } from "@/lib/store";
 
 export function Header() {
-  const { count, wishlist } = useStore();
+  const { count } = useStore();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -47,7 +47,7 @@ export function Header() {
             </Link>
           </div>
 
-          <form onSubmit={submit} className="relative min-w-0">
+          <form onSubmit={submit} className="relative min-w-0 lg:max-w-md">
             <div className="flex items-center gap-2 rounded-2xl border border-border bg-secondary px-3 py-2.5 focus-within:border-brand">
               <Search className="size-4 shrink-0 text-muted-foreground" />
               <input
@@ -81,7 +81,7 @@ export function Header() {
             )}
           </form>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5 lg:me-8">
             <Link
               to="/account"
               className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
@@ -90,13 +90,13 @@ export function Header() {
               ورود | ثبت‌نام
             </Link>
             <Link
-              to="/wishlist"
-              aria-label="علاقه‌مندی‌ها"
-              className="relative hidden size-10 place-items-center rounded-xl bg-secondary lg:grid"
+              to="/order-request"
+              className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
             >
-              <Heart className="size-5" />
-              {wishlist.length > 0 && <span className="absolute top-1 size-2 rounded-full bg-orange end-1.5" />}
+              <PackagePlus className="size-4" />
+              سفارش محصول
             </Link>
+
             <Link
               to="/cart"
               aria-label="سبد خرید"
@@ -194,6 +194,14 @@ export function Header() {
                 خرید اقساطی
               </span>
               <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] text-emerald-foreground">۴ تا ۱۲ قسط</span>
+            </Link>
+            <Link
+              to="/order-request"
+              onClick={() => setMobileMenu(false)}
+              className="mb-3 flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-extrabold"
+            >
+              <PackagePlus className="size-4" />
+              سفارش محصول
             </Link>
             <ul className="space-y-3">
               {categories.map((c) => (
