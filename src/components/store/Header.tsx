@@ -47,7 +47,7 @@ export function Header() {
             </Link>
           </div>
 
-          <form onSubmit={submit} className="relative min-w-0">
+          <form onSubmit={submit} className="relative min-w-0 lg:max-w-md">
             <div className="flex items-center gap-2 rounded-2xl border border-border bg-secondary px-3 py-2.5 focus-within:border-brand">
               <Search className="size-4 shrink-0 text-muted-foreground" />
               <input
