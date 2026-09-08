@@ -201,4 +201,22 @@ export const articles: Article[] = [
   },
 ];
 
+import { guideArticles } from "./guides";
+
+/** همه مقالات مجله: سه راهنمای اصلی + راهنمای تخصصی همه زیرمجموعه‌ها */
+export const articles: Article[] = [...baseArticles, ...guideArticles];
+
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
+
+/**
+ * سه مقاله‌ی روز برای صفحه اصلی؛ هر روز به سه مقاله‌ی بعدی می‌چرخد
+ * و پس از رسیدن به آخر، دوباره از ابتدا شروع می‌شود.
+ */
+export const dailyArticles = (count = 3, now: Date = new Date()): Article[] => {
+  const total = articles.length;
+  if (total === 0) return [];
+  const dayIndex = Math.floor(now.getTime() / 86_400_000);
+  const start = ((dayIndex * count) % total + total) % total;
+  return Array.from({ length: Math.min(count, total) }, (_, i) => articles[(start + i) % total]!);
+};
+
