@@ -23,7 +23,7 @@ export type Article = {
   blocks: ArticleBlock[];
 };
 
-export const articles: Article[] = [
+const baseArticles: Article[] = [
   {
     slug: "choose-tv",
     title: "راهنمای خرید تلویزیون؛ QLED یا OLED؟",
