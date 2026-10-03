@@ -12,7 +12,7 @@ export type ApplianceSeed = {
 export const applianceSeeds: ApplianceSeed[] = [
   {
     "slug": "lg-11967551",
-    "title": "اتو فیلیپس مدل 4909",
+    "title": "اتو فیلیپس مدل 5050",
     "brand": "فیلیپس",
     "sub": "iron",
     "price": 28700000,
