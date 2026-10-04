@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ClipboardList, PackagePlus, Send } from "lucide-react";
+import { ClipboardList, Clock3, PackagePlus, Send } from "lucide-react";
 import { absUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/order-request")({
   head: () => ({
     meta: [
-      { title: "سفارش محصول | گروه لشگری" },
+      { title: "محصول سفارشی | گروه لشگری" },
       {
         name: "description",
         content:
           "مشخصات کالای مورد نظر خود را ثبت کنید تا کارشناسان گروه لشگری امکان تهیه و قیمت آن را به شما اعلام کنند.",
       },
-      { property: "og:title", content: "سفارش محصول | گروه لشگری" },
+      { property: "og:title", content: "محصول سفارشی | گروه لشگری" },
       {
         property: "og:description",
         content: "درخواست تهیه کالای دلخواه از فروشگاه چند منظوره گروه لشگری.",
@@ -76,7 +76,28 @@ const socials = [
   },
 ];
 
+type TrackedRequest = { id: string; product: string; createdAt: number };
+const STORAGE_KEY = "lgr-order-requests";
+const RESPONSE_HOURS = 24;
+
+const makeId = () => {
+  const d = new Date();
+  const ymd = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  return `LGR-${ymd}-${Math.floor(1000 + Math.random() * 9000)}`;
+};
+
+const faTime = (ts: number) =>
+  new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(ts));
+
 function OrderRequestPage() {
+  const [tracked, setTracked] = useState<TrackedRequest[]>([]);
+  useEffect(() => {
+    try {
+      setTracked(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    } catch {
+      setTracked([]);
+    }
+  }, []);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -105,8 +126,17 @@ function OrderRequestPage() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.product.trim()) return;
+    const id = makeId();
+    const entry: TrackedRequest = { id, product: form.product.trim(), createdAt: Date.now() };
+    const next = [entry, ...tracked].slice(0, 20);
+    setTracked(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* storage unavailable */
+    }
     setSent(true);
-    window.open(`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    window.open(`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(`${message}\nشناسه درخواست: ${id}`)}`, "_blank", "noopener");
   };
 
   const field = "w-full rounded-xl border border-border bg-secondary px-3 py-2.5 text-sm outline-none focus:border-brand";
@@ -118,7 +148,7 @@ function OrderRequestPage() {
           <PackagePlus className="size-6" />
         </span>
         <div>
-          <h1 className="text-2xl font-black">سفارش محصول</h1>
+          <h1 className="text-2xl font-black">محصول سفارشی</h1>
           <p className="text-sm text-muted-foreground">
             مشخصات کالای مورد نظرتان را بنویسید؛ امکان تهیه و قیمت را به شما اعلام می‌کنیم.
           </p>
@@ -182,10 +212,38 @@ function OrderRequestPage() {
 
         {sent && (
           <p className="mt-4 rounded-xl bg-emerald-soft px-3 py-2.5 text-sm font-bold text-emerald">
-            درخواست شما آماده ارسال شد. پیام در واتساپ باز می‌شود؛ آن را ارسال کنید تا کارشناسان ما پاسخ دهند.
+            درخواست شما با شناسه {tracked[0]?.id} ثبت شد. پیام در واتساپ باز می‌شود؛ آن را ارسال کنید. پاسخ تقریباً ظرف ۲۴ ساعت کاری.
           </p>
         )}
       </form>
+
+      {tracked.length > 0 && (
+        <section id="track" className="mt-8 rounded-3xl border border-border bg-card p-5">
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-black">
+            <Clock3 className="size-5 text-brand" />
+            پیگیری درخواست‌های من
+          </h2>
+          <ul className="space-y-2">
+            {tracked.map((r) => {
+              const due = r.createdAt + RESPONSE_HOURS * 3_600_000;
+              return (
+                <li key={r.id} className="flex flex-col gap-1 rounded-xl bg-secondary px-3 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="num font-extrabold text-brand" dir="ltr">{r.id}</p>
+                    <p className="truncate text-xs text-muted-foreground">{r.product} — ثبت: {faTime(r.createdAt)}</p>
+                  </div>
+                  <span className="shrink-0 rounded-lg bg-orange-soft px-2 py-1 text-[11px] font-bold text-orange">
+                    پاسخ تا حدود {faTime(due)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-xs text-muted-foreground">
+            زمان تقریبی پاسخ کارشناسان: حداکثر {RESPONSE_HOURS.toLocaleString("fa-IR")} ساعت در روزهای کاری. برای پیگیری، شناسه را در پیام‌رسان برای ما بفرستید.
+          </p>
+        </section>
+      )}
 
       <section className="mt-8">
         <h2 className="mb-3 text-lg font-black">ارتباط مستقیم با ما</h2>
