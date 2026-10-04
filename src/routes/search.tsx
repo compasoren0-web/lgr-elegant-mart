@@ -9,7 +9,10 @@ export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
       { title: "جستجوی کالا | گروه لشگری" },
-      { name: "description", content: "جستجوی سریع در میان هزاران کالای فروشگاه گروه لشگری بر اساس نام محصول یا برند." },
+      {
+        name: "description",
+        content: "جستجوی سریع در میان هزاران کالای فروشگاه گروه لشگری بر اساس نام محصول یا برند.",
+      },
       { property: "og:title", content: "جستجوی کالا | گروه لشگری" },
       { property: "og:description", content: "جستجوی هوشمند کالا در گروه لشگری." },
       { property: "og:type", content: "website" },
@@ -24,12 +27,16 @@ export const Route = createFileRoute("/search")({
 function SearchPage() {
   const { q } = Route.useSearch();
   const term = (q ?? "").trim();
-  const items = term ? products.filter((p) => p.title.includes(term) || p.brand.includes(term)) : [];
+  const items = term
+    ? products.filter((p) => p.title.includes(term) || p.brand.includes(term))
+    : [];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
       <h1 className="mb-1 text-xl font-black">نتایج جستجو برای «{term}»</h1>
-      <p className="num mb-5 text-xs text-muted-foreground">{items.length.toLocaleString("fa-IR")} کالا یافت شد</p>
+      <p className="num mb-5 text-xs text-muted-foreground">
+        {items.length.toLocaleString("fa-IR")} کالا یافت شد
+      </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
         {items.map((p) => (
           <ProductCard key={p.slug} product={p} />

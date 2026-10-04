@@ -54,7 +54,6 @@ export const Route = createFileRoute("/")({
         }),
       },
     ],
-
   }),
   component: Index,
 });
@@ -78,9 +77,16 @@ function Index() {
               className="group w-20 shrink-0 text-center transition-transform active:-translate-y-0.5 sm:w-auto sm:rounded-2xl sm:border sm:border-border sm:bg-card sm:p-3 sm:transition-all sm:hover:-translate-y-0.5 sm:hover:border-transparent sm:hover:shadow-[0_0_12px_5px_oklch(0.19_0.03_260/0.4)]"
             >
               <span className="mx-auto block size-16 overflow-hidden rounded-full ring-2 ring-brand-soft transition-shadow group-active:shadow-[0_2px_8px_-2px_oklch(0.19_0.03_260/0.25)] sm:size-20">
-                <img src={c.image} alt={c.title} loading="lazy" className="size-full object-cover" />
+                <img
+                  src={c.image}
+                  alt={c.title}
+                  loading="lazy"
+                  className="size-full object-cover"
+                />
               </span>
-              <p className="mt-2 text-[11px] font-bold group-hover:text-brand sm:text-sm">{c.title}</p>
+              <p className="mt-2 text-[11px] font-bold group-hover:text-brand sm:text-sm">
+                {c.title}
+              </p>
             </Link>
           ))}
         </div>
@@ -93,7 +99,9 @@ function Index() {
               <Flame className="size-5 text-orange" fill="currentColor" />
             </span>
             <div className="min-w-0">
-              <h2 className="truncate text-[13px] font-black sm:text-xl">فروش شگفت‌انگیز (جمعه بازار)</h2>
+              <h2 className="truncate text-[13px] font-black sm:text-xl">
+                فروش شگفت‌انگیز (جمعه بازار)
+              </h2>
               <p className="truncate text-[11px] font-bold opacity-90">
                 این تخفیف‌ها فقط روزهای جمعه فعال است
               </p>
@@ -133,9 +141,19 @@ function Index() {
         ))}
       </section>
 
-      <ProductRail title="پرفروش‌ترین‌ها" subtitle="انتخاب هزاران مشتری" items={bestSellers} accent="orange" />
-      <ProductRail title="جدیدترین محصولات" subtitle="تازه رسیده به انبار" items={newArrivals} accent="emerald" />
-      
+      <ProductRail
+        title="پرفروش‌ترین‌ها"
+        subtitle="انتخاب هزاران مشتری"
+        items={bestSellers}
+        accent="orange"
+      />
+      <ProductRail
+        title="جدیدترین محصولات"
+        subtitle="تازه رسیده به انبار"
+        items={newArrivals}
+        accent="emerald"
+      />
+
       {recentItems.length > 0 && <ProductRail title="بازدیدهای اخیر شما" items={recentItems} />}
 
       <section className="py-6">
@@ -162,8 +180,12 @@ function Index() {
                 className="aspect-video w-full object-cover"
               />
               <div className="p-5">
-                <span className="rounded-full bg-emerald-soft px-3 py-1 text-[11px] font-bold text-emerald">{p.tag}</span>
-                <h3 className="mt-3 text-sm font-extrabold leading-6 group-hover:text-brand">{p.title}</h3>
+                <span className="rounded-full bg-emerald-soft px-3 py-1 text-[11px] font-bold text-emerald">
+                  {p.tag}
+                </span>
+                <h3 className="mt-3 text-sm font-extrabold leading-6 group-hover:text-brand">
+                  {p.title}
+                </h3>
                 <p className="mt-2 text-xs leading-6 text-muted-foreground">{p.excerpt}</p>
               </div>
             </Link>

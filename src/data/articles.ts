@@ -177,9 +177,10 @@ const baseArticles: Article[] = [
       { type: "h", text: "جلوگیری از شپشه بدون مواد شیمیایی" },
       {
         type: "list",
-        items: "چند برگ بو یا چوب دارچین لای برنج بگذارید.|کیسه‌های نو ۴۸ ساعت در فریزر بگذارید تا تخم آفت از بین برود.|برنج جدید را روی برنج قدیمی نریزید؛ ظرف را اول خالی و تمیز کنید.|حبوبات را در ظرف‌های کوچک‌تر تقسیم کنید تا هر بار همه‌ی موجودی در معرض هوا نباشد.".split(
-          "|",
-        ),
+        items:
+          "چند برگ بو یا چوب دارچین لای برنج بگذارید.|کیسه‌های نو ۴۸ ساعت در فریزر بگذارید تا تخم آفت از بین برود.|برنج جدید را روی برنج قدیمی نریزید؛ ظرف را اول خالی و تمیز کنید.|حبوبات را در ظرف‌های کوچک‌تر تقسیم کنید تا هر بار همه‌ی موجودی در معرض هوا نباشد.".split(
+            "|",
+          ),
       },
       { type: "h", text: "ماندگاری تقریبی" },
       {
@@ -216,7 +217,6 @@ export const dailyArticles = (count = 3, now: Date = new Date()): Article[] => {
   const total = articles.length;
   if (total === 0) return [];
   const dayIndex = Math.floor(now.getTime() / 86_400_000);
-  const start = ((dayIndex * count) % total + total) % total;
+  const start = (((dayIndex * count) % total) + total) % total;
   return Array.from({ length: Math.min(count, total) }, (_, i) => articles[(start + i) % total]!);
 };
-

@@ -8,7 +8,10 @@ export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
       { title: "ورود و حساب کاربری | گروه لشگری" },
-      { name: "description", content: "ورود با رمز عبور یا کد یک‌بار مصرف پیامکی و مدیریت سفارش‌های شما در گروه لشگری." },
+      {
+        name: "description",
+        content: "ورود با رمز عبور یا کد یک‌بار مصرف پیامکی و مدیریت سفارش‌های شما در گروه لشگری.",
+      },
       { property: "og:title", content: "ورود و حساب کاربری | گروه لشگری" },
       { property: "og:description", content: "ورود سریع با کد پیامکی و پیگیری سفارش‌ها." },
       { property: "og:type", content: "website" },
@@ -28,7 +31,9 @@ function AccountPage() {
       <div className="grid gap-5 lg:grid-cols-[380px_minmax(0,1fr)]">
         <section className="rounded-3xl border border-border bg-card p-5">
           <h1 className="text-xl font-black">ورود به گروه لشگری</h1>
-          <p className="mt-1 text-xs text-muted-foreground">برای پیگیری سفارش‌ها و خرید سریع‌تر وارد شوید.</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            برای پیگیری سفارش‌ها و خرید سریع‌تر وارد شوید.
+          </p>
 
           <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-secondary p-1 text-xs font-bold">
             {(
@@ -59,16 +64,26 @@ function AccountPage() {
               شماره موبایل
               <span className="mt-1.5 flex items-center gap-2 rounded-xl border border-border bg-secondary px-3 py-3">
                 <Smartphone className="size-4 text-muted-foreground" />
-                <input inputMode="numeric" placeholder="۰۹۱۲۳۴۵۶۷۸۹" className="num w-full bg-transparent text-sm outline-none" />
+                <input
+                  inputMode="numeric"
+                  placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+                  className="num w-full bg-transparent text-sm outline-none"
+                />
               </span>
             </label>
             {mode === "password" && (
               <label className="block text-xs font-bold">
                 رمز عبور
-                <input type="password" className="mt-1.5 w-full rounded-xl border border-border bg-secondary px-3 py-3 text-sm outline-none" />
+                <input
+                  type="password"
+                  className="mt-1.5 w-full rounded-xl border border-border bg-secondary px-3 py-3 text-sm outline-none"
+                />
               </label>
             )}
-            <button type="submit" className="w-full rounded-xl bg-brand py-3.5 text-sm font-bold text-brand-foreground">
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-brand py-3.5 text-sm font-bold text-brand-foreground"
+            >
               {mode === "otp" ? "ارسال کد تأیید" : "ورود"}
             </button>
           </form>

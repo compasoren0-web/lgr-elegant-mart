@@ -7,7 +7,11 @@ export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
       { title: "مجله گروه لشگری | راهنمای خرید و سبک زندگی" },
-      { name: "description", content: "راهنمای خرید لوازم خانگی، کالای خواب و مواد غذایی؛ مقالات کاربردی تیم کارشناسان گروه لشگری." },
+      {
+        name: "description",
+        content:
+          "راهنمای خرید لوازم خانگی، کالای خواب و مواد غذایی؛ مقالات کاربردی تیم کارشناسان گروه لشگری.",
+      },
       { property: "og:title", content: "مجله گروه لشگری | راهنمای خرید" },
       { property: "og:description", content: "مقالات و راهنمای خرید تخصصی تیم گروه لشگری." },
       { property: "og:type", content: "website" },
@@ -26,7 +30,9 @@ function BlogLayout() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
       <h1 className="mb-1 text-2xl font-black">مجله گروه لشگری</h1>
-      <p className="mb-5 text-sm text-muted-foreground">راهنمای خرید و نکات کاربردی از کارشناسان ما</p>
+      <p className="mb-5 text-sm text-muted-foreground">
+        راهنمای خرید و نکات کاربردی از کارشناسان ما
+      </p>
       <div className="grid gap-4 md:grid-cols-3">
         {articles.map((p) => (
           <Link
@@ -44,8 +50,12 @@ function BlogLayout() {
               className="aspect-video w-full object-cover"
             />
             <div className="flex flex-1 flex-col p-5">
-              <span className="w-fit rounded-full bg-emerald-soft px-3 py-1 text-[11px] font-bold text-emerald">{p.tag}</span>
-              <h2 className="mt-3 text-base font-extrabold leading-7 group-hover:text-brand">{p.title}</h2>
+              <span className="w-fit rounded-full bg-emerald-soft px-3 py-1 text-[11px] font-bold text-emerald">
+                {p.tag}
+              </span>
+              <h2 className="mt-3 text-base font-extrabold leading-7 group-hover:text-brand">
+                {p.title}
+              </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.excerpt}</p>
               <div className="mt-4 flex items-center justify-between pt-1 text-xs font-bold text-brand">
                 <span className="flex items-center gap-1.5 text-muted-foreground">

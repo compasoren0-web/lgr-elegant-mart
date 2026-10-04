@@ -4,7 +4,10 @@ import { useStore } from "@/lib/store";
 
 export function MobileTabBar() {
   const { count, wishlist } = useStore();
-  const active = { className: "flex flex-col items-center gap-1 text-brand [&_svg]:fill-brand [&_svg]:stroke-brand" };
+  const active = {
+    className:
+      "flex flex-col items-center gap-1 text-brand [&_svg]:fill-brand [&_svg]:stroke-brand",
+  };
   const base = "flex flex-col items-center gap-1 text-muted-foreground";
 
   return (

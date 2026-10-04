@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
 import { absUrl } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check, Heart, MessageCircleQuestion, PlayCircle, ShieldCheck, Truck, Undo2 } from "lucide-react";
+import {
+  Check,
+  Heart,
+  MessageCircleQuestion,
+  PlayCircle,
+  ShieldCheck,
+  Truck,
+  Undo2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { discountPercent, formatPrice, getProduct, relatedTo } from "@/data/catalog";
 import { ProductRail } from "@/components/store/ProductRail";
@@ -13,11 +21,19 @@ export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
     const product = getProduct(params.slug);
     if (!product) throw notFound();
-    return { title: product.title, brand: product.brand, price: product.price, rating: product.rating, reviews: product.reviews };
+    return {
+      title: product.title,
+      brand: product.brand,
+      price: product.price,
+      rating: product.rating,
+      reviews: product.reviews,
+    };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData)
-      return { meta: [{ title: "کالا یافت نشد | گروه لشگری" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: "کالا یافت نشد | گروه لشگری" }, { name: "robots", content: "noindex" }],
+      };
     const title = `${loaderData.title} | گروه لشگری`;
     const description = `خرید ${loaderData.title} از برند ${loaderData.brand} با گارانتی رسمی، ضمانت اصالت کالا و ارسال سریع در فروشگاه گروه لشگری.`;
     return {
@@ -74,20 +90,29 @@ export const Route = createFileRoute("/product/$slug")({
           }),
         },
       ],
-
     };
   },
   component: ProductPage,
 });
 
 const reviewsMock = [
-  { name: "سارا م.", rating: 5, text: "کیفیت ساخت خیلی خوبه و بسته‌بندی سالم رسید. ارسال هم سریع بود." },
+  {
+    name: "سارا م.",
+    rating: 5,
+    text: "کیفیت ساخت خیلی خوبه و بسته‌بندی سالم رسید. ارسال هم سریع بود.",
+  },
   { name: "امیر ک.", rating: 4, text: "نسبت به قیمتش عالیه، فقط دفترچه راهنما فارسی نبود." },
 ];
 
 const qaMock = [
-  { q: "گارانتی این کالا چند ماهه است؟", a: "۱۸ ماه گارانتی رسمی شرکتی با خدمات پس از فروش سراسری." },
-  { q: "ارسال به شهرستان چند روز طول می‌کشد؟", a: "بین ۲ تا ۴ روز کاری بسته به مقصد، با پیک یا باربری." },
+  {
+    q: "گارانتی این کالا چند ماهه است؟",
+    a: "۱۸ ماه گارانتی رسمی شرکتی با خدمات پس از فروش سراسری.",
+  },
+  {
+    q: "ارسال به شهرستان چند روز طول می‌کشد؟",
+    a: "بین ۲ تا ۴ روز کاری بسته به مقصد، با پیک یا باربری.",
+  },
 ];
 
 function ProductPage() {
@@ -106,7 +131,10 @@ function ProductPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-5">
-      <nav aria-label="مسیر" className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <nav
+        aria-label="مسیر"
+        className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
+      >
         <Link to="/" className="hover:text-brand">
           خانه
         </Link>
@@ -133,13 +161,24 @@ function ProductPage() {
                 width={1000}
                 height={1000}
                 fetchPriority="high"
-                className={cn("aspect-square w-full object-cover transition-transform duration-500", zoom && "scale-150")}
+                className={cn(
+                  "aspect-square w-full object-cover transition-transform duration-500",
+                  zoom && "scale-150",
+                )}
               />
             </button>
             <div className="mt-3 flex gap-2">
               {[0, 1, 2].map((i) => (
-                <span key={i} className="size-16 overflow-hidden rounded-xl border border-border bg-card">
-                  <img src={product.image} alt="" loading="lazy" className="size-full object-cover" />
+                <span
+                  key={i}
+                  className="size-16 overflow-hidden rounded-xl border border-border bg-card"
+                >
+                  <img
+                    src={product.image}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover"
+                  />
                 </span>
               ))}
               <span className="grid size-16 place-items-center rounded-xl border border-border bg-secondary text-muted-foreground">
@@ -186,19 +225,32 @@ function ProductPage() {
               <span className="num rounded-full bg-orange px-2 py-0.5 font-bold text-orange-foreground">
                 ٪{off.toLocaleString("fa-IR")} تخفیف
               </span>
-              <span className="num text-muted-foreground line-through">{formatPrice(product.oldPrice!)}</span>
+              <span className="num text-muted-foreground line-through">
+                {formatPrice(product.oldPrice!)}
+              </span>
             </div>
           )}
           <p className="num text-2xl font-black">
-            {formatPrice(product.price)} <span className="text-xs font-medium text-muted-foreground">تومان</span>
+            {formatPrice(product.price)}{" "}
+            <span className="text-xs font-medium text-muted-foreground">تومان</span>
           </p>
 
           <div className="mt-4 flex items-center justify-between rounded-xl bg-secondary p-2">
-            <button type="button" aria-label="کاهش" onClick={() => setQty((q) => Math.max(1, q - 1))} className="size-8 rounded-lg bg-card font-bold">
+            <button
+              type="button"
+              aria-label="کاهش"
+              onClick={() => setQty((q) => Math.max(1, q - 1))}
+              className="size-8 rounded-lg bg-card font-bold"
+            >
               −
             </button>
             <span className="num text-sm font-bold">{qty.toLocaleString("fa-IR")}</span>
-            <button type="button" aria-label="افزایش" onClick={() => setQty((q) => Math.min(product.stock, q + 1))} className="size-8 rounded-lg bg-card font-bold">
+            <button
+              type="button"
+              aria-label="افزایش"
+              onClick={() => setQty((q) => Math.min(product.stock, q + 1))}
+              className="size-8 rounded-lg bg-card font-bold"
+            >
               +
             </button>
           </div>
@@ -254,7 +306,10 @@ function ProductPage() {
                 <tbody>
                   {product.specs.map((s) => (
                     <tr key={s.label} className="border-b border-border">
-                      <th scope="row" className="w-32 py-2.5 text-start font-medium text-muted-foreground">
+                      <th
+                        scope="row"
+                        className="w-32 py-2.5 text-start font-medium text-muted-foreground"
+                      >
                         {s.label}
                       </th>
                       <td className="py-2.5">{s.value}</td>
@@ -296,7 +351,11 @@ function ProductPage() {
         </div>
       </section>
 
-      <ProductRail title="محصولات مرتبط" items={relatedTo(product)} categorySlug={product.category} />
+      <ProductRail
+        title="محصولات مرتبط"
+        items={relatedTo(product)}
+        categorySlug={product.category}
+      />
     </div>
   );
 }

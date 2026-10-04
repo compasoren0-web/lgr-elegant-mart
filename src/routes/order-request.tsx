@@ -87,7 +87,9 @@ const makeId = () => {
 };
 
 const faTime = (ts: number) =>
-  new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(ts));
+  new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(
+    new Date(ts),
+  );
 
 function OrderRequestPage() {
   const [tracked, setTracked] = useState<TrackedRequest[]>([]);
@@ -108,8 +110,9 @@ function OrderRequestPage() {
   });
   const [sent, setSent] = useState(false);
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set =
+    (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const message = [
     "درخواست تهیه کالا — گروه لشگری",
@@ -136,10 +139,15 @@ function OrderRequestPage() {
       /* storage unavailable */
     }
     setSent(true);
-    window.open(`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(`${message}\nشناسه درخواست: ${id}`)}`, "_blank", "noopener");
+    window.open(
+      `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(`${message}\nشناسه درخواست: ${id}`)}`,
+      "_blank",
+      "noopener",
+    );
   };
 
-  const field = "w-full rounded-xl border border-border bg-secondary px-3 py-2.5 text-sm outline-none focus:border-brand";
+  const field =
+    "w-full rounded-xl border border-border bg-secondary px-3 py-2.5 text-sm outline-none focus:border-brand";
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
@@ -155,11 +163,20 @@ function OrderRequestPage() {
         </div>
       </div>
 
-      <form onSubmit={submit} className="rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">
+      <form
+        onSubmit={submit}
+        className="rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-card)]"
+      >
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-sm font-bold">نام و نام خانوادگی</span>
-            <input required value={form.name} onChange={set("name")} className={field} placeholder="مثلاً علی رضایی" />
+            <input
+              required
+              value={form.name}
+              onChange={set("name")}
+              className={field}
+              placeholder="مثلاً علی رضایی"
+            />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-sm font-bold">شماره تماس</span>
@@ -184,11 +201,21 @@ function OrderRequestPage() {
           </label>
           <label className="block">
             <span className="mb-1.5 block text-sm font-bold">برند یا مدل (اختیاری)</span>
-            <input value={form.brand} onChange={set("brand")} className={field} placeholder="مثلاً اسنوا مدل ..." />
+            <input
+              value={form.brand}
+              onChange={set("brand")}
+              className={field}
+              placeholder="مثلاً اسنوا مدل ..."
+            />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-sm font-bold">تعداد (اختیاری)</span>
-            <input value={form.qty} onChange={set("qty")} className={`${field} num`} placeholder="۱" />
+            <input
+              value={form.qty}
+              onChange={set("qty")}
+              className={`${field} num`}
+              placeholder="۱"
+            />
           </label>
           <label className="block sm:col-span-2">
             <span className="mb-1.5 block text-sm font-bold">توضیحات بیشتر</span>
@@ -212,7 +239,8 @@ function OrderRequestPage() {
 
         {sent && (
           <p className="mt-4 rounded-xl bg-emerald-soft px-3 py-2.5 text-sm font-bold text-emerald">
-            درخواست شما با شناسه {tracked[0]?.id} ثبت شد. پیام در واتساپ باز می‌شود؛ آن را ارسال کنید. پاسخ تقریباً ظرف ۲۴ ساعت کاری.
+            درخواست شما با شناسه {tracked[0]?.id} ثبت شد. پیام در واتساپ باز می‌شود؛ آن را ارسال
+            کنید. پاسخ تقریباً ظرف ۲۴ ساعت کاری.
           </p>
         )}
       </form>
@@ -227,10 +255,17 @@ function OrderRequestPage() {
             {tracked.map((r) => {
               const due = r.createdAt + RESPONSE_HOURS * 3_600_000;
               return (
-                <li key={r.id} className="flex flex-col gap-1 rounded-xl bg-secondary px-3 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between">
+                <li
+                  key={r.id}
+                  className="flex flex-col gap-1 rounded-xl bg-secondary px-3 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between"
+                >
                   <div className="min-w-0">
-                    <p className="num font-extrabold text-brand" dir="ltr">{r.id}</p>
-                    <p className="truncate text-xs text-muted-foreground">{r.product} — ثبت: {faTime(r.createdAt)}</p>
+                    <p className="num font-extrabold text-brand" dir="ltr">
+                      {r.id}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {r.product} — ثبت: {faTime(r.createdAt)}
+                    </p>
                   </div>
                   <span className="shrink-0 rounded-lg bg-orange-soft px-2 py-1 text-[11px] font-bold text-orange">
                     پاسخ تا حدود {faTime(due)}
@@ -240,7 +275,8 @@ function OrderRequestPage() {
             })}
           </ul>
           <p className="mt-3 text-xs text-muted-foreground">
-            زمان تقریبی پاسخ کارشناسان: حداکثر {RESPONSE_HOURS.toLocaleString("fa-IR")} ساعت در روزهای کاری. برای پیگیری، شناسه را در پیام‌رسان برای ما بفرستید.
+            زمان تقریبی پاسخ کارشناسان: حداکثر {RESPONSE_HOURS.toLocaleString("fa-IR")} ساعت در
+            روزهای کاری. برای پیگیری، شناسه را در پیام‌رسان برای ما بفرستید.
           </p>
         </section>
       )}

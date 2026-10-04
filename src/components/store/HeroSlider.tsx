@@ -90,7 +90,9 @@ export function HeroSlider() {
           <h1 className="max-w-xl text-lg font-black leading-tight text-primary-foreground sm:text-4xl">
             {slides[i]!.title}
           </h1>
-          <p className="max-w-md text-xs text-primary-foreground/80 sm:text-base">{slides[i]!.text}</p>
+          <p className="max-w-md text-xs text-primary-foreground/80 sm:text-base">
+            {slides[i]!.text}
+          </p>
           <Link
             to={slides[i]!.to}
             className="mt-1 hidden w-fit sm:inline-flex items-center gap-2 rounded-xl bg-card px-5 py-3 text-sm font-bold text-brand transition-transform hover:scale-[1.02]"

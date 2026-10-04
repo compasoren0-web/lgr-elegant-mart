@@ -34,7 +34,6 @@ export function FlashCountdown() {
     return <span className="flex h-[26px] w-32 shrink-0 rounded-full bg-card/60" aria-hidden />;
   }
 
-
   const total = Math.max(0, Math.floor(left / 1000));
   const days = Math.floor(total / 86400);
   const hours = Math.floor((total % 86400) / 3600);
