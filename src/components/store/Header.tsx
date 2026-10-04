@@ -20,6 +20,7 @@ export function Header() {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
       <div className="gradient-brand text-primary-foreground">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] sm:text-xs">
@@ -47,7 +48,7 @@ export function Header() {
             </Link>
           </div>
 
-          <form onSubmit={submit} className="relative min-w-0 lg:max-w-md">
+          <form onSubmit={submit} className="relative min-w-0">
             <div className="flex items-center gap-2 rounded-2xl border border-border bg-secondary px-3 py-2.5 focus-within:border-brand">
               <Search className="size-4 shrink-0 text-muted-foreground" />
               <input
@@ -81,7 +82,7 @@ export function Header() {
             )}
           </form>
 
-          <div className="flex shrink-0 items-center gap-1.5 lg:me-8">
+          <div className="flex shrink-0 items-center gap-1.5">
             <Link
               to="/account"
               className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
@@ -94,9 +95,25 @@ export function Header() {
               className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
             >
               <PackagePlus className="size-4" />
-              سفارش محصول
+              محصول سفارشی
             </Link>
 
+            <Link
+              to="/account"
+              aria-label="ورود | ثبت‌نام"
+              className="hidden items-center gap-1 rounded-xl border border-border px-2 py-2 text-[11px] font-bold text-foreground hover:border-brand md:flex lg:hidden"
+            >
+              <User className="size-4" />
+              ورود
+            </Link>
+            <Link
+              to="/order-request"
+              aria-label="محصول سفارشی"
+              className="hidden items-center gap-1 rounded-xl border border-border px-2 py-2 text-[11px] font-bold text-foreground hover:border-brand md:flex lg:hidden"
+            >
+              <PackagePlus className="size-4" />
+              سفارشی
+            </Link>
             <Link
               to="/cart"
               aria-label="سبد خرید"
@@ -168,9 +185,10 @@ export function Header() {
         </nav>
 
       </div>
+    </header>
 
       {mobileMenu && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-[60] lg:hidden">
           <button
             type="button"
             aria-label="بستن"
@@ -201,7 +219,7 @@ export function Header() {
               className="mb-3 flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-extrabold"
             >
               <PackagePlus className="size-4" />
-              سفارش محصول
+              محصول سفارشی
             </Link>
             <ul className="space-y-3">
               {categories.map((c) => (
@@ -234,6 +252,6 @@ export function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
