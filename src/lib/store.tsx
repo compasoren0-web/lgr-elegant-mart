@@ -26,7 +26,9 @@ type StoreValue = {
   lines: { product: Product; qty: number }[];
 };
 
-const StoreContext = createContext<StoreValue | null>(null);
+// یک Context واحد حتی پس از بارگذاری مجدد ماژول (HMR) تا Provider و مصرف‌کننده‌ها جدا نشوند
+const g = globalThis as unknown as { __lgrStoreContext?: React.Context<StoreValue | null> };
+const StoreContext = (g.__lgrStoreContext ??= createContext<StoreValue | null>(null));
 const KEY = "lgr-store-v1";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
