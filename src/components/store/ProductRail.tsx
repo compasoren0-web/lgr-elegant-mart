@@ -35,7 +35,7 @@ export function ProductRail({ title, subtitle, items, categorySlug, accent = "br
         <div className="flex min-w-0 items-center gap-3">
           <span className={`h-7 w-1.5 shrink-0 rounded-full ${bar}`} aria-hidden />
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-extrabold sm:text-xl">{title}</h2>
+            <h2 className="truncate text-[13px] font-extrabold sm:text-xl">{title}</h2>
             {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
           </div>
         </div>

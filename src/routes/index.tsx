@@ -9,7 +9,7 @@ import {
   newArrivals,
   products,
 } from "@/data/catalog";
-import { articles } from "@/data/articles";
+import { dailyArticles } from "@/data/articles";
 import { HeroSlider } from "@/components/store/HeroSlider";
 import { ProductRail } from "@/components/store/ProductRail";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -68,19 +68,19 @@ function Index() {
       <HeroSlider />
 
       <section className="py-6">
-        <h2 className="mb-5 text-lg font-extrabold sm:text-xl">خرید بر اساس دسته‌بندی</h2>
+        <h2 className="mb-5 text-[13px] font-extrabold sm:text-xl">خرید بر اساس دسته‌بندی</h2>
         <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pt-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
           {categories.map((c) => (
             <Link
               key={c.slug}
               to="/category/$slug"
               params={{ slug: c.slug }}
-              className="group w-28 shrink-0 rounded-2xl border border-border bg-card p-3 text-center transition-all hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_0_12px_5px_oklch(0.19_0.03_260/0.4)] sm:w-auto"
+              className="group w-20 shrink-0 text-center transition-transform active:-translate-y-0.5 sm:w-auto sm:rounded-2xl sm:border sm:border-border sm:bg-card sm:p-3 sm:transition-all sm:hover:-translate-y-0.5 sm:hover:border-transparent sm:hover:shadow-[0_0_12px_5px_oklch(0.19_0.03_260/0.4)]"
             >
-              <span className="mx-auto block size-16 overflow-hidden rounded-full ring-2 ring-brand-soft sm:size-20">
+              <span className="mx-auto block size-16 overflow-hidden rounded-full ring-2 ring-brand-soft transition-shadow group-active:shadow-[0_2px_8px_-2px_oklch(0.19_0.03_260/0.25)] sm:size-20">
                 <img src={c.image} alt={c.title} loading="lazy" className="size-full object-cover" />
               </span>
-              <p className="mt-2 text-xs font-bold group-hover:text-brand sm:text-sm">{c.title}</p>
+              <p className="mt-2 text-[11px] font-bold group-hover:text-brand sm:text-sm">{c.title}</p>
             </Link>
           ))}
         </div>
@@ -93,7 +93,7 @@ function Index() {
               <Flame className="size-5 text-orange" fill="currentColor" />
             </span>
             <div className="min-w-0">
-              <h2 className="truncate text-lg font-black sm:text-xl">فروش شگفت‌انگیز (جمعه بازار)</h2>
+              <h2 className="truncate text-[13px] font-black sm:text-xl">فروش شگفت‌انگیز (جمعه بازار)</h2>
               <p className="truncate text-[11px] font-bold opacity-90">
                 این تخفیف‌ها فقط روزهای جمعه فعال است
               </p>
@@ -140,13 +140,13 @@ function Index() {
 
       <section className="py-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-extrabold sm:text-xl">مجله گروه لشگری</h2>
+          <h2 className="text-[13px] font-extrabold sm:text-xl">مجله گروه لشگری</h2>
           <Link to="/blog" className="text-xs font-bold text-brand hover:underline">
             همه مقالات
           </Link>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
-          {articles.map((p) => (
+          {dailyArticles(3).map((p) => (
             <Link
               key={p.slug}
               to="/blog/$slug"
