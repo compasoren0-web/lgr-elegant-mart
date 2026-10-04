@@ -5,7 +5,7 @@ import { categories } from "@/data/catalog";
 const trust = [
   { icon: Truck, title: "ارسال سریع", text: "ارسال در سریع ترین زمان ممکن" },
   { icon: ShieldCheck, title: "ضمانت اصالت کالا", text: "گارانتی کالا" },
-  
+
   { icon: Headphones, title: "پشتیبانی روزهای کاری هفته مستمر", text: "مشاوره تخصصی خرید کالا" },
 ];
 
@@ -31,8 +31,8 @@ export function Footer() {
           <div className="md:col-span-1">
             <p className="text-xl font-black text-brand">Lashgari Group</p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              فروشگاه اینترنتی گروه لشگری؛ عرضه‌کننده لوازم خانگی، کالای خواب، مواد غذایی، پلاستیک، لوازم‌التحریر و پوشاک
-              با تضمین اصالت و قیمت منصفانه.
+              فروشگاه اینترنتی گروه لشگری؛ عرضه‌کننده لوازم خانگی، کالای خواب، مواد غذایی، پلاستیک،
+              لوازم‌التحریر و پوشاک با تضمین اصالت و قیمت منصفانه.
             </p>
             <div className="mt-4 flex gap-2">
               <span

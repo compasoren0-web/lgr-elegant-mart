@@ -39,7 +39,10 @@ export function ProductCard({ product, className }: { product: Product; classNam
             </span>
           )}
           {product.badges?.map((b) => (
-            <span key={b} className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand">
+            <span
+              key={b}
+              className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand"
+            >
               {b}
             </span>
           ))}
@@ -71,10 +74,13 @@ export function ProductCard({ product, className }: { product: Product; classNam
         <div className="mt-auto flex items-end justify-between gap-2 pt-1">
           <div className="flex flex-col">
             {product.oldPrice && (
-              <span className="num text-xs text-muted-foreground line-through">{formatPrice(product.oldPrice)}</span>
+              <span className="num text-xs text-muted-foreground line-through">
+                {formatPrice(product.oldPrice)}
+              </span>
             )}
             <span className="num text-base font-extrabold">
-              {formatPrice(product.price)} <span className="text-[11px] font-medium text-muted-foreground">تومان</span>
+              {formatPrice(product.price)}{" "}
+              <span className="text-[11px] font-medium text-muted-foreground">تومان</span>
             </span>
           </div>
           <button

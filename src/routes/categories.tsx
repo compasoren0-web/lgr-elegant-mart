@@ -6,9 +6,16 @@ export const Route = createFileRoute("/categories")({
   head: () => ({
     meta: [
       { title: "دسته‌بندی محصولات | گروه لشگری" },
-      { name: "description", content: "همه دسته‌بندی‌های فروشگاه گروه لشگری؛ از لوازم خانگی و کالای خواب تا مواد غذایی و پوشاک." },
+      {
+        name: "description",
+        content:
+          "همه دسته‌بندی‌های فروشگاه گروه لشگری؛ از لوازم خانگی و کالای خواب تا مواد غذایی و پوشاک.",
+      },
       { property: "og:title", content: "دسته‌بندی محصولات | گروه لشگری" },
-      { property: "og:description", content: "مرور سریع تمام دسته‌بندی‌ها و زیرشاخه‌های فروشگاه گروه لشگری." },
+      {
+        property: "og:description",
+        content: "مرور سریع تمام دسته‌بندی‌ها و زیرشاخه‌های فروشگاه گروه لشگری.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/categories") },
     ],
@@ -23,7 +30,10 @@ function CategoriesPage() {
       <h1 className="mb-5 text-2xl font-black">دسته‌بندی‌ها</h1>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {categories.map((c) => (
-          <section key={c.slug} className="overflow-hidden rounded-2xl border border-border bg-card">
+          <section
+            key={c.slug}
+            className="overflow-hidden rounded-2xl border border-border bg-card"
+          >
             <Link to="/category/$slug" params={{ slug: c.slug }} className="relative block h-28">
               <img src={c.image} alt={c.title} loading="lazy" className="size-full object-cover" />
               <div className="absolute inset-0 bg-linear-to-l from-brand-deep/90 to-transparent" />

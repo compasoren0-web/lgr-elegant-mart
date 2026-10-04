@@ -19,12 +19,20 @@ export const Route = createFileRoute("/category/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData)
-      return { meta: [{ title: "دسته‌بندی یافت نشد | گروه لشگری" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "دسته‌بندی یافت نشد | گروه لشگری" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     const title = `خرید ${loaderData.title} | گروه لشگری`;
     return {
       meta: [
         { title },
-        { name: "description", content: `${loaderData.tagline} — خرید آنلاین ${loaderData.title} با گارانتی رسمی و ارسال سریع از گروه لشگری.` },
+        {
+          name: "description",
+          content: `${loaderData.tagline} — خرید آنلاین ${loaderData.title} با گارانتی رسمی و ارسال سریع از گروه لشگری.`,
+        },
         { property: "og:title", content: title },
         { property: "og:description", content: loaderData.tagline },
         { property: "og:type", content: "website" },
@@ -39,7 +47,12 @@ export const Route = createFileRoute("/category/$slug")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "خانه", item: absUrl("/") },
-              { "@type": "ListItem", position: 2, name: "دسته‌بندی‌ها", item: absUrl("/categories") },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "دسته‌بندی‌ها",
+                item: absUrl("/categories"),
+              },
               {
                 "@type": "ListItem",
                 position: 3,
@@ -91,17 +104,26 @@ function CategoryPage() {
         {sub && (
           <>
             <span>/</span>
-            <span className="text-foreground">{category.children.find((c) => c.slug === sub)?.title}</span>
+            <span className="text-foreground">
+              {category.children.find((c) => c.slug === sub)?.title}
+            </span>
           </>
         )}
       </nav>
 
       <div className="overflow-hidden rounded-3xl border border-border bg-card">
         <div className="relative h-32 sm:h-44">
-          <img src={category.image} alt={category.title} loading="lazy" className="size-full object-cover" />
+          <img
+            src={category.image}
+            alt={category.title}
+            loading="lazy"
+            className="size-full object-cover"
+          />
           <div className="absolute inset-0 bg-linear-to-l from-brand-deep/90 to-brand-deep/30" />
           <div className="absolute inset-0 flex flex-col justify-center gap-1 px-5">
-            <h1 className="text-xl font-black text-primary-foreground sm:text-3xl">{category.title}</h1>
+            <h1 className="text-xl font-black text-primary-foreground sm:text-3xl">
+              {category.title}
+            </h1>
             <p className="text-xs text-primary-foreground/80 sm:text-sm">{category.tagline}</p>
           </div>
         </div>

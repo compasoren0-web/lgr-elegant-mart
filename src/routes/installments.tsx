@@ -191,14 +191,23 @@ function InstallmentsPage() {
       <section className={`mt-4 rounded-3xl border bg-card p-5 sm:p-7 ${tone.ring}`}>
         <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
           <div>
-            <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold ${tone.chip}`}>
+            <span
+              className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold ${tone.chip}`}
+            >
               {current.badge}
             </span>
             <h2 className="mt-3 text-lg font-black sm:text-xl">{current.heading}</h2>
-            <p className="mt-2 text-xs leading-7 text-muted-foreground sm:text-sm">{current.intro}</p>
+            <p className="mt-2 text-xs leading-7 text-muted-foreground sm:text-sm">
+              {current.intro}
+            </p>
           </div>
           <div className={`rounded-2xl p-4 ${tone.soft}`}>
-            <img src={current.image} alt={current.heading} loading="lazy" className="mx-auto h-32 object-contain" />
+            <img
+              src={current.image}
+              alt={current.heading}
+              loading="lazy"
+              className="mx-auto h-32 object-contain"
+            />
           </div>
         </div>
 
@@ -207,7 +216,10 @@ function InstallmentsPage() {
             <h3 className={`mb-3 text-sm font-extrabold ${tone.text}`}>مراحل خرید</h3>
             <ol className="space-y-2">
               {current.steps.map((step, i) => (
-                <li key={step} className="flex items-start gap-3 rounded-xl bg-secondary px-3 py-2.5 text-xs leading-6">
+                <li
+                  key={step}
+                  className="flex items-start gap-3 rounded-xl bg-secondary px-3 py-2.5 text-xs leading-6"
+                >
                   <span
                     className={`num mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${tone.chip}`}
                   >

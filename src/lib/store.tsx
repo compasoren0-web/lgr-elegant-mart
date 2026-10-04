@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { products, type Product } from "@/data/catalog";
 
 type CartLine = { slug: string; qty: number };
@@ -18,7 +26,9 @@ type StoreValue = {
   lines: { product: Product; qty: number }[];
 };
 
-const StoreContext = createContext<StoreValue | null>(null);
+// یک Context واحد حتی پس از بارگذاری مجدد ماژول (HMR) تا Provider و مصرف‌کننده‌ها جدا نشوند
+const g = globalThis as unknown as { __lgrStoreContext?: React.Context<StoreValue | null> };
+const StoreContext = (g.__lgrStoreContext ??= createContext<StoreValue | null>(null));
 const KEY = "lgr-store-v1";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -58,14 +68,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setCart((prev) => prev.filter((l) => l.slug !== slug));
   }, []);
   const setQty = useCallback<StoreValue["setQty"]>((slug, qty) => {
-    setCart((prev) => (qty <= 0 ? prev.filter((l) => l.slug !== slug) : prev.map((l) => (l.slug === slug ? { ...l, qty } : l))));
+    setCart((prev) =>
+      qty <= 0
+        ? prev.filter((l) => l.slug !== slug)
+        : prev.map((l) => (l.slug === slug ? { ...l, qty } : l)),
+    );
   }, []);
   const clear = useCallback(() => setCart([]), []);
   const toggleWish = useCallback<StoreValue["toggleWish"]>((slug) => {
     setWishlist((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
   }, []);
   const markViewed = useCallback<StoreValue["markViewed"]>((slug) => {
-    setRecent((prev) => (prev[0] === slug ? prev : [slug, ...prev.filter((s) => s !== slug)].slice(0, 10)));
+    setRecent((prev) =>
+      prev[0] === slug ? prev : [slug, ...prev.filter((s) => s !== slug)].slice(0, 10),
+    );
   }, []);
 
   const value = useMemo<StoreValue>(() => {

@@ -68,8 +68,8 @@ export function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-border bg-brand-deep shadow-[var(--shadow-card)]">
-      <div className="relative aspect-16/10 sm:aspect-21/8">
+    <section className="relative -mx-4 overflow-hidden rounded-none border-y sm:mx-0 sm:rounded-3xl sm:border border-border bg-brand-deep shadow-[var(--shadow-card)]">
+      <div className="relative aspect-2/1 sm:aspect-21/8">
         {slides.map((s, idx) => (
           <img
             key={s.to}
@@ -83,17 +83,19 @@ export function HeroSlider() {
           />
         ))}
         <div className="absolute inset-0 bg-linear-to-l from-brand-deep/95 via-brand-deep/70 to-transparent" />
-        <div className="absolute inset-0 flex flex-col justify-center gap-3 p-6 sm:gap-4 sm:p-12">
+        <div className="absolute inset-0 flex flex-col justify-center gap-2 p-5 sm:gap-4 sm:p-12">
           <span className="w-fit rounded-full bg-orange/90 px-3 py-1 text-[11px] font-bold text-orange-foreground">
             {slides[i]!.kicker}
           </span>
-          <h1 className="max-w-xl text-2xl font-black leading-tight text-primary-foreground sm:text-4xl">
+          <h1 className="max-w-xl text-lg font-black leading-tight text-primary-foreground sm:text-4xl">
             {slides[i]!.title}
           </h1>
-          <p className="max-w-md text-sm text-primary-foreground/80 sm:text-base">{slides[i]!.text}</p>
+          <p className="max-w-md text-xs text-primary-foreground/80 sm:text-base">
+            {slides[i]!.text}
+          </p>
           <Link
             to={slides[i]!.to}
-            className="mt-1 inline-flex w-fit items-center gap-2 rounded-xl bg-card px-5 py-3 text-sm font-bold text-brand transition-transform hover:scale-[1.02]"
+            className="mt-1 hidden w-fit sm:inline-flex items-center gap-2 rounded-xl bg-card px-5 py-3 text-sm font-bold text-brand transition-transform hover:scale-[1.02]"
           >
             {slides[i]!.cta}
             <ArrowLeft className="size-4" />

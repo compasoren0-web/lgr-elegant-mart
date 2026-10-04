@@ -8,7 +8,10 @@ export const Route = createFileRoute("/wishlist")({
   head: () => ({
     meta: [
       { title: "علاقه‌مندی‌ها | گروه لشگری" },
-      { name: "description", content: "لیست کالاهای مورد علاقه شما در فروشگاه گروه لشگری برای مقایسه و خرید بعدی." },
+      {
+        name: "description",
+        content: "لیست کالاهای مورد علاقه شما در فروشگاه گروه لشگری برای مقایسه و خرید بعدی.",
+      },
       { property: "og:title", content: "علاقه‌مندی‌ها | گروه لشگری" },
       { property: "og:description", content: "کالاهای ذخیره‌شده شما در گروه لشگری." },
       { property: "og:type", content: "website" },
@@ -29,8 +32,13 @@ function WishlistPage() {
       <h1 className="mb-5 text-2xl font-black">علاقه‌مندی‌ها</h1>
       {items.length === 0 ? (
         <div className="rounded-3xl border border-border bg-card p-10 text-center">
-          <p className="text-sm text-muted-foreground">هنوز کالایی به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>
-          <Link to="/categories" className="mt-4 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-brand-foreground">
+          <p className="text-sm text-muted-foreground">
+            هنوز کالایی به علاقه‌مندی‌ها اضافه نکرده‌اید.
+          </p>
+          <Link
+            to="/categories"
+            className="mt-4 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-brand-foreground"
+          >
             مشاهده دسته‌بندی‌ها
           </Link>
         </div>
