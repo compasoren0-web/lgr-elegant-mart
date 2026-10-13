@@ -56,7 +56,11 @@ export function ProductRail({ title, subtitle, items, categorySlug, accent = "br
           className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2"
         >
           {items.map((p) => (
-            <ProductCard key={p.slug} product={p} className="w-40 shrink-0 snap-start sm:w-52" />
+            <ProductCard
+              key={p.slug}
+              product={p}
+              className="w-[calc((100%-0.75rem)/2)] shrink-0 snap-start sm:w-52"
+            />
           ))}
         </div>
 
