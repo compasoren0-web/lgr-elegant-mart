@@ -20,7 +20,9 @@ import penSet from "@/assets/products/pen-set.jpg";
 import menShirt from "@/assets/products/men-shirt.jpg";
 import womenManto from "@/assets/products/women-manto.jpg";
 import kidsSet from "@/assets/products/kids-set.jpg";
+import heroParty from "@/assets/hero-party.jpg";
 import { applianceSeeds } from "./appliances";
+import { importedProducts } from "./imported";
 import { riceSeeds } from "./rice";
 
 const customImages: Record<string, string> = {
@@ -136,6 +138,24 @@ export const categories: Category[] = [
       { slug: "office", title: "لوازم اداری" },
       { slug: "school", title: "لوازم مدرسه" },
       { slug: "writing", title: "نوشت‌افزار" },
+      { slug: "paper", title: "دفتر، یادداشت و کاغذ" },
+      { slug: "art", title: "رنگ و لوازم نقاشی" },
+      { slug: "glue", title: "چسب" },
+      { slug: "tools", title: "ابزار و یراق" },
+    ],
+  },
+  {
+    slug: "party",
+    title: "جشن و تولد",
+    tagline: "بادکنک، تم تولد، شمع، فوم و ظروف جشن",
+    image: heroParty,
+    children: [
+      { slug: "decor", title: "تم و دکور جشن" },
+      { slug: "balloon", title: "بادکنک" },
+      { slug: "candle", title: "شمع و آتش‌بازی" },
+      { slug: "spray", title: "فوم و اسپری" },
+      { slug: "party-tableware", title: "ظروف جشن" },
+      { slug: "gift", title: "بسته‌بندی کادو" },
     ],
   },
   {
@@ -147,6 +167,7 @@ export const categories: Category[] = [
       { slug: "men", title: "مردانه" },
       { slug: "women", title: "زنانه" },
       { slug: "kids", title: "بچگانه" },
+      { slug: "accessories", title: "اکسسوری" },
     ],
   },
 ];
@@ -154,7 +175,9 @@ export const categories: Category[] = [
 const img = (c: string) =>
   c === "home-appliances"
     ? heroAppliances
-    : c === "plastic-kitchenware"
+    : c === "party"
+      ? heroParty
+      : c === "plastic-kitchenware"
       ? ashkhaaneAsset.url
       : c === "stationery"
         ? lavazemTahrirAsset.url
@@ -461,7 +484,12 @@ const riceProducts: Product[] = riceSeeds.map((s, i) => {
   };
 });
 
-export const products: Product[] = [...applianceProducts, ...riceProducts, ...baseProducts];
+export const products: Product[] = [
+  ...applianceProducts,
+  ...riceProducts,
+  ...baseProducts,
+  ...importedProducts,
+];
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
