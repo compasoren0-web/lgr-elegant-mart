@@ -1,0 +1,33 @@
+# Dependencies (installed fresh inside the image)
+node_modules
+
+# Version control
+.git
+.gitignore
+
+# Build outputs (rebuilt inside the image)
+.output
+dist
+dist-ssr
+.vinxi
+.nitro
+.tanstack
+
+# Local/environment files and secrets
+.env
+.env.*
+!.env.example
+*.local
+.dev.vars
+.wrangler/
+
+# Logs and OS/editor noise
+logs
+*.log
+.DS_Store
+.vscode
+.idea
+
+# Lovable/workspace metadata (not needed at runtime)
+.lovable
+.workspace
