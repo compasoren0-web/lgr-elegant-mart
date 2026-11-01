@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Production builds outside the Lovable sandbox (e.g. Docker on Sakoo Cloud)
+  // target a standalone Node.js server. Inside the Lovable build environment
+  // this preset is overridden to cloudflare-module automatically, so preview
+  // and publish behavior on Lovable is unchanged.
+  nitro: { preset: "node-server" },
 });
