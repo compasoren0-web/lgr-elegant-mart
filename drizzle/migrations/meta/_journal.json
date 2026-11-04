@@ -8,6 +8,13 @@
       "when": 1793786225459,
       "tag": "0000_store_core_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793786248126,
+      "tag": "0001_restrict_has_role",
+      "breakpoints": true
     }
   ]
 }
