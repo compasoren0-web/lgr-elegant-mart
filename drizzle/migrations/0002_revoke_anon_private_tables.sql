@@ -1,0 +1,2 @@
+REVOKE ALL ON public.profiles, public.user_roles, public.addresses, public.carts, public.cart_items, public.orders, public.order_items, public.payments, public.order_status_history FROM anon;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON public.categories, public.products, public.product_images FROM anon;
