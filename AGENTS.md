@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Database schema changes go through Drizzle custom SQL migrations in drizzle/migrations; roles live only in public.user_roles checked via public.has_role, and orders/payments are written server-side only (no client INSERT grants) so customers cannot forge amounts or statuses.
