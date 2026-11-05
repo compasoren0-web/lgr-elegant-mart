@@ -16,6 +16,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as InstallmentsRouteImport } from './routes/installments'
 import { Route as OrderRequestRouteImport } from './routes/order-request'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -58,6 +59,11 @@ const OrderRequestRoute = OrderRequestRouteImport.update({
   path: '/order-request',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/categories': typeof CategoriesRoute
   '/installments': typeof InstallmentsRoute
   '/order-request': typeof OrderRequestRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wishlist': typeof WishlistRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/categories': typeof CategoriesRoute
   '/installments': typeof InstallmentsRoute
   '/order-request': typeof OrderRequestRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wishlist': typeof WishlistRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/categories': typeof CategoriesRoute
   '/installments': typeof InstallmentsRoute
   '/order-request': typeof OrderRequestRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wishlist': typeof WishlistRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/categories'
     | '/installments'
     | '/order-request'
+    | '/reset-password'
     | '/search'
     | '/sitemap.xml'
     | '/wishlist'
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/categories'
     | '/installments'
     | '/order-request'
+    | '/reset-password'
     | '/search'
     | '/sitemap.xml'
     | '/wishlist'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/categories'
     | '/installments'
     | '/order-request'
+    | '/reset-password'
     | '/search'
     | '/sitemap.xml'
     | '/wishlist'
@@ -191,6 +203,7 @@ export interface RootRouteChildren {
   CategoriesRoute: typeof CategoriesRoute
   InstallmentsRoute: typeof InstallmentsRoute
   OrderRequestRoute: typeof OrderRequestRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WishlistRoute: typeof WishlistRoute
@@ -247,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/order-request'
       fullPath: '/order-request'
       preLoaderRoute: typeof OrderRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -312,6 +332,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriesRoute: CategoriesRoute,
   InstallmentsRoute: InstallmentsRoute,
   OrderRequestRoute: OrderRequestRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WishlistRoute: WishlistRoute,
