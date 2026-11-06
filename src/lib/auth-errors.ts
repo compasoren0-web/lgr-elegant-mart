@@ -20,7 +20,7 @@ export function authErrorFa(err: unknown): string {
     return "رمز عبور ضعیف است. حداقل ۸ کاراکتر و ترکیبی از حروف و اعداد انتخاب کنید.";
   if (code === "over_email_send_rate_limit" || e?.status === 429)
     return "تعداد درخواست‌ها زیاد است. چند دقیقه بعد دوباره تلاش کنید.";
-  if (msg.includes("invalid") && msg.includes("email")) return "ایمیل وارد شده معتبر نیست.";
+  if (code === "email_address_invalid" || msg.includes("not allowed") || (msg.includes("invalid") && msg.includes("email"))) return "ایمیل وارد شده معتبر نیست.";
   return "خطایی رخ داد. لطفاً دوباره تلاش کنید.";
 }
 
