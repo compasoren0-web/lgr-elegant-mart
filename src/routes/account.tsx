@@ -107,7 +107,7 @@ function AuthForm() {
           password,
           options: {
             emailRedirectTo: window.location.origin + "/account",
-            data: name.trim() ? { display_name: name.trim() } : undefined,
+            data: name.trim() ? { display_name: name.trim() } : {},
           },
         });
         if (error) throw error;
