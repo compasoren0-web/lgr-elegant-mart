@@ -12,8 +12,10 @@ import {
 } from "lucide-react";
 import { categories, formatPrice, searchProducts } from "@/data/catalog";
 import { useStore } from "@/lib/store";
+import { useAuthSession } from "@/lib/auth-session";
 
 export function Header() {
+  const { user } = useAuthSession();
   const { count } = useStore();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -104,7 +106,7 @@ export function Header() {
                 className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
               >
                 <User className="size-4" />
-                ورود | ثبت‌نام
+                {user ? "حساب کاربری" : "ورود | ثبت‌نام"}
               </Link>
               <Link
                 to="/order-request"
@@ -116,11 +118,11 @@ export function Header() {
 
               <Link
                 to="/account"
-                aria-label="ورود | ثبت‌نام"
+                aria-label={user ? "حساب کاربری" : "ورود | ثبت‌نام"}
                 className="hidden items-center gap-1 rounded-xl border border-border px-2 py-2 text-[11px] font-bold text-foreground hover:border-brand md:flex lg:hidden"
               >
                 <User className="size-4" />
-                ورود
+                {user ? "حساب" : "ورود"}
               </Link>
               <Link
                 to="/order-request"

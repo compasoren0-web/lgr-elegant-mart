@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Database schema changes go through Drizzle custom SQL migrations in drizzle/migrations; roles live only in public.user_roles checked via public.has_role, and orders/payments are written server-side only (no client INSERT grants) so customers cannot forge amounts or statuses.
+- Owner is a singleton independent role with effective admin permissions via has_role; protected management loaders call authenticated server functions that verify role rows, never browser storage.
+- Shared account/header session state uses AuthSessionProvider; protected routes use the client-only _authenticated gate and /auth redirects to the existing /account form.
