@@ -7,6 +7,7 @@ import { Bell, LogOut, Mail, Package, User } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { authErrorFa, isEmail } from "@/lib/auth-errors";
+import { useAuthSession } from "@/lib/auth-session";
 
 export const Route = createFileRoute("/account")({
   head: () => ({
@@ -31,20 +32,7 @@ export const Route = createFileRoute("/account")({
 type Profile = { display_name: string | null; phone: string | null; created_at: string };
 
 function AccountPage() {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_e, session) => {
-      setUser(session?.user ?? null);
-    });
-    // getUser() re-validates the session with the auth server.
-    supabase.auth.getUser().then(({ data: u }) => {
-      setUser(u.user ?? null);
-      setLoading(false);
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
+  const { user, loading } = useAuthSession();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
@@ -258,7 +246,8 @@ function AccountPanel({ user }: { user: AuthUser }) {
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) { toast.error(authErrorFa(error)); return; }
     toast.success("از حساب خارج شدید");
     navigate({ to: "/account", replace: true });
   }

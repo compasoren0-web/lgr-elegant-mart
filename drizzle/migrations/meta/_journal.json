@@ -22,6 +22,20 @@
       "when": 1793908413572,
       "tag": "0002_revoke_anon_private_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794048156578,
+      "tag": "0003_add_owner_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794048177748,
+      "tag": "0004_secure_single_owner_access",
+      "breakpoints": true
     }
   ]
 }
