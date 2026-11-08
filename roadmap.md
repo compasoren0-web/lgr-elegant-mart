@@ -1,4 +1,4 @@
 - [x] Verify the specified authenticated account and assign singleton owner through migration.
-- [ ] Add server-authorized /admin and synchronize account/header session state.
-- [ ] Validate access without changing customer data or creating another administrator.
-- [ ] Report verification limits and rollback options.
+- [x] Add server-authorized /admin and synchronize account/header session state.
+- [x] Validate guest/owner live access and all four role rules; real customer/admin sessions remain untested (no additional account selected or administrator created).
+- [x] Report verification limits and rollback options.
