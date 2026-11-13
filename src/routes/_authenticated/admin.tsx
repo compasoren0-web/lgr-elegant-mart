@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { ShieldCheck, Plus, Pencil, X, Package } from "lucide-react";
 import { toast } from "sonner";
@@ -111,7 +111,7 @@ function AdminPage() {
     setShowForm(true);
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const price = Number(form.price_toman);
