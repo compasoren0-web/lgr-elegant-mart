@@ -1,20 +1,28 @@
 
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { ShieldCheck, Plus, Pencil, X, Package } from "lucide-react";
+import { ShieldCheck, Plus, Pencil, X, Package, LayoutDashboard } from "lucide-react";
 import { toast } from "sonner";
 
 import {
   getAdminProducts,
   saveAdminProduct,
 } from "@/lib/admin-products.functions";
+import { getAdminAccess } from "@/lib/admin.functions";
+import { AdminShell, type AdminSection } from "@/components/admin/AdminShell";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  loader: () => getAdminProducts(),
+  loader: async () => {
+    const [access, productData] = await Promise.all([
+      getAdminAccess(),
+      getAdminProducts(),
+    ]);
+    return { ...productData, role: access.role };
+  },
   head: () => ({
     meta: [
       { title: "مدیریت فروشگاه | گروه لشگری" },
@@ -68,7 +76,8 @@ function formatPrice(priceRial: number) {
 }
 
 function AdminPage() {
-  const { products, categories } = Route.useLoaderData();
+  const { products, categories, role } = Route.useLoaderData();
+  const [activeSection, setActiveSection] = useState<AdminSection>("products");
   const router = useRouter();
 
   const [showForm, setShowForm] = useState(false);
@@ -176,7 +185,13 @@ function AdminPage() {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10" dir="rtl">
+    <AdminShell
+      role={role}
+      activeSection={activeSection}
+      onSectionChange={setActiveSection}
+    >
+      {activeSection === "products" ? (
+    <section className="mx-auto max-w-7xl py-2" dir="rtl">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <ShieldCheck className="size-7 text-brand" />
@@ -428,5 +443,25 @@ function AdminPage() {
         </Button>
       </div>
     </section>
+      ) : (
+        <section className="mx-auto max-w-5xl" dir="rtl">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
+              <LayoutDashboard className="size-6" />
+            </div>
+            <p className="text-sm font-semibold text-slate-500">LGR Bazaar / پنل مدیریت</p>
+            <h2 className="mt-2 text-2xl font-extrabold text-slate-900">
+              {activeSection === "dashboard" ? "داشبورد مدیریتی" : "این بخش در حال آماده‌سازی است"}
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+              پوسته و منوی مدیریت آماده شده است. قابلیت‌های این بخش طبق نقشه راه پروژه، در مراحل بعدی توسعه داده می‌شوند.
+            </p>
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
+              در برنامه توسعه قرار دارد
+            </div>
+          </div>
+        </section>
+      )}
+    </AdminShell>
   );
 }
