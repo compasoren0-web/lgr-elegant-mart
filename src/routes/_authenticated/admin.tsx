@@ -12,12 +12,17 @@ import {
   ShoppingCart,
   AlertTriangle,
   ArrowLeft,
+  Trash2,
+  Tags,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import {
   getAdminProducts,
   saveAdminProduct,
+  deleteAdminProduct,
+  saveAdminCategory,
+  deleteAdminCategory,
 } from "@/lib/admin-products.functions";
 import { getAdminAccess } from "@/lib/admin.functions";
 import { getAdminDashboard } from "@/lib/admin-dashboard.functions";
@@ -54,6 +59,22 @@ export const Route = createFileRoute("/_authenticated/admin")({
   ),
   component: AdminPage,
 });
+
+type CategoryForm = {
+  name: string;
+  slug: string;
+  parent_id: string;
+  sort_order: string;
+  is_published: boolean;
+};
+
+const emptyCategoryForm: CategoryForm = {
+  name: "",
+  slug: "",
+  parent_id: "",
+  sort_order: "0",
+  is_published: false,
+};
 
 type ProductForm = {
   name: string;
@@ -253,6 +274,10 @@ function AdminPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ProductForm>(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [showCategoryForm, setShowCategoryForm] = useState(false);
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
+  const [categoryForm, setCategoryForm] = useState<CategoryForm>(emptyCategoryForm);
+  const [savingCategory, setSavingCategory] = useState(false);
 
   function updateField<K extends keyof ProductForm>(
     key: K,
@@ -350,6 +375,79 @@ function AdminPage() {
       );
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleDeleteProduct(id: string, name: string) {
+    if (!window.confirm(`محصول «${name}» حذف شود؟ این عملیات قابل بازگشت نیست.`)) return;
+    try {
+      await deleteAdminProduct({ data: { id } });
+      toast.success("محصول حذف شد");
+      await router.invalidate();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "حذف محصول ناموفق بود");
+    }
+  }
+
+  function startNewCategory() {
+    setEditingCategoryId(null);
+    setCategoryForm(emptyCategoryForm);
+    setShowCategoryForm(true);
+  }
+
+  function startEditCategory(category: (typeof categories)[number]) {
+    setEditingCategoryId(category.id);
+    setCategoryForm({
+      name: category.name,
+      slug: category.slug,
+      parent_id: category.parent_id ?? "",
+      sort_order: String(category.sort_order),
+      is_published: category.is_published,
+    });
+    setShowCategoryForm(true);
+  }
+
+  async function handleCategorySubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const sortOrder = Number(categoryForm.sort_order);
+    if (!Number.isInteger(sortOrder) || sortOrder < 0) {
+      toast.error("ترتیب نمایش باید عدد صحیح نامنفی باشد");
+      return;
+    }
+    if (categoryForm.parent_id && categoryForm.parent_id === editingCategoryId) {
+      toast.error("یک دسته‌بندی نمی‌تواند والد خودش باشد");
+      return;
+    }
+    setSavingCategory(true);
+    try {
+      await saveAdminCategory({ data: {
+        ...(editingCategoryId ? { id: editingCategoryId } : {}),
+        name: categoryForm.name,
+        slug: categoryForm.slug,
+        parent_id: categoryForm.parent_id || null,
+        sort_order: sortOrder,
+        is_published: categoryForm.is_published,
+      }});
+      toast.success(editingCategoryId ? "دسته‌بندی ویرایش شد" : "دسته‌بندی ثبت شد");
+      setShowCategoryForm(false);
+      setEditingCategoryId(null);
+      setCategoryForm(emptyCategoryForm);
+      await router.invalidate();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "ذخیره دسته‌بندی ناموفق بود");
+    } finally {
+      setSavingCategory(false);
+    }
+  }
+
+  async function handleDeleteCategory(id: string, name: string) {
+    if (!window.confirm(`دسته‌بندی «${name}» حذف شود؟`)) return;
+    try {
+      await deleteAdminCategory({ data: { id } });
+      toast.success("دسته‌بندی حذف شد");
+      await router.invalidate();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "حذف دسته‌بندی ناموفق بود");
     }
   }
 
@@ -598,14 +696,14 @@ function AdminPage() {
                         )}
                       </td>
                       <td className="p-3">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => startEdit(product)}
-                        >
-                          <Pencil className="size-4" />
-                          ویرایش
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" onClick={() => startEdit(product)}>
+                            <Pencil className="size-4" /> ویرایش
+                          </Button>
+                          <Button size="sm" variant="destructive" onClick={() => handleDeleteProduct(product.id, product.name)}>
+                            <Trash2 className="size-4" /> حذف
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -622,6 +720,74 @@ function AdminPage() {
         </Button>
       </div>
     </section>
+      ) : activeSection === "categories" ? (
+        <section className="mx-auto max-w-7xl py-2" dir="rtl">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Tags className="size-7 text-brand" />
+              <div>
+                <h2 className="text-2xl font-bold">مدیریت دسته‌بندی‌ها</h2>
+                <p className="mt-1 text-sm text-muted-foreground">ایجاد، ویرایش، انتشار و مرتب‌سازی دسته‌بندی‌ها</p>
+              </div>
+            </div>
+            <Button onClick={startNewCategory}><Plus className="size-4" /> افزودن دسته‌بندی</Button>
+          </div>
+
+          {showCategoryForm && (
+            <form onSubmit={handleCategorySubmit} className="mt-6 grid gap-4 rounded-xl border border-border bg-white p-5 md:grid-cols-2">
+              <div className="flex items-center justify-between md:col-span-2">
+                <h3 className="font-bold">{editingCategoryId ? "ویرایش دسته‌بندی" : "دسته‌بندی جدید"}</h3>
+                <Button type="button" variant="ghost" size="icon" onClick={() => setShowCategoryForm(false)} aria-label="بستن فرم"><X /></Button>
+              </div>
+              <label className="grid gap-2 text-sm">نام دسته‌بندی *
+                <Input required minLength={2} maxLength={200} value={categoryForm.name} onChange={(e) => setCategoryForm((previous) => ({ ...previous, name: e.target.value }))} />
+              </label>
+              <label className="grid gap-2 text-sm">شناسه (Slug) *
+                <Input required maxLength={200} dir="ltr" value={categoryForm.slug} onChange={(e) => setCategoryForm((previous) => ({ ...previous, slug: e.target.value }))} placeholder="computer-parts" />
+              </label>
+              <label className="grid gap-2 text-sm">دسته‌بندی والد
+                <select value={categoryForm.parent_id} onChange={(e) => setCategoryForm((previous) => ({ ...previous, parent_id: e.target.value }))} className="h-9 rounded-md border border-input bg-background px-3 text-sm">
+                  <option value="">بدون والد (دسته اصلی)</option>
+                  {categories.filter((category) => category.id !== editingCategoryId).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+                </select>
+              </label>
+              <label className="grid gap-2 text-sm">ترتیب نمایش
+                <Input type="number" min="0" step="1" dir="ltr" value={categoryForm.sort_order} onChange={(e) => setCategoryForm((previous) => ({ ...previous, sort_order: e.target.value }))} />
+              </label>
+              <label className="flex items-center gap-2 text-sm md:col-span-2">
+                <input type="checkbox" checked={categoryForm.is_published} onChange={(e) => setCategoryForm((previous) => ({ ...previous, is_published: e.target.checked }))} className="size-4" />
+                نمایش دسته‌بندی در فروشگاه
+              </label>
+              <div className="flex gap-2 md:col-span-2">
+                <Button type="submit" disabled={savingCategory}>{savingCategory ? "در حال ذخیره..." : "ذخیره دسته‌بندی"}</Button>
+                <Button type="button" variant="outline" onClick={() => setShowCategoryForm(false)}>انصراف</Button>
+              </div>
+            </form>
+          )}
+
+          <div className="mt-6 overflow-hidden rounded-xl border border-border bg-white">
+            {categories.length === 0 ? <p className="p-10 text-center text-sm text-muted-foreground">هنوز دسته‌بندی‌ای ثبت نشده است.</p> : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[700px] text-sm">
+                  <thead className="bg-muted/50"><tr><th className="p-3 text-right">نام</th><th className="p-3 text-right">شناسه</th><th className="p-3 text-right">والد</th><th className="p-3 text-right">ترتیب</th><th className="p-3 text-right">وضعیت</th><th className="p-3 text-right">عملیات</th></tr></thead>
+                  <tbody>{categories.map((category) => (
+                    <tr key={category.id} className="border-t border-border">
+                      <td className="p-3 font-medium">{category.name}</td>
+                      <td className="p-3" dir="ltr">{category.slug}</td>
+                      <td className="p-3">{categories.find((item) => item.id === category.parent_id)?.name ?? "—"}</td>
+                      <td className="p-3">{category.sort_order}</td>
+                      <td className="p-3">{category.is_published ? <span className="text-green-600">منتشرشده</span> : <span className="text-muted-foreground">پیش‌نویس</span>}</td>
+                      <td className="p-3"><div className="flex gap-2">
+                        <Button size="sm" variant="outline" onClick={() => startEditCategory(category)}><Pencil className="size-4" /> ویرایش</Button>
+                        <Button size="sm" variant="destructive" onClick={() => handleDeleteCategory(category.id, category.name)}><Trash2 className="size-4" /> حذف</Button>
+                      </div></td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </section>
       ) : (
         <section className="mx-auto max-w-5xl" dir="rtl">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
