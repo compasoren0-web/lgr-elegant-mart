@@ -1,7 +1,18 @@
 
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { ShieldCheck, Plus, Pencil, X, Package, LayoutDashboard } from "lucide-react";
+import {
+  ShieldCheck,
+  Plus,
+  Pencil,
+  X,
+  Package,
+  LayoutDashboard,
+  Users,
+  ShoppingCart,
+  AlertTriangle,
+  ArrowLeft,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -9,6 +20,7 @@ import {
   saveAdminProduct,
 } from "@/lib/admin-products.functions";
 import { getAdminAccess } from "@/lib/admin.functions";
+import { getAdminDashboard } from "@/lib/admin-dashboard.functions";
 import { AdminShell, type AdminSection } from "@/components/admin/AdminShell";
 
 import { Button } from "@/components/ui/button";
@@ -17,11 +29,12 @@ import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   loader: async () => {
-    const [access, productData] = await Promise.all([
+    const [access, productData, dashboardData] = await Promise.all([
       getAdminAccess(),
       getAdminProducts(),
+      getAdminDashboard(),
     ]);
-    return { ...productData, role: access.role };
+    return { ...productData, ...dashboardData, role: access.role };
   },
   head: () => ({
     meta: [
@@ -75,9 +88,165 @@ function formatPrice(priceRial: number) {
   );
 }
 
+type DashboardData = Awaited<ReturnType<typeof getAdminDashboard>>;
+
+function formatDashboardDate(value: string) {
+  return new Intl.DateTimeFormat("fa-IR", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
+function formatDashboardPrice(value: number) {
+  return `${new Intl.NumberFormat("fa-IR").format(Math.round(value / 10))} تومان`;
+}
+
+const orderStatusLabels: Record<string, string> = {
+  pending_payment: "در انتظار پرداخت",
+  confirmed: "تأیید شده",
+  processing: "در حال پردازش",
+  shipped: "ارسال شده",
+  delivered: "تحویل شده",
+  cancelled: "لغو شده",
+};
+
+function DashboardOverview({
+  totalProducts,
+  publishedProducts,
+  totalUsers,
+  totalOrders,
+  recentOrders,
+  lowStockProducts,
+  onSectionChange,
+}: DashboardData & {
+  onSectionChange: (section: AdminSection) => void;
+}) {
+  const stats = [
+    { label: "کل محصولات", value: totalProducts, icon: Package, note: `${publishedProducts} محصول منتشرشده` },
+    { label: "کل سفارش‌ها", value: totalOrders, icon: ShoppingCart, note: "تمام سفارش‌های ثبت‌شده" },
+    { label: "کاربران ثبت‌نام‌شده", value: totalUsers, icon: Users, note: "بر اساس پروفایل‌های ثبت‌شده" },
+    { label: "محصولات منتشرشده", value: publishedProducts, icon: LayoutDashboard, note: "قابل نمایش در فروشگاه" },
+  ];
+
+  return (
+    <section className="space-y-6" dir="rtl">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-slate-500">LGR Bazaar</p>
+          <h2 className="mt-1 text-2xl font-extrabold text-slate-900">نمای کلی فروشگاه</h2>
+          <p className="mt-2 text-sm text-slate-500">خلاصه وضعیت فروشگاه بر اساس اطلاعات ثبت‌شده در پایگاه داده</p>
+        </div>
+        <Button variant="outline" onClick={() => onSectionChange("products")}>
+          مدیریت محصولات <ArrowLeft className="me-2 size-4" />
+        </Button>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-slate-500">{item.label}</span>
+                <span className="flex size-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                  <Icon className="size-5" />
+                </span>
+              </div>
+              <p className="mt-4 text-3xl font-extrabold tabular-nums text-slate-900">
+                {new Intl.NumberFormat("fa-IR").format(item.value)}
+              </p>
+              <p className="mt-2 text-xs text-slate-500">{item.note}</p>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-100 p-5">
+            <div>
+              <h3 className="font-bold text-slate-900">آخرین سفارش‌ها</h3>
+              <p className="mt-1 text-xs text-slate-500">پنج سفارش اخیر ثبت‌شده</p>
+            </div>
+            <Button size="sm" variant="ghost" onClick={() => onSectionChange("orders")}>همه سفارش‌ها</Button>
+          </div>
+          {recentOrders.length === 0 ? (
+            <p className="p-8 text-center text-sm text-slate-500">هنوز سفارشی ثبت نشده است.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[580px] text-sm">
+                <thead className="bg-slate-50 text-slate-500">
+                  <tr>
+                    <th className="p-3 text-right font-medium">شماره سفارش</th>
+                    <th className="p-3 text-right font-medium">مبلغ</th>
+                    <th className="p-3 text-right font-medium">وضعیت</th>
+                    <th className="p-3 text-right font-medium">تاریخ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentOrders.map((order) => (
+                    <tr key={order.id} className="border-t border-slate-100">
+                      <td className="p-3 font-semibold">{order.order_number}</td>
+                      <td className="whitespace-nowrap p-3">{formatDashboardPrice(order.total_rial)}</td>
+                      <td className="p-3">{orderStatusLabels[order.status] ?? order.status}</td>
+                      <td className="whitespace-nowrap p-3 text-slate-500">{formatDashboardDate(order.created_at)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="flex items-center gap-2 border-b border-slate-100 p-5">
+            <AlertTriangle className="size-5 text-amber-600" />
+            <div>
+              <h3 className="font-bold text-slate-900">هشدار موجودی</h3>
+              <p className="mt-1 text-xs text-slate-500">محصولات با موجودی ۵ عدد یا کمتر</p>
+            </div>
+          </div>
+          {lowStockProducts.length === 0 ? (
+            <p className="p-8 text-center text-sm text-slate-500">در حال حاضر محصول کم‌موجودی ندارید.</p>
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {lowStockProducts.map((product) => (
+                <li key={product.id} className="flex items-center justify-between gap-3 p-4">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-800">{product.name}</p>
+                    <p className="mt-1 text-xs text-slate-500">{product.sku || "بدون کد کالا"}</p>
+                  </div>
+                  <span className="shrink-0 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">
+                    {new Intl.NumberFormat("fa-IR").format(product.stock)} عدد
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="border-t border-slate-100 p-3">
+            <Button className="w-full" variant="outline" onClick={() => onSectionChange("inventory")}>
+              مشاهده انبار
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AdminPage() {
-  const { products, categories, role } = Route.useLoaderData();
-  const [activeSection, setActiveSection] = useState<AdminSection>("products");
+  const {
+    products,
+    categories,
+    role,
+    totalProducts,
+    publishedProducts,
+    totalUsers,
+    totalOrders,
+    recentOrders,
+    lowStockProducts,
+  } = Route.useLoaderData();
+  const [activeSection, setActiveSection] = useState<AdminSection>("dashboard");
   const router = useRouter();
 
   const [showForm, setShowForm] = useState(false);
@@ -190,7 +359,17 @@ function AdminPage() {
       activeSection={activeSection}
       onSectionChange={setActiveSection}
     >
-      {activeSection === "products" ? (
+      {activeSection === "dashboard" ? (
+        <DashboardOverview
+          totalProducts={totalProducts}
+          publishedProducts={publishedProducts}
+          totalUsers={totalUsers}
+          totalOrders={totalOrders}
+          recentOrders={recentOrders}
+          lowStockProducts={lowStockProducts}
+          onSectionChange={setActiveSection}
+        />
+      ) : activeSection === "products" ? (
     <section className="mx-auto max-w-7xl py-2" dir="rtl">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -451,10 +630,10 @@ function AdminPage() {
             </div>
             <p className="text-sm font-semibold text-slate-500">LGR Bazaar / پنل مدیریت</p>
             <h2 className="mt-2 text-2xl font-extrabold text-slate-900">
-              {activeSection === "dashboard" ? "داشبورد مدیریتی" : "این بخش در حال آماده‌سازی است"}
+              این بخش در حال آماده‌سازی است
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-              پوسته و منوی مدیریت آماده شده است. قابلیت‌های این بخش طبق نقشه راه پروژه، در مراحل بعدی توسعه داده می‌شوند.
+              داشبورد اولیه آماده است. قابلیت‌های این بخش طبق نقشه راه پروژه، در مراحل بعدی توسعه داده می‌شوند.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
               در برنامه توسعه قرار دارد
