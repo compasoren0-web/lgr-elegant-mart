@@ -67,7 +67,6 @@ export const Route = createFileRoute("/product/$slug")({
               price: loaderData.price,
               priceCurrency: "IRR",
               url: absUrl(`/product/${params.slug}`),
-              availability: "https://schema.org/InStock",
               itemCondition: "https://schema.org/NewCondition",
             },
           }),
@@ -192,7 +191,7 @@ function ProductPage() {
             <h1 className="mt-1 text-xl font-black leading-8 sm:text-2xl">{product.title}</h1>
             <div className="mt-3 flex items-center gap-4">
               <Stars rating={product.rating} reviews={product.reviews} />
-              <span className="text-xs text-emerald">موجود در انبار</span>
+              <span className="text-xs text-muted-foreground">موجودی نهایی هنگام ثبت سفارش تأیید می‌شود</span>
             </div>
 
             <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
