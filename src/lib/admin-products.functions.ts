@@ -29,7 +29,7 @@ export const getAdminProducts = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     await verifyAdmin(context);
 
-    const [products, categoriesResult] = await Promise.all([
+    const [productsResult, categoriesResult] = await Promise.all([
       (async () => {
         const pageSize = 500;
         const allProducts: any[] = [];
@@ -55,7 +55,8 @@ export const getAdminProducts = createServerFn({ method: "GET" })
       })(),
       context.supabase
         .from("categories")
-        .select("id, name")
+        .select("id, name, slug, parent_id, sort_order, is_published")
+        .order("sort_order", { ascending: true })
         .order("name", { ascending: true }),
     ]);
 
@@ -64,7 +65,7 @@ export const getAdminProducts = createServerFn({ method: "GET" })
     }
 
     return {
-      products,
+      products: productsResult,
       categories: categoriesResult.data ?? [],
     };
   });
@@ -109,4 +110,76 @@ export const saveAdminProduct = createServerFn({ method: "POST" })
     }
 
     return { success: true, id: result.data.id };
+  });
+
+
+const categorySchema = z.object({
+  id: z.string().uuid().optional(),
+  name: z.string().trim().min(2, "نام دسته‌بندی باید حداقل ۲ حرف باشد").max(200),
+  slug: z.string().trim().min(1, "شناسه دسته‌بندی الزامی است").max(200),
+  parent_id: z.string().uuid().nullable(),
+  sort_order: z.number().int().min(0),
+  is_published: z.boolean(),
+});
+
+export const saveAdminCategory = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => categorySchema.parse(data))
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ data, context }) => {
+    await verifyAdmin(context);
+    if (data.id && data.parent_id === data.id) {
+      throw new Error("یک دسته‌بندی نمی‌تواند والد خودش باشد");
+    }
+    if (data.id && data.parent_id) {
+      const { data: categoryRows, error: hierarchyError } = await context.supabase
+        .from("categories")
+        .select("id, parent_id");
+      if (hierarchyError) throw new Error("بررسی ساختار دسته‌بندی‌ها انجام نشد");
+      const parentById = new Map(
+        (categoryRows ?? []).map((row: { id: string; parent_id: string | null }) => [row.id, row.parent_id]),
+      );
+      const visited = new Set<string>();
+      let currentId: string | null = data.parent_id;
+      while (currentId) {
+        if (currentId === data.id || visited.has(currentId)) {
+          throw new Error("انتخاب این والد باعث ایجاد چرخه در دسته‌بندی‌ها می‌شود");
+        }
+        visited.add(currentId);
+        currentId = parentById.get(currentId) ?? null;
+      }
+    }
+    const { id, ...categoryData } = data;
+    const result = id
+      ? await context.supabase.from("categories").update(categoryData).eq("id", id).select("id").single()
+      : await context.supabase.from("categories").insert(categoryData).select("id").single();
+    if (result.error) {
+      if (result.error.code === "23505") throw new Error("این شناسه دسته‌بندی قبلاً استفاده شده است");
+      throw new Error("ذخیره دسته‌بندی انجام نشد؛ اطلاعات را بررسی کنید");
+    }
+    return { success: true, id: result.data.id };
+  });
+
+export const deleteAdminCategory = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ data, context }) => {
+    await verifyAdmin(context);
+    const result = await context.supabase.from("categories").delete().eq("id", data.id);
+    if (result.error) {
+      if (result.error.code === "23503") {
+        throw new Error("این دسته‌بندی به محصول یا دسته‌بندی دیگری متصل است؛ ابتدا ارتباط‌ها را تغییر دهید");
+      }
+      throw new Error("حذف دسته‌بندی انجام نشد");
+    }
+    return { success: true };
+  });
+
+export const deleteAdminProduct = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ data, context }) => {
+    await verifyAdmin(context);
+    const result = await context.supabase.from("products").delete().eq("id", data.id);
+    if (result.error) throw new Error("حذف محصول انجام نشد");
+    return { success: true };
   });
