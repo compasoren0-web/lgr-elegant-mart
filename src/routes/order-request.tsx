@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ClipboardList, Clock3, PackagePlus, Send } from "lucide-react";
 import { absUrl } from "@/lib/seo";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/order-request")({
   head: () => ({
@@ -109,6 +110,8 @@ function OrderRequestPage() {
     details: "",
   });
   const [sent, setSent] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const set =
     (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -126,10 +129,27 @@ function OrderRequestPage() {
     .filter(Boolean)
     .join("\n");
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim() || !form.product.trim()) return;
+    if (!form.name.trim() || !form.phone.trim() || !form.product.trim() || submitting) return;
     const id = makeId();
+    const popup = window.open("about:blank", "_blank");
+    setSubmitting(true);
+    setSubmitError("");
+    const { error } = await (supabase as any).from("custom_requests").insert({
+      reference_code: id,
+      customer_name: form.name.trim(),
+      phone: form.phone.trim(),
+      product_title: form.product.trim(),
+      description: [form.brand && `برند/مدل: ${form.brand}`, form.qty && `تعداد: ${form.qty}`, form.details].filter(Boolean).join("\n"),
+      budget_rial: null,
+    });
+    setSubmitting(false);
+    if (error) {
+      popup?.close();
+      setSubmitError("ثبت درخواست در سامانه انجام نشد. لطفاً دوباره تلاش کنید یا مستقیم با پشتیبانی تماس بگیرید.");
+      return;
+    }
     const entry: TrackedRequest = { id, product: form.product.trim(), createdAt: Date.now() };
     const next = [entry, ...tracked].slice(0, 20);
     setTracked(next);
@@ -139,11 +159,9 @@ function OrderRequestPage() {
       /* storage unavailable */
     }
     setSent(true);
-    window.open(
-      `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(`${message}\nشناسه درخواست: ${id}`)}`,
-      "_blank",
-      "noopener",
-    );
+    const whatsappUrl = `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(`${message}\nشناسه درخواست: ${id}`)}`;
+    if (popup) popup.location.href = whatsappUrl;
+    else window.location.href = whatsappUrl;
   };
 
   const field =
@@ -234,8 +252,9 @@ function OrderRequestPage() {
           className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-brand-foreground transition-shadow hover:shadow-[var(--shadow-float)] sm:w-auto"
         >
           <ClipboardList className="size-4" />
-          ثبت و ارسال درخواست
+          {submitting ? "در حال ثبت…" : "ثبت و ارسال درخواست"}
         </button>
+        {submitError && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{submitError}</p>}
 
         {sent && (
           <p className="mt-4 rounded-xl bg-emerald-soft px-3 py-2.5 text-sm font-bold text-emerald">
