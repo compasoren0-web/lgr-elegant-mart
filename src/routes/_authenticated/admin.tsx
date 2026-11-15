@@ -1,302 +1,3 @@
-
-import { useState, type FormEvent } from "react";
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { ShieldCheck, Plus, Pencil, X, Package, LayoutDashboard } from "lucide-react";
-import { toast } from "sonner";
-
-import {
-  getAdminProducts,
-  saveAdminProduct,
-} from "@/lib/admin-products.functions";
-import { getAdminAccess } from "@/lib/admin.functions";
-import { AdminShell, type AdminSection } from "@/components/admin/AdminShell";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-
-export const Route = createFileRoute("/_authenticated/admin")({
-  loader: async () => {
-    const [access, productData] = await Promise.all([
-      getAdminAccess(),
-      getAdminProducts(),
-    ]);
-    return { ...productData, role: access.role };
-  },
-  head: () => ({
-    meta: [
-      { title: "مدیریت فروشگاه | گروه لشگری" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
-  }),
-  errorComponent: () => (
-    <section className="mx-auto max-w-7xl px-4 py-10">
-      <h1 className="text-xl font-bold">
-        دریافت اطلاعات مدیریت امکان‌پذیر نیست
-      </h1>
-      <Button asChild variant="outline" className="mt-4">
-        <Link to="/account">حساب کاربری</Link>
-      </Button>
-    </section>
-  ),
-  component: AdminPage,
-});
-
-type ProductForm = {
-  name: string;
-  slug: string;
-  category_id: string;
-  price_toman: string;
-  compare_price_toman: string;
-  stock: string;
-  brand: string;
-  sku: string;
-  description: string;
-  is_published: boolean;
-};
-
-const emptyForm: ProductForm = {
-  name: "",
-  slug: "",
-  category_id: "",
-  price_toman: "",
-  compare_price_toman: "",
-  stock: "0",
-  brand: "",
-  sku: "",
-  description: "",
-  is_published: false,
-};
-
-function formatPrice(priceRial: number) {
-  return (
-    new Intl.NumberFormat("fa-IR").format(Math.round(priceRial / 10)) +
-    " تومان"
-  );
-}
-
-function AdminPage() {
-  const { products, categories, role } = Route.useLoaderData();
-  const [activeSection, setActiveSection] = useState<AdminSection>("products");
-  const router = useRouter();
-
-  const [showForm, setShowForm] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [form, setForm] = useState<ProductForm>(emptyForm);
-  const [saving, setSaving] = useState(false);
-
-  function updateField<K extends keyof ProductForm>(
-    key: K,
-    value: ProductForm[K],
-  ) {
-    setForm((previous) => ({ ...previous, [key]: value }));
-  }
-
-  function startNewProduct() {
-    setEditingId(null);
-    setForm({
-      ...emptyForm,
-      category_id: categories[0]?.id ?? "",
-    });
-    setShowForm(true);
-  }
-
-  function startEdit(product: (typeof products)[number]) {
-    setEditingId(product.id);
-    setForm({
-      name: product.name,
-      slug: product.slug,
-      category_id: product.category_id,
-      price_toman: String(product.price_rial / 10),
-      compare_price_toman: product.compare_at_price_rial
-        ? String(product.compare_at_price_rial / 10)
-        : "",
-      stock: String(product.stock),
-      brand: product.brand ?? "",
-      sku: product.sku ?? "",
-      description: product.description ?? "",
-      is_published: product.is_published,
-    });
-    setShowForm(true);
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const price = Number(form.price_toman);
-    const comparePrice = form.compare_price_toman
-      ? Number(form.compare_price_toman)
-      : null;
-    const stock = Number(form.stock);
-
-    if (
-      !Number.isFinite(price) ||
-      price <= 0 ||
-      !Number.isInteger(stock) ||
-      stock < 0 ||
-      (comparePrice !== null &&
-        (!Number.isFinite(comparePrice) || comparePrice <= 0))
-    ) {
-      toast.error("قیمت و موجودی را بررسی کنید");
-      return;
-    }
-
-    if (!form.category_id) {
-      toast.error("ابتدا یک دسته‌بندی انتخاب کنید");
-      return;
-    }
-
-    setSaving(true);
-
-    try {
-      await saveAdminProduct({
-        data: {
-          ...(editingId ? { id: editingId } : {}),
-          name: form.name,
-          slug: form.slug,
-          category_id: form.category_id,
-          price_rial: Math.round(price * 10),
-          compare_at_price_rial:
-            comparePrice === null ? null : Math.round(comparePrice * 10),
-          stock,
-          brand: form.brand.trim() || null,
-          sku: form.sku.trim() || null,
-          description: form.description.trim() || null,
-          is_published: form.is_published,
-        },
-      });
-
-      toast.success(
-        editingId ? "محصول ویرایش شد" : "محصول جدید ثبت شد",
-      );
-
-      setShowForm(false);
-      setEditingId(null);
-      setForm(emptyForm);
-
-      await router.invalidate();
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "ذخیره محصول ناموفق بود",
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return (
-    <AdminShell
-      role={role}
-      activeSection={activeSection}
-      onSectionChange={setActiveSection}
-    >
-      {activeSection === "products" ? (
-    <section className="mx-auto max-w-7xl py-2" dir="rtl">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="size-7 text-brand" />
-          <div>
-            <h1 className="text-2xl font-bold">مدیریت فروشگاه</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              مدیریت محصولات و موجودی فروشگاه
-            </p>
-          </div>
-        </div>
-
-        <Button onClick={startNewProduct} disabled={categories.length === 0}>
-          <Plus className="size-4" />
-          افزودن محصول
-        </Button>
-      </div>
-
-      {categories.length === 0 && (
-        <div className="mt-6 rounded-lg border border-border p-4 text-sm text-muted-foreground">
-          هنوز دسته‌بندی‌ای ثبت نشده است. برای افزودن محصول ابتدا باید
-          دسته‌بندی داشته باشید.
-        </div>
-      )}
-
-      {showForm && (
-        <div className="mt-8 rounded-xl border border-border p-5">
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-lg font-bold">
-              {editingId ? "ویرایش محصول" : "افزودن محصول جدید"}
-            </h2>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onClick={() => setShowForm(false)}
-              aria-label="بستن فرم"
-            >
-              <X />
-            </Button>
-          </div>
-
-          <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-2">
-            <label className="grid gap-2 text-sm">
-              نام محصول *
-              <Input
-                required
-                minLength={2}
-                value={form.name}
-                onChange={(e) => updateField("name", e.target.value)}
-                placeholder="نام محصول"
-              />
-            </label>
-
-            <label className="grid gap-2 text-sm">
-              شناسه محصول (Slug) *
-              <Input
-                required
-                value={form.slug}
-                onChange={(e) => updateField("slug", e.target.value)}
-                placeholder="product-name"
-                dir="ltr"
-              />
-            </label>
-
-            <label className="grid gap-2 text-sm">
-              دسته‌بندی *
-              <select
-                required
-                value={form.category_id}
-                onChange={(e) => updateField("category_id", e.target.value)}
-                className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-              >
-                <option value="">انتخاب دسته‌بندی</option>
-                {categories.map((category) => (
-                  <option key={category.id} value={category.id}>
-                    {category.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="grid gap-2 text-sm">
-              برند
-              <Input
-                value={form.brand}
-                onChange={(e) => updateField("brand", e.target.value)}
-                placeholder="نام برند"
-              />
-            </label>
-
-            <label className="grid gap-2 text-sm">
-              قیمت فروش (تومان) *
-              <Input
-                required
-                type="number"
-                min="1"
-                value={form.price_toman}
-                onChange={(e) => updateField("price_toman", e.target.value)}
-                placeholder="مثلاً 2500000"
-                dir="ltr"
-              />
-            </label>
-
-            <label className="grid gap-2 text-sm">
-              قیمت قبل از تخفیف (تومان)
               <Input
                 type="number"
                 min="1"
@@ -384,7 +85,7 @@ function AdminPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[750px] text-sm">
+            <table className="w-full min-w-[820px] text-sm">
               <thead className="bg-muted/50">
                 <tr>
                   <th className="p-3 text-right">تصویر</th>
@@ -434,14 +135,14 @@ function AdminPage() {
                         )}
                       </td>
                       <td className="p-3">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => startEdit(product)}
-                        >
-                          <Pencil className="size-4" />
-                          ویرایش
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" onClick={() => startEdit(product)}>
+                            <Pencil className="size-4" /> ویرایش
+                          </Button>
+                          <Button size="sm" variant="destructive" onClick={() => handleDeleteProduct(product.id, product.name)}>
+                            <Trash2 className="size-4" /> حذف
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -458,25 +159,34 @@ function AdminPage() {
         </Button>
       </div>
     </section>
-      ) : (
-        <section className="mx-auto max-w-5xl" dir="rtl">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
-              <LayoutDashboard className="size-6" />
+      ) : activeSection === "categories" ? (
+        <section className="mx-auto max-w-7xl py-2" dir="rtl">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Tags className="size-7 text-brand" />
+              <div>
+                <h2 className="text-2xl font-bold">مدیریت دسته‌بندی‌ها</h2>
+                <p className="mt-1 text-sm text-muted-foreground">ایجاد، ویرایش، انتشار و مرتب‌سازی دسته‌بندی‌ها</p>
+              </div>
             </div>
-            <p className="text-sm font-semibold text-slate-500">LGR Bazaar / پنل مدیریت</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-slate-900">
-              {activeSection === "dashboard" ? "داشبورد مدیریتی" : "این بخش در حال آماده‌سازی است"}
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-              پوسته و منوی مدیریت آماده شده است. قابلیت‌های این بخش طبق نقشه راه پروژه، در مراحل بعدی توسعه داده می‌شوند.
-            </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
-              در برنامه توسعه قرار دارد
-            </div>
+            <Button onClick={startNewCategory}><Plus className="size-4" /> افزودن دسته‌بندی</Button>
           </div>
-        </section>
-      )}
-    </AdminShell>
-  );
-}
+
+          {showCategoryForm && (
+            <form onSubmit={handleCategorySubmit} className="mt-6 grid gap-4 rounded-xl border border-border bg-white p-5 md:grid-cols-2">
+              <div className="flex items-center justify-between md:col-span-2">
+                <h3 className="font-bold">{editingCategoryId ? "ویرایش دسته‌بندی" : "دسته‌بندی جدید"}</h3>
+                <Button type="button" variant="ghost" size="icon" onClick={() => setShowCategoryForm(false)} aria-label="بستن فرم"><X /></Button>
+              </div>
+              <label className="grid gap-2 text-sm">نام دسته‌بندی *
+                <Input required minLength={2} maxLength={200} value={categoryForm.name} onChange={(e) => setCategoryForm((previous) => ({ ...previous, name: e.target.value }))} />
+              </label>
+              <label className="grid gap-2 text-sm">شناسه (Slug) *
+                <Input required maxLength={200} dir="ltr" value={categoryForm.slug} onChange={(e) => setCategoryForm((previous) => ({ ...previous, slug: e.target.value }))} placeholder="computer-parts" />
+              </label>
+              <label className="grid gap-2 text-sm">دسته‌بندی والد
+                <select value={categoryForm.parent_id} onChange={(e) => setCategoryForm((previous) => ({ ...previous, parent_id: e.target.value }))} className="h-9 rounded-md border border-input bg-background px-3 text-sm">
+                  <option value="">بدون والد (دسته اصلی)</option>
+                  {categories.filter((category) => category.id !== editingCategoryId).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+                </select>
+              </label>
