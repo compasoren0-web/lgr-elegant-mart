@@ -176,6 +176,92 @@ export type Database = {
           },
         ]
       }
+      custom_requests: {
+        Row: {
+          admin_note: string | null
+          budget_rial: number | null
+          created_at: string
+          customer_name: string
+          description: string
+          id: string
+          phone: string
+          product_title: string
+          reference_code: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          admin_note?: string | null
+          budget_rial?: number | null
+          created_at?: string
+          customer_name: string
+          description?: string
+          id?: string
+          phone: string
+          product_title: string
+          reference_code?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          admin_note?: string | null
+          budget_rial?: number | null
+          created_at?: string
+          customer_name?: string
+          description?: string
+          id?: string
+          phone?: string
+          product_title?: string
+          reference_code?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      inventory_movements: {
+        Row: {
+          change_quantity: number
+          created_at: string
+          created_by: string | null
+          id: string
+          new_stock: number
+          previous_stock: number
+          product_id: string
+          reason: string
+          reference: string | null
+        }
+        Insert: {
+          change_quantity: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          new_stock: number
+          previous_stock: number
+          product_id: string
+          reason: string
+          reference?: string | null
+        }
+        Update: {
+          change_quantity?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          new_stock?: number
+          previous_stock?: number
+          product_id?: string
+          reason?: string
+          reference?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_movements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           created_at: string
@@ -406,6 +492,33 @@ export type Database = {
           },
         ]
       }
+      product_images_backup_20261115: {
+        Row: {
+          alt: string | null
+          created_at: string | null
+          id: string | null
+          product_id: string | null
+          sort_order: number | null
+          url: string | null
+        }
+        Insert: {
+          alt?: string | null
+          created_at?: string | null
+          id?: string | null
+          product_id?: string | null
+          sort_order?: number | null
+          url?: string | null
+        }
+        Update: {
+          alt?: string | null
+          created_at?: string | null
+          id?: string | null
+          product_id?: string | null
+          sort_order?: number | null
+          url?: string | null
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           brand: string | null
@@ -465,6 +578,57 @@ export type Database = {
           },
         ]
       }
+      products_backup_20261115: {
+        Row: {
+          brand: string | null
+          category_id: string | null
+          compare_at_price_rial: number | null
+          created_at: string | null
+          description: string | null
+          id: string | null
+          is_published: boolean | null
+          name: string | null
+          price_rial: number | null
+          sku: string | null
+          slug: string | null
+          specs: Json | null
+          stock: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          brand?: string | null
+          category_id?: string | null
+          compare_at_price_rial?: number | null
+          created_at?: string | null
+          description?: string | null
+          id?: string | null
+          is_published?: boolean | null
+          name?: string | null
+          price_rial?: number | null
+          sku?: string | null
+          slug?: string | null
+          specs?: Json | null
+          stock?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          brand?: string | null
+          category_id?: string | null
+          compare_at_price_rial?: number | null
+          created_at?: string | null
+          description?: string | null
+          id?: string | null
+          is_published?: boolean | null
+          name?: string | null
+          price_rial?: number | null
+          sku?: string | null
+          slug?: string | null
+          specs?: Json | null
+          stock?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -489,6 +653,74 @@ export type Database = {
           phone_verified?: boolean
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      shipments: {
+        Row: {
+          carrier: string
+          created_at: string
+          delivered_at: string | null
+          id: string
+          note: string | null
+          order_id: string
+          shipped_at: string | null
+          status: string
+          tracking_code: string | null
+          updated_at: string
+        }
+        Insert: {
+          carrier: string
+          created_at?: string
+          delivered_at?: string | null
+          id?: string
+          note?: string | null
+          order_id: string
+          shipped_at?: string | null
+          status?: string
+          tracking_code?: string | null
+          updated_at?: string
+        }
+        Update: {
+          carrier?: string
+          created_at?: string
+          delivered_at?: string | null
+          id?: string
+          note?: string | null
+          order_id?: string
+          shipped_at?: string | null
+          status?: string
+          tracking_code?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shipments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_settings: {
+        Row: {
+          id: number
+          settings: Json
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          id: number
+          settings?: Json
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: number
+          settings?: Json
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: []
       }
@@ -518,6 +750,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_adjust_inventory: {
+        Args: {
+          p_actor?: string
+          p_change_quantity: number
+          p_product_id: string
+          p_reason: string
+          p_reference?: string
+        }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
