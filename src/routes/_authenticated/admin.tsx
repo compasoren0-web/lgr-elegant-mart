@@ -27,6 +27,7 @@ import {
 import { getAdminAccess } from "@/lib/admin.functions";
 import { getAdminDashboard } from "@/lib/admin-dashboard.functions";
 import { AdminShell, type AdminSection } from "@/components/admin/AdminShell";
+import { AdminOperations } from "@/components/admin/AdminOperations";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -804,23 +805,7 @@ function AdminPage() {
           </div>
         </section>
       ) : (
-        <section className="mx-auto max-w-5xl" dir="rtl">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
-              <LayoutDashboard className="size-6" />
-            </div>
-            <p className="text-sm font-semibold text-slate-500">LGR Bazaar / پنل مدیریت</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-slate-900">
-              این بخش در حال آماده‌سازی است
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-              داشبورد اولیه آماده است. قابلیت‌های این بخش طبق نقشه راه پروژه، در مراحل بعدی توسعه داده می‌شوند.
-            </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
-              در برنامه توسعه قرار دارد
-            </div>
-          </div>
-        </section>
+        <AdminOperations section={activeSection as Exclude<AdminSection, "dashboard" | "products" | "categories">} />
       )}
     </AdminShell>
   );
