@@ -12,7 +12,7 @@ export type ApplianceSeed = {
 export const applianceSeeds: ApplianceSeed[] = [
   {
     slug: "lg-11967551",
-    title: "اتو فیلیپس مدل 4909",
+    title: "اتو بخار فیلیپس مدل GC4909",
     brand: "فیلیپس",
     sub: "iron",
     price: 28700000,
@@ -53,12 +53,11 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-19418651",
-    title: "همزن دستی فیلیپس مدل 3704",
+    title: "همزن دستی فیلیپس مدل HR3704",
     brand: "فیلیپس",
     sub: "food-prep",
     price: 3690000,
-    oldPrice: 4500000,
-    image: "/__l5e/assets-v1/c1c83cce-29f5-4c26-9408-30abf181e109/lg-19418651.jpg",
+    image: "https://tabechi.ir/wp-content/uploads/2026/08/%D9%87%D9%85%D8%B2%D9%86-%D8%A8%D8%B1%D9%82%DB%8C-%D9%81%DB%8C%D9%84%DB%8C%D9%BE%D8%B3-%D9%85%D8%AF%D9%84-PHILIPS-HR3704-350x350.jpg",
   },
   {
     slug: "lg-9402206",
@@ -129,7 +128,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-1487946",
-    title: "ماشین ظرفشویی زیرووات 6 نفره",
+    title: "ماشین ظرفشویی رومیزی زیرووات ۶ نفره مدل ZDCF6",
     brand: "زیرووات",
     sub: "dishwasher",
     price: 132000000,
@@ -153,11 +152,11 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-636805",
-    title: "پلوپز تفال مدل 6228",
+    title: "پلوپز تفال مدل RK622825",
     brand: "تفال",
     sub: "rice-cooker",
-    price: 21200000,
-    image: "/__l5e/assets-v1/7970728e-f0f8-44d0-9e61-94d1c13f4c19/lg-636805.jpg",
+    price: 20199000,
+    image: "https://www.technolife.com/image/gallery-0-53538_92355668-5198-11ef-94e0-5dc9fd964217.png",
   },
   {
     slug: "lg-221716",
@@ -177,7 +176,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-19974151",
-    title: "سرخکن گوسونیک",
+    title: "سرخ‌کن گوسونیک مدل GAF-758",
     brand: "گوسونیک",
     sub: "air-fryer",
     price: 9500000,
@@ -185,19 +184,19 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-14358634",
-    title: "سرخکن مباشی",
+    title: "سرخ‌کن مباشی مدل ME-AF998",
     brand: "مباشی",
     sub: "air-fryer",
     price: 22500000,
-    image: "/__l5e/assets-v1/e90cb53c-9419-4019-a4c4-ef52b842e48d/lg-14358634.jpg",
+    image: "https://bahamshop.com/appdata/productimages/2024-08-23-92airfryer-1cc67939.webp",
   },
   {
     slug: "lg-14659347",
-    title: "سرخکن تفال 12 لیتری",
+    title: "سرخ‌کن تفال ۱۱ لیتری مدل FW501827",
     brand: "تفال",
     sub: "air-fryer",
     price: 29000000,
-    image: "/__l5e/assets-v1/5443fffc-1aab-421b-9632-5a26bb455c4b/lg-14659347.jpg",
+    image: "https://bahamshop.com/appdata/productimages/2024-05-06-tefalfw501-af11e281.webp",
   },
   {
     slug: "lg-20703523",
@@ -243,7 +242,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-12100646",
-    title: "کتری برقی سنکور مدل 1749",
+    title: "کتری برقی سنکور مدل SWK 1749",
     brand: "سنکور",
     sub: "coffee-tea",
     price: 9070000,
@@ -251,7 +250,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-4073171",
-    title: "گوشت کوب برقی بوش مدل 66110",
+    title: "گوشت‌کوب برقی بوش مدل MSM66110",
     brand: "بوش",
     sub: "food-prep",
     price: 6493000,
@@ -316,8 +315,8 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-21496650",
-    title: "همزن کاسه دار مدل 3730",
-    brand: "گروه لشگری",
+    title: "همزن کاسه‌دار سنکور مدل STM 3730SL-EUE3",
+    brand: "سنکور",
     sub: "food-prep",
     price: 12900000,
     oldPrice: 15100000,
@@ -333,7 +332,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-6121861",
-    title: "خردکن دنارکس",
+    title: "خردکن دنارکس مدل DR330",
     brand: "دنارکس",
     sub: "food-prep",
     price: 9350000,
@@ -399,15 +398,15 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-407488",
-    title: "جاروشارژی بلک اند دکر دسته بلند",
+    title: "جاروشارژی عصایی بلک اند دکر مدل SVA420B",
     brand: "بلک اند دکر",
     sub: "vacuum",
-    price: 9934950,
-    image: "/__l5e/assets-v1/7e9565c7-9ab4-416d-95c2-bdde222cb07a/lg-407488.jpg",
+    price: 21200000,
+    image: "https://www.technolife.com/image/color_image_TLP-36711_8f8f8f_5f7bb348-99f7-478f-ac28-d0b0e93fa52d.png",
   },
   {
     slug: "lg-20868969",
-    title: "گریل بیم مدل 4joy",
+    title: "گریل بیم مدل Grill-4-Joy",
     brand: "بیم",
     sub: "coffee-tea",
     price: 19980000,
@@ -466,7 +465,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-7593408",
-    title: "غذاساز بوش مدل 3100",
+    title: "غذاساز بوش مدل MCM3100WGB",
     brand: "بوش",
     sub: "food-prep",
     price: 30807000,
@@ -491,7 +490,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-21237153",
-    title: "ساندویچ ساز مستر مدل 3012",
+    title: "ساندویچ‌ساز مستر مدل 3012",
     brand: "مستر",
     sub: "coffee-tea",
     price: 10070000,
@@ -516,7 +515,7 @@ export const applianceSeeds: ApplianceSeed[] = [
   },
   {
     slug: "lg-5131867",
-    title: "سشوار سنکور",
+    title: "سشوار سنکور مدل SHD6600",
     brand: "سنکور",
     sub: "personal-care",
     price: 12645970,

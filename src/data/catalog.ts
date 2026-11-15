@@ -399,7 +399,7 @@ const baseProducts: Product[] = seeds.map(
   ([slug, title, brand, category, sub, price, oldPrice, rating, reviews, badges]) => ({
     slug,
     title,
-    brand,
+    brand: category === "food" ? "بازرگانی لشگری" : brand,
     category,
     sub,
     price,
@@ -458,7 +458,7 @@ const riceProducts: Product[] = riceSeeds.map((s, i) => {
   return {
     slug: s.slug,
     title: s.title,
-    brand: s.brand,
+    brand: "بازرگانی لشگری",
     category: "food",
     sub: s.sub,
     price: s.price,
@@ -488,7 +488,9 @@ export const products: Product[] = [
   ...applianceProducts,
   ...riceProducts,
   ...baseProducts,
-  ...importedProducts,
+  ...importedProducts.map((product) =>
+    product.category === "food" ? { ...product, brand: "بازرگانی لشگری" } : product,
+  ),
 ];
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
