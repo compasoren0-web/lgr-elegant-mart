@@ -36,6 +36,20 @@
       "when": 1794048177748,
       "tag": "0004_secure_single_owner_access",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794048177749,
+      "tag": "0005_admin_owner_catalog_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794048177750,
+      "tag": "0006_lashgari_food_brand",
+      "breakpoints": true
     }
   ]
 }
