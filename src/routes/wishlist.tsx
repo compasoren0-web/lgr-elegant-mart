@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { absUrl } from "@/lib/seo";
-import { products } from "@/data/catalog";
+
 import { ProductCard } from "@/components/store/ProductCard";
 import { useStore } from "@/lib/store";
 
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/wishlist")({
 });
 
 function WishlistPage() {
-  const { wishlist } = useStore();
+  const { wishlist, products } = useStore();
   const items = products.filter((p) => wishlist.includes(p.slug));
 
   return (

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { absUrl } from "@/lib/seo";
 import { z } from "zod";
-import { products } from "@/data/catalog";
+import { useStore } from "@/lib/store";
 import { ProductCard } from "@/components/store/ProductCard";
 
 export const Route = createFileRoute("/search")({
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/search")({
 
 function SearchPage() {
   const { q } = Route.useSearch();
+  const { products } = useStore();
   const term = (q ?? "").trim();
   const items = term
     ? products.filter((p) => p.title.includes(term) || p.brand.includes(term))

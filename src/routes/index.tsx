@@ -1,14 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { absUrl, SITE_URL } from "@/lib/seo";
 import { ArrowLeft, Flame } from "lucide-react";
-import {
-  bestSellers,
-  categories,
-  featured,
-  flashSales,
-  newArrivals,
-  products,
-} from "@/data/catalog";
 import { dailyArticles } from "@/data/articles";
 import { HeroSlider } from "@/components/store/HeroSlider";
 import { ProductRail } from "@/components/store/ProductRail";
@@ -59,12 +51,14 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { recent } = useStore();
+  const { recent, products, categories, featured, bestSellers, flashSales, newArrivals, catalogLoading, catalogError } = useStore();
   const recentItems = products.filter((p) => recent.includes(p.slug));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-4">
       <HeroSlider />
+      {catalogError && <p role="status" className="my-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">اتصال به فهرست محصولات برقرار نشد. لطفاً صفحه را تازه‌سازی کنید.</p>}
+      {catalogLoading && products.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">در حال دریافت محصولات فروشگاه…</p>}
 
       <section className="py-6">
         <h2 className="mb-5 text-[13px] font-extrabold sm:text-xl">خرید بر اساس دسته‌بندی</h2>

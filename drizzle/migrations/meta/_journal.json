@@ -50,6 +50,20 @@
       "when": 1794048177750,
       "tag": "0006_lashgari_food_brand",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795200000000,
+      "tag": "0007_owner_manage_product_images",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795200000001,
+      "tag": "0008_product_merchandising_controls",
+      "breakpoints": true
     }
   ]
 }

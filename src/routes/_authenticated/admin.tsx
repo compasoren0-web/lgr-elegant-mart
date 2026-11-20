@@ -87,6 +87,13 @@ type ProductForm = {
   brand: string;
   sku: string;
   description: string;
+  image_urls: string;
+  specs_json: string;
+  clear_images: boolean;
+  is_featured: boolean;
+  is_best_seller: boolean;
+  is_new_arrival: boolean;
+  display_order: string;
   is_published: boolean;
 };
 
@@ -100,6 +107,13 @@ const emptyForm: ProductForm = {
   brand: "",
   sku: "",
   description: "",
+  image_urls: "",
+  specs_json: "{}",
+  clear_images: false,
+  is_featured: false,
+  is_best_seller: false,
+  is_new_arrival: false,
+  display_order: "0",
   is_published: false,
 };
 
@@ -310,6 +324,13 @@ function AdminPage() {
       brand: product.brand ?? "",
       sku: product.sku ?? "",
       description: product.description ?? "",
+      image_urls: [...(product.product_images ?? [])].sort((a, b) => a.sort_order - b.sort_order).map((image) => image.url).join("\n"),
+      specs_json: JSON.stringify(product.specs ?? {}, null, 2),
+      clear_images: false,
+      is_featured: product.is_featured ?? false,
+      is_best_seller: product.is_best_seller ?? false,
+      is_new_arrival: product.is_new_arrival ?? false,
+      display_order: String(product.display_order ?? 0),
       is_published: product.is_published,
     });
     setShowForm(true);
@@ -341,6 +362,14 @@ function AdminPage() {
       return;
     }
 
+    let specs: unknown;
+    try {
+      specs = form.specs_json.trim() ? JSON.parse(form.specs_json) : {};
+    } catch {
+      toast.error("مشخصات فنی باید JSON معتبر باشد");
+      return;
+    }
+
     setSaving(true);
 
     try {
@@ -357,6 +386,13 @@ function AdminPage() {
           brand: form.brand.trim() || null,
           sku: form.sku.trim() || null,
           description: form.description.trim() || null,
+          specs,
+          is_featured: form.is_featured,
+          is_best_seller: form.is_best_seller,
+          is_new_arrival: form.is_new_arrival,
+          display_order: Math.max(0, Number(form.display_order) || 0),
+          image_urls: form.image_urls.split("\n").map((url) => url.trim()).filter(Boolean),
+          clear_images: form.clear_images,
           is_published: form.is_published,
         },
       });
@@ -370,6 +406,7 @@ function AdminPage() {
       setForm(emptyForm);
 
       await router.invalidate();
+      window.dispatchEvent(new Event("lgr:catalog-refresh"));
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "ذخیره محصول ناموفق بود",
@@ -385,6 +422,7 @@ function AdminPage() {
       await deleteAdminProduct({ data: { id } });
       toast.success("محصول حذف شد");
       await router.invalidate();
+      window.dispatchEvent(new Event("lgr:catalog-refresh"));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "حذف محصول ناموفق بود");
     }
@@ -434,6 +472,7 @@ function AdminPage() {
       setEditingCategoryId(null);
       setCategoryForm(emptyCategoryForm);
       await router.invalidate();
+      window.dispatchEvent(new Event("lgr:catalog-refresh"));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "ذخیره دسته‌بندی ناموفق بود");
     } finally {
@@ -447,6 +486,7 @@ function AdminPage() {
       await deleteAdminCategory({ data: { id } });
       toast.success("دسته‌بندی حذف شد");
       await router.invalidate();
+      window.dispatchEvent(new Event("lgr:catalog-refresh"));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "حذف دسته‌بندی ناموفق بود");
     }
@@ -610,6 +650,23 @@ function AdminPage() {
             </label>
 
             <label className="grid gap-2 text-sm md:col-span-2">
+              نشانی تصاویر محصول (هر نشانی در یک خط)
+              <Textarea
+                rows={3}
+                value={form.image_urls}
+                onChange={(e) => updateField("image_urls", e.target.value)}
+                placeholder="https://example.com/product-image-1.jpg\nhttps://example.com/product-image-2.jpg"
+                dir="ltr"
+              />
+              <span className="text-xs text-muted-foreground">ترتیب نشانی‌ها، ترتیب نمایش تصاویر است. خالی‌گذاشتن این قسمت تصاویر فعلی را حفظ می‌کند.</span>
+            </label>
+
+            <label className="flex items-center gap-2 text-sm md:col-span-2">
+              <input type="checkbox" checked={form.clear_images} onChange={(e) => updateField("clear_images", e.target.checked)} className="size-4" />
+              حذف تمام تصاویر فعلی این محصول
+            </label>
+
+            <label className="grid gap-2 text-sm md:col-span-2">
               توضیحات محصول
               <Textarea
                 rows={4}
@@ -618,6 +675,29 @@ function AdminPage() {
                 placeholder="توضیحات محصول را وارد کنید"
               />
             </label>
+
+            <label className="grid gap-2 text-sm md:col-span-2">
+              مشخصات فنی (JSON)
+              <Textarea
+                rows={5}
+                value={form.specs_json}
+                onChange={(e) => updateField("specs_json", e.target.value)}
+                placeholder={'{"توان":"۱۰۰۰ وات","رنگ":"سفید"}'}
+                dir="ltr"
+              />
+              <span className="text-xs text-muted-foreground">مشخصات را به‌صورت کلید و مقدار JSON وارد کن؛ این اطلاعات در صفحه محصول نمایش داده می‌شوند.</span>
+            </label>
+
+            <label className="grid gap-2 text-sm">
+              اولویت نمایش (عدد کمتر، بالاتر)
+              <Input type="number" min="0" step="1" value={form.display_order} onChange={(e) => updateField("display_order", e.target.value)} dir="ltr" />
+            </label>
+            <div className="grid gap-2 text-sm md:col-span-2">
+              <span className="font-medium">جایگاه نمایش در فروشگاه</span>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_featured} onChange={(e) => updateField("is_featured", e.target.checked)} className="size-4" /> پیشنهاد ویژه</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_best_seller} onChange={(e) => updateField("is_best_seller", e.target.checked)} className="size-4" /> پرفروش</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_new_arrival} onChange={(e) => updateField("is_new_arrival", e.target.checked)} className="size-4" /> جدیدترین</label>
+            </div>
 
             <label className="flex items-center gap-2 text-sm md:col-span-2">
               <input

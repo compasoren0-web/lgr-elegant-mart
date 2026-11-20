@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { absUrl } from "@/lib/seo";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { byCategory, formatPrice, getCategory } from "@/data/catalog";
+import { formatPrice } from "@/lib/catalog-utils";
+import { useStore } from "@/lib/store";
 import { ProductCard } from "@/components/store/ProductCard";
 
 const searchSchema = z.object({
@@ -12,57 +13,19 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/category/$slug")({
   validateSearch: searchSchema,
-  loader: ({ params }) => {
-    const category = getCategory(params.slug);
-    if (!category) throw notFound();
-    return { title: category.title, tagline: category.tagline };
-  },
-  head: ({ loaderData, params }) => {
-    if (!loaderData)
-      return {
-        meta: [
-          { title: "دسته‌بندی یافت نشد | گروه لشگری" },
-          { name: "robots", content: "noindex" },
-        ],
-      };
-    const title = `خرید ${loaderData.title} | گروه لشگری`;
+  head: ({ params }) => {
+    const title = `خرید دسته‌بندی ${params.slug} | گروه لشگری`;
+    const description = "مشاهده محصولات، قیمت و موجودی دسته‌بندی‌های فروشگاه گروه لشگری.";
     return {
       meta: [
         { title },
-        {
-          name: "description",
-          content: `${loaderData.tagline} — خرید آنلاین ${loaderData.title} با گارانتی رسمی و ارسال سریع از گروه لشگری.`,
-        },
+        { name: "description", content: description },
         { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.tagline },
+        { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: absUrl(`/category/${params.slug}`) },
       ],
       links: [{ rel: "canonical", href: absUrl(`/category/${params.slug}`) }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "خانه", item: absUrl("/") },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "دسته‌بندی‌ها",
-                item: absUrl("/categories"),
-              },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: loaderData.title,
-                item: absUrl(`/category/${params.slug}`),
-              },
-            ],
-          }),
-        },
-      ],
     };
   },
   component: CategoryPage,
@@ -71,20 +34,23 @@ export const Route = createFileRoute("/category/$slug")({
 function CategoryPage() {
   const { slug } = Route.useParams();
   const { sub, sort } = Route.useSearch();
-  const category = getCategory(slug)!;
+  const { categories, products, catalogLoading } = useStore();
+  const category = categories.find((item) => item.slug === slug);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
 
   const items = useMemo(() => {
-    let list = byCategory(slug);
+    let list = products.filter((p) => p.category === slug);
     if (sub) list = list.filter((p) => p.sub === sub);
     if (maxPrice) list = list.filter((p) => p.price <= maxPrice);
     const sorted = [...list];
     if (sort === "cheap") sorted.sort((a, b) => a.price - b.price);
     else if (sort === "expensive") sorted.sort((a, b) => b.price - a.price);
     else if (sort === "new") sorted.reverse();
-    else sorted.sort((a, b) => b.reviews - a.reviews);
+    else sorted.sort((a, b) => b.rating - a.rating);
     return sorted;
-  }, [slug, sub, sort, maxPrice]);
+  }, [slug, sub, sort, maxPrice, products]);
+
+  if (!category) return <div className="mx-auto max-w-7xl px-4 py-12 text-center text-sm text-muted-foreground">{catalogLoading ? "در حال دریافت دسته‌بندی…" : "این دسته‌بندی در فروشگاه موجود نیست."}</div>;
 
   const sorts = [
     { key: "popular", label: "محبوب‌ترین" },

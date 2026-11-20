@@ -38,7 +38,7 @@ export const getAdminProducts = createServerFn({ method: "GET" })
           const { data, error } = await context.supabase
             .from("products")
             .select(
-              "id, name, slug, sku, brand, category_id, price_rial, compare_at_price_rial, stock, description, is_published, created_at, product_images(id, url, alt, sort_order)"
+              "id, name, slug, sku, brand, category_id, price_rial, compare_at_price_rial, stock, description, specs, is_published, is_featured, is_best_seller, is_new_arrival, display_order, created_at, product_images(id, url, alt, sort_order)"
             )
             .order("created_at", { ascending: false })
             .range(from, from + pageSize - 1);
@@ -81,7 +81,14 @@ const productSchema = z.object({
   brand: z.string().trim().nullable(),
   sku: z.string().trim().nullable(),
   description: z.string().trim().nullable(),
+  specs: z.any().optional(),
+  is_featured: z.boolean().optional(),
+  is_best_seller: z.boolean().optional(),
+  is_new_arrival: z.boolean().optional(),
+  display_order: z.number().int().min(0).optional(),
   is_published: z.boolean(),
+  image_urls: z.array(z.string().trim().url()).optional(),
+  clear_images: z.boolean().optional(),
 });
 
 export const saveAdminProduct = createServerFn({ method: "POST" })
@@ -90,7 +97,7 @@ export const saveAdminProduct = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await verifyAdmin(context);
 
-    const { id, ...productData } = data;
+    const { id, image_urls, clear_images, ...productData } = data;
 
     const result = id
       ? await context.supabase
@@ -107,6 +114,43 @@ export const saveAdminProduct = createServerFn({ method: "POST" })
 
     if (result.error) {
       throw new Error("ذخیره محصول انجام نشد. شناسه محصول یا دسته‌بندی را بررسی کنید.");
+    }
+
+    // Product images are normalized in product_images and ordered by sort_order.
+    // An empty array preserves existing images; a non-empty array replaces the ordered set.
+    if (clear_images || (image_urls && image_urls.length > 0)) {
+      const productId = result.data.id;
+      const { data: currentImages, error: imageLookupError } = await context.supabase
+        .from("product_images")
+        .select("id, sort_order")
+        .eq("product_id", productId)
+        .order("sort_order", { ascending: true });
+      if (imageLookupError) throw new Error("بررسی تصاویر محصول انجام نشد");
+
+      if (clear_images) {
+        const ids = (currentImages ?? []).map((image: { id: string }) => image.id);
+        if (ids.length) {
+          const { error: clearError } = await context.supabase.from("product_images").delete().in("id", ids);
+          if (clearError) throw new Error("حذف تصاویر محصول انجام نشد");
+        }
+      }
+
+      for (let index = 0; !clear_images && index < (image_urls ?? []).length; index += 1) {
+        const current = (currentImages ?? [])[index];
+        const imageResult = current
+          ? await context.supabase.from("product_images").update({ url: image_urls[index]!, alt: data.name, sort_order: index }).eq("id", current.id)
+          : await context.supabase.from("product_images").insert({ product_id: productId, url: image_urls[index]!, alt: data.name, sort_order: index });
+        if (imageResult.error) throw new Error("ذخیره تصاویر محصول انجام نشد؛ مجوز دسترسی تصاویر را بررسی کنید");
+      }
+
+      const extraImages = clear_images ? [] : (currentImages ?? []).slice((image_urls ?? []).length);
+      if (extraImages.length) {
+        const { error: deleteImagesError } = await context.supabase
+          .from("product_images")
+          .delete()
+          .in("id", extraImages.map((image: { id: string }) => image.id));
+        if (deleteImagesError) throw new Error("حذف تصاویر اضافی محصول انجام نشد");
+      }
     }
 
     return { success: true, id: result.data.id };

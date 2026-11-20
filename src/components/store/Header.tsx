@@ -10,18 +10,19 @@ import {
   User,
   X,
 } from "lucide-react";
-import { categories, formatPrice, searchProducts } from "@/data/catalog";
+import { formatPrice } from "@/lib/catalog-utils";
 import { useStore } from "@/lib/store";
 import { useAuthSession } from "@/lib/auth-session";
 
 export function Header() {
   const { user } = useAuthSession();
-  const { count } = useStore();
+  const { count, categories, products } = useStore();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const navigate = useNavigate();
-  const results = searchProducts(q);
+  const term = q.trim();
+  const results = term ? products.filter((p) => p.title.includes(term) || p.brand.includes(term)).slice(0, 6) : [];
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
