@@ -1,5 +1,3 @@
--- Align food-product brands with the Lashgari trading brand.
--- Safe to rerun: rows already carrying this brand are left unchanged.
 BEGIN;
 
 UPDATE public.products AS p

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Headphones, Instagram, Send, ShieldCheck, Truck } from "lucide-react";
-import { categories } from "@/data/catalog";
+import { useStore } from "@/lib/store";
 
 const trust = [
   { icon: Truck, title: "ارسال سریع", text: "ارسال در سریع ترین زمان ممکن" },
@@ -10,6 +10,7 @@ const trust = [
 ];
 
 export function Footer() {
+  const { categories } = useStore();
   return (
     <footer className="mt-10 border-t border-border bg-card">
       <div className="mx-auto max-w-7xl px-4">

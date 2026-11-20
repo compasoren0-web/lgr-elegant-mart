@@ -1,41 +1,25 @@
 import { useEffect, useState } from "react";
 import { absUrl } from "@/lib/seo";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Check,
   Heart,
   MessageCircleQuestion,
-  PlayCircle,
   ShieldCheck,
   Truck,
   Undo2,
 } from "lucide-react";
 import { toast } from "sonner";
-import { discountPercent, formatPrice, getProduct, relatedTo } from "@/data/catalog";
+import { discountPercent, formatPrice } from "@/lib/catalog-utils";
 import { ProductRail } from "@/components/store/ProductRail";
 import { Stars } from "@/components/store/Stars";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }) => {
-    const product = getProduct(params.slug);
-    if (!product) throw notFound();
-    return {
-      title: product.title,
-      brand: product.brand,
-      price: product.price,
-      rating: product.rating,
-      reviews: product.reviews,
-    };
-  },
-  head: ({ loaderData, params }) => {
-    if (!loaderData)
-      return {
-        meta: [{ title: "کالا یافت نشد | گروه لشگری" }, { name: "robots", content: "noindex" }],
-      };
-    const title = `${loaderData.title} | گروه لشگری`;
-    const description = `خرید ${loaderData.title} از برند ${loaderData.brand} با گارانتی رسمی، ضمانت اصالت کالا و ارسال سریع در فروشگاه گروه لشگری.`;
+  head: ({ params }) => {
+    const title = `محصولات فروشگاه | گروه لشگری`;
+    const description = `مشاهده مشخصات، قیمت و موجودی محصولات فروشگاه گروه لشگری.`;
     return {
       meta: [
         { title },
@@ -52,19 +36,12 @@ export const Route = createFileRoute("/product/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Product",
-            name: loaderData.title,
+            name: title,
             description,
             sku: params.slug,
             url: absUrl(`/product/${params.slug}`),
-            brand: { "@type": "Brand", name: loaderData.brand },
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: loaderData.rating,
-              reviewCount: loaderData.reviews,
-            },
             offers: {
               "@type": "Offer",
-              price: loaderData.price,
               priceCurrency: "IRR",
               url: absUrl(`/product/${params.slug}`),
               itemCondition: "https://schema.org/NewCondition",
@@ -82,7 +59,7 @@ export const Route = createFileRoute("/product/$slug")({
               {
                 "@type": "ListItem",
                 position: 3,
-                name: loaderData.title,
+                name: title,
                 item: absUrl(`/product/${params.slug}`),
               },
             ],
@@ -116,17 +93,23 @@ const qaMock = [
 
 function ProductPage() {
   const { slug } = Route.useParams();
-  const product = getProduct(slug)!;
-  const { add, toggleWish, wishlist, markViewed } = useStore();
+  const { add, toggleWish, wishlist, markViewed, products, catalogLoading } = useStore();
+  const product = products.find((item) => item.slug === slug);
   const [qty, setQty] = useState(1);
   const [tab, setTab] = useState<"specs" | "reviews" | "qa">("specs");
   const [zoom, setZoom] = useState(false);
-  const off = discountPercent(product);
-  const wished = wishlist.includes(product.slug);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
-    markViewed(slug);
-  }, [slug, markViewed]);
+    if (product) {
+      markViewed(slug);
+      setSelectedImage(product.image);
+    }
+  }, [slug, markViewed, product]);
+
+  if (!product) return <div className="mx-auto max-w-7xl px-4 py-12 text-center text-sm text-muted-foreground">{catalogLoading ? "در حال دریافت محصول…" : "این محصول در فروشگاه موجود نیست."}</div>;
+  const off = discountPercent(product);
+  const wished = wishlist.includes(product.slug);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-5">
@@ -155,7 +138,7 @@ function ProductPage() {
               aria-label="بزرگ‌نمایی تصویر"
             >
               <img
-                src={product.image}
+                src={selectedImage || product.image}
                 alt={product.title}
                 width={1000}
                 height={1000}
@@ -167,22 +150,17 @@ function ProductPage() {
               />
             </button>
             <div className="mt-3 flex gap-2">
-              {[0, 1, 2].map((i) => (
-                <span
-                  key={i}
+              {(product.images?.length ? product.images : [product.image]).map((imageUrl, index) => (
+                <button
+                  key={`${imageUrl}-${index}`}
+                  type="button"
+                  onClick={() => { setSelectedImage(imageUrl); setZoom(false); }}
                   className="size-16 overflow-hidden rounded-xl border border-border bg-card"
+                  aria-label={`تصویر ${index + 1} محصول`}
                 >
-                  <img
-                    src={product.image}
-                    alt=""
-                    loading="lazy"
-                    className="size-full object-cover"
-                  />
-                </span>
+                  <img src={imageUrl} alt={`${product.title} ${index + 1}`} loading="lazy" className="size-full object-cover" />
+                </button>
               ))}
-              <span className="grid size-16 place-items-center rounded-xl border border-border bg-secondary text-muted-foreground">
-                <PlayCircle className="size-6" />
-              </span>
             </div>
           </div>
 
@@ -190,7 +168,7 @@ function ProductPage() {
             <p className="text-xs font-bold text-brand">{product.brand}</p>
             <h1 className="mt-1 text-xl font-black leading-8 sm:text-2xl">{product.title}</h1>
             <div className="mt-3 flex items-center gap-4">
-              <Stars rating={product.rating} reviews={product.reviews} />
+              {product.rating > 0 && <Stars rating={product.rating} reviews={product.reviews} />}
               <span className="text-xs text-muted-foreground">موجودی نهایی هنگام ثبت سفارش تأیید می‌شود</span>
             </div>
 
@@ -352,7 +330,7 @@ function ProductPage() {
 
       <ProductRail
         title="محصولات مرتبط"
-        items={relatedTo(product)}
+        items={products.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0, 6)}
         categorySlug={product.category}
       />
     </div>

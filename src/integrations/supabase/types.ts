@@ -528,6 +528,10 @@ export type Database = {
           description: string | null
           id: string
           is_published: boolean
+          is_featured: boolean
+          is_best_seller: boolean
+          is_new_arrival: boolean
+          display_order: number
           name: string
           price_rial: number
           sku: string | null
@@ -544,6 +548,10 @@ export type Database = {
           description?: string | null
           id?: string
           is_published?: boolean
+          is_featured?: boolean
+          is_best_seller?: boolean
+          is_new_arrival?: boolean
+          display_order?: number
           name: string
           price_rial: number
           sku?: string | null
@@ -560,6 +568,10 @@ export type Database = {
           description?: string | null
           id?: string
           is_published?: boolean
+          is_featured?: boolean
+          is_best_seller?: boolean
+          is_new_arrival?: boolean
+          display_order?: number
           name?: string
           price_rial?: number
           sku?: string | null

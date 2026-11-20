@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
-import { discountPercent, formatPrice, type Product } from "@/data/catalog";
+import type { Product } from "@/data/catalog";
+import { discountPercent, formatPrice } from "@/lib/catalog-utils";
 import { useStore } from "@/lib/store";
 import { Stars } from "./Stars";
 import { cn } from "@/lib/utils";
@@ -70,7 +71,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
         >
           {product.title}
         </Link>
-        <Stars rating={product.rating} />
+        {product.rating > 0 && <Stars rating={product.rating} />}
         <div className="mt-auto flex items-end justify-between gap-2 pt-1">
           <div className="flex flex-col">
             {product.oldPrice && (

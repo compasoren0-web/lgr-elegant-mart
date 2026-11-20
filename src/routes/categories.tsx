@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { absUrl } from "@/lib/seo";
-import { categories } from "@/data/catalog";
+import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/categories")({
   head: () => ({
@@ -25,9 +25,11 @@ export const Route = createFileRoute("/categories")({
 });
 
 function CategoriesPage() {
+  const { categories, catalogLoading } = useStore();
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
       <h1 className="mb-5 text-2xl font-black">دسته‌بندی‌ها</h1>
+      {catalogLoading && categories.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">در حال دریافت دسته‌بندی‌ها…</p>}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {categories.map((c) => (
           <section

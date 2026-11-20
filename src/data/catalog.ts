@@ -65,7 +65,9 @@ export type Product = {
   rating: number;
   reviews: number;
   image: string;
+  images?: string[];
   badges?: string[];
+  sortOrder?: number;
   stock: number;
   specs: { label: string; value: string }[];
   description: string;
