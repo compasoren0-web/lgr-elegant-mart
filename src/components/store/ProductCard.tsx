@@ -86,12 +86,13 @@ export function ProductCard({ product, className }: { product: Product; classNam
           </div>
           <button
             type="button"
-            aria-label="افزودن به سبد خرید"
+            aria-label={product.stock > 0 ? "افزودن به سبد خرید" : "ناموجود"}
+            disabled={product.stock <= 0}
             onClick={() => {
               add(product.slug);
               toast.success("به سبد خرید اضافه شد");
             }}
-            className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-brand-foreground transition-transform active:scale-95"
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-brand-foreground transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ShoppingCart className="size-4" />
           </button>

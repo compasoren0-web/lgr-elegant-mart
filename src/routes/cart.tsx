@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { absUrl } from "@/lib/seo";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { formatPrice } from "@/data/catalog";
+import { formatPrice } from "@/lib/catalog-utils";
 import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/cart")({
@@ -31,15 +31,15 @@ const gateways = ["زرین‌پال", "آیدی‌پی", "نکست‌پی"];
 
 function CartPage() {
   const { lines, setQty, remove, total, clear } = useStore();
-  const [shippingConfig, setShippingConfig] = useState({ fee: 490_000, freeThreshold: 5_000_000 });
+  const [shippingConfig, setShippingConfig] = useState({ fee: 49_000, freeThreshold: 500_000 });
   useEffect(() => {
     let active = true;
     (supabase as any).from("store_settings").select("settings").eq("id", 1).maybeSingle().then(({ data }: any) => {
       if (!active || !data?.settings) return;
       const config = data.settings;
       setShippingConfig({
-        fee: Math.max(0, Number(config.shipping_fee_toman ?? 49_000)) * 10,
-        freeThreshold: Math.max(0, Number(config.free_shipping_threshold_toman ?? 500_000)) * 10,
+        fee: Math.max(0, Number(config.shipping_fee_toman ?? 49_000)),
+        freeThreshold: Math.max(0, Number(config.free_shipping_threshold_toman ?? 500_000)),
       });
     });
     return () => { active = false; };
