@@ -98,13 +98,29 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setCatalogError(null);
     try {
       const client = supabase as any;
-      const [categoryResult, productResult] = await Promise.all([
+      const [categoryResult, productRows] = await Promise.all([
         client.from("categories").select("id,parent_id,name,slug,image_url,sort_order,is_published").eq("is_published", true).order("sort_order", { ascending: true }).order("name", { ascending: true }),
-        client.from("products").select("id,category_id,slug,sku,name,brand,description,specs,price_rial,compare_at_price_rial,stock,is_published,is_featured,is_best_seller,is_new_arrival,display_order,created_at,product_images(id,url,alt,sort_order)").eq("is_published", true).order("display_order", { ascending: true }).order("created_at", { ascending: false }),
+        (async () => {
+          const pageSize = 500;
+          const allProducts: any[] = [];
+          for (let from = 0; ; from += pageSize) {
+            const { data, error } = await client
+              .from("products")
+              .select("id,category_id,slug,sku,name,brand,description,specs,price_rial,compare_at_price_rial,stock,is_published,is_featured,is_best_seller,is_new_arrival,display_order,created_at,product_images(id,url,alt,sort_order)")
+              .eq("is_published", true)
+              .order("display_order", { ascending: true })
+              .order("created_at", { ascending: false })
+              .order("id", { ascending: true })
+              .range(from, from + pageSize - 1);
+            if (error) throw error;
+            allProducts.push(...(data ?? []));
+            if (!data || data.length < pageSize) break;
+          }
+          return allProducts;
+        })(),
       ]);
       if (categoryResult.error) throw categoryResult.error;
-      if (productResult.error) throw productResult.error;
-      const mapped = mapCatalog(categoryResult.data ?? [], productResult.data ?? []);
+      const mapped = mapCatalog(categoryResult.data ?? [], productRows);
       setCategories(mapped.categories);
       setProducts(mapped.products);
     } catch (error) {
@@ -137,12 +153,35 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [refreshCatalog]);
 
   useEffect(() => {
+    if (!products.length) return;
+    const stockBySlug = new Map<string, number>(products.map((product): [string, number] => [product.slug, product.stock]));
+    setCart((prev) => prev
+      .map((line) => ({ ...line, qty: Math.min(line.qty, stockBySlug.get(line.slug) ?? 0) }))
+      .filter((line) => line.qty > 0));
+  }, [products]);
+
+  useEffect(() => {
     if (ready) localStorage.setItem(KEY, JSON.stringify({ cart, wishlist, recent }));
   }, [cart, wishlist, recent, ready]);
 
-  const add = useCallback<StoreValue["add"]>((slug, qty = 1) => setCart((prev) => prev.some((l) => l.slug === slug) ? prev.map((l) => l.slug === slug ? { ...l, qty: l.qty + qty } : l) : [...prev, { slug, qty }]), []);
+  const add = useCallback<StoreValue["add"]>((slug, qty = 1) => {
+    const product = products.find((item) => item.slug === slug);
+    if (!product || product.stock <= 0) return;
+    setCart((prev) => {
+      const current = prev.find((line) => line.slug === slug)?.qty ?? 0;
+      const nextQty = Math.min(product.stock, current + Math.max(1, qty));
+      return prev.some((line) => line.slug === slug)
+        ? prev.map((line) => line.slug === slug ? { ...line, qty: nextQty } : line)
+        : [...prev, { slug, qty: nextQty }];
+    });
+  }, [products]);
   const remove = useCallback<StoreValue["remove"]>((slug) => setCart((prev) => prev.filter((l) => l.slug !== slug)), []);
-  const setQty = useCallback<StoreValue["setQty"]>((slug, qty) => setCart((prev) => qty <= 0 ? prev.filter((l) => l.slug !== slug) : prev.map((l) => l.slug === slug ? { ...l, qty } : l)), []);
+  const setQty = useCallback<StoreValue["setQty"]>((slug, qty) => {
+    const product = products.find((item) => item.slug === slug);
+    setCart((prev) => qty <= 0 || !product || product.stock <= 0
+      ? prev.filter((line) => line.slug !== slug)
+      : prev.map((line) => line.slug === slug ? { ...line, qty: Math.min(product.stock, qty) } : line));
+  }, [products]);
   const clear = useCallback(() => setCart([]), []);
   const toggleWish = useCallback<StoreValue["toggleWish"]>((slug) => setWishlist((prev) => prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]), []);
   const markViewed = useCallback<StoreValue["markViewed"]>((slug) => setRecent((prev) => prev[0] === slug ? prev : [slug, ...prev.filter((s) => s !== slug)].slice(0, 10)), []);
@@ -153,7 +192,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const flashSales = useMemo(() => categories.map((c) => products.filter((p) => p.category === c.slug && p.oldPrice).sort((a, b) => (b.oldPrice! - b.price) / b.oldPrice! - (a.oldPrice! - a.price) / a.oldPrice!)[0]).filter((p): p is Product => Boolean(p)), [categories, products]);
   const value = useMemo<StoreValue>(() => {
     const lines = cart.map((l) => { const product = products.find((p) => p.slug === l.slug); return product ? { product, qty: l.qty } : null; }).filter((x): x is { product: Product; qty: number } => x !== null);
-    return { cart, wishlist, recent, lines, count: cart.reduce((s, l) => s + l.qty, 0), total: lines.reduce((s, l) => s + l.product.price * l.qty, 0), add, remove, setQty, clear, toggleWish, markViewed, products, categories, featured, bestSellers, newArrivals, flashSales, catalogLoading, catalogError, refreshCatalog };
+    return { cart, wishlist, recent, lines, count: lines.reduce((s, l) => s + l.qty, 0), total: lines.reduce((s, l) => s + l.product.price * l.qty, 0), add, remove, setQty, clear, toggleWish, markViewed, products, categories, featured, bestSellers, newArrivals, flashSales, catalogLoading, catalogError, refreshCatalog };
   }, [cart, wishlist, recent, add, remove, setQty, clear, toggleWish, markViewed, products, categories, featured, bestSellers, newArrivals, flashSales, catalogLoading, catalogError, refreshCatalog]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

@@ -234,13 +234,14 @@ function ProductPage() {
 
           <button
             type="button"
+            disabled={product.stock <= 0}
             onClick={() => {
               add(product.slug, qty);
               toast.success("به سبد خرید اضافه شد");
             }}
-            className="mt-3 w-full rounded-xl bg-brand py-3.5 text-sm font-bold text-brand-foreground transition-transform active:scale-[0.99]"
+            className="mt-3 w-full rounded-xl bg-brand py-3.5 text-sm font-bold text-brand-foreground transition-transform active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            افزودن به سبد خرید
+            {product.stock > 0 ? "افزودن به سبد خرید" : "ناموجود"}
           </button>
           <button
             type="button"
