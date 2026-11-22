@@ -233,7 +233,7 @@ export function Header() {
                 خرید اقساطی
               </span>
               <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] text-emerald-foreground">
-                ۴ تا ۱۲ قسط
+                 ۴ تا ۲۴ قسط
               </span>
             </Link>
             <Link
