@@ -17,7 +17,7 @@ export const getAdminOperations = createServerFn({ method: "GET" })
     const db = context.supabase as any;
     const [customers, orders, inventory, requests, shipments, movements, settings, reportOrders] = await Promise.all([
       db.from("profiles").select("user_id, display_name, phone, phone_verified, created_at").order("created_at", { ascending: false }).limit(500),
-      db.from("orders").select("id, order_number, user_id, status, payment_status, subtotal_rial, discount_rial, shipping_rial, total_rial, shipping_address, created_at, profiles(display_name, phone), order_items(id, product_name, product_sku, quantity, unit_price_rial, line_total_rial)").order("created_at", { ascending: false }).limit(500),
+      db.from("orders").select("id, order_number, user_id, status, payment_status, order_channel, customer_email, subtotal_rial, discount_rial, shipping_rial, total_rial, shipping_address, created_at, profiles(display_name, phone), order_items(id, product_name, product_sku, quantity, unit_price_rial, line_total_rial)").order("created_at", { ascending: false }).limit(500),
       db.from("products").select("id, name, sku, stock, price_rial, is_published").order("stock", { ascending: true }).limit(1500),
       db.from("custom_requests").select("id, reference_code, customer_name, phone, product_title, description, budget_rial, status, admin_note, created_at").order("created_at", { ascending: false }).limit(500),
       db.from("shipments").select("id, order_id, carrier, tracking_code, status, shipped_at, delivered_at, note, orders(order_number)").order("created_at", { ascending: false }).limit(500),
