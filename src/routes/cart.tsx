@@ -47,6 +47,30 @@ function CartPage() {
   const shipping = total === 0 || (shippingConfig.freeThreshold > 0 && total >= shippingConfig.freeThreshold)
     ? 0
     : shippingConfig.fee;
+  const [contactBusy, setContactBusy] = useState(false);
+
+  async function requestSellerContact() {
+    if (contactBusy || lines.length === 0) return;
+    setContactBusy(true);
+    try {
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+      if (authError || !authData.user) {
+        toast.error("برای ثبت درخواست تماس، ابتدا وارد حساب کاربری خود شوید.");
+        window.location.assign("/account");
+        return;
+      }
+      const items = lines.map(({ product, qty }) => ({ slug: product.slug, quantity: qty }));
+      const { data, error } = await (supabase as any).rpc("create_contact_order", { p_items: items });
+      if (error) throw error;
+      clear();
+      toast.success(`درخواست شما با شماره ${data?.order_number ?? ""} ثبت شد. فروشنده برای هماهنگی با شما تماس می‌گیرد.`);
+    } catch (error) {
+      console.error("[Contact order]", error);
+      toast.error(error instanceof Error ? error.message : "ثبت درخواست تماس ناموفق بود. دوباره تلاش کنید.");
+    } finally {
+      setContactBusy(false);
+    }
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
@@ -161,6 +185,17 @@ function CartPage() {
             >
               تکمیل خرید و پرداخت
             </button>
+            <button
+              type="button"
+              onClick={() => void requestSellerContact()}
+              disabled={contactBusy || lines.length === 0}
+              className="mt-2 w-full rounded-xl border border-brand bg-card py-3.5 text-sm font-bold text-brand transition-colors hover:bg-brand/5 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {contactBusy ? "در حال ثبت درخواست…" : "تماس با فروشنده"}
+            </button>
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              ثبت درخواست تماس فقط برای کاربران واردشده امکان‌پذیر است.
+            </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {gateways.map((g) => (
                 <span
