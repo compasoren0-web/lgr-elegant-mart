@@ -200,7 +200,7 @@ export function Header() {
               <CreditCard className="size-4 shrink-0" />
               <span>خرید اقساطی</span>
               <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] font-bold text-emerald-foreground">
-                ۴ تا ۱۲ قسط
+                 ۴ تا ۲۴ قسط
               </span>
               <ChevronLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
             </Link>
