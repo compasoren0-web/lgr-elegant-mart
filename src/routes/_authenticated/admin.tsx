@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   Trash2,
   Tags,
+  Search,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -287,6 +288,7 @@ function AdminPage() {
 
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [productSearch, setProductSearch] = useState("");
   const [formScrollRequest, setFormScrollRequest] = useState(0);
   const productFormRef = useRef<HTMLDivElement>(null);
 
@@ -304,6 +306,31 @@ function AdminPage() {
   const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
   const [categoryForm, setCategoryForm] = useState<CategoryForm>(emptyCategoryForm);
   const [savingCategory, setSavingCategory] = useState(false);
+
+  const normalizedProductSearch = productSearch
+    .trim()
+    .toLocaleLowerCase("fa-IR")
+    .replace(/[ي]/g, "ی")
+    .replace(/[ك]/g, "ک");
+  const filteredProducts = normalizedProductSearch
+    ? products.filter((product) => {
+        const categoryName = categories.find(
+          (category) => category.id === product.category_id,
+        )?.name ?? "";
+        const searchableText = [
+          product.name,
+          product.slug,
+          product.sku ?? "",
+          product.brand ?? "",
+          categoryName,
+        ]
+          .join(" ")
+          .toLocaleLowerCase("fa-IR")
+          .replace(/[ي]/g, "ی")
+          .replace(/[ك]/g, "ک");
+        return searchableText.includes(normalizedProductSearch);
+      })
+    : products;
 
   function updateField<K extends keyof ProductForm>(
     key: K,
@@ -740,17 +767,45 @@ function AdminPage() {
       )}
 
       <div className="mt-8 overflow-hidden rounded-xl border border-border">
-        <div className="flex items-center gap-2 border-b border-border p-4">
-          <Package className="size-5" />
-          <h2 className="font-bold">فهرست محصولات</h2>
-          <span className="text-sm text-muted-foreground">
-            ({products.length} محصول)
-          </span>
+        <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <Package className="size-5" />
+            <h2 className="font-bold">فهرست محصولات</h2>
+            <span className="text-sm text-muted-foreground">
+              ({new Intl.NumberFormat("fa-IR").format(filteredProducts.length)} از {new Intl.NumberFormat("fa-IR").format(products.length)} محصول)
+            </span>
+          </div>
+          <div className="relative w-full sm:max-w-sm">
+            <Search className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={productSearch}
+              onChange={(event) => setProductSearch(event.target.value)}
+              placeholder="جستجو نام، کد کالا، برند یا دسته‌بندی..."
+              className="pr-9"
+              aria-label="جستجوی محصولات"
+            />
+            {productSearch && (
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                className="absolute left-1 top-1/2 size-7 -translate-y-1/2"
+                onClick={() => setProductSearch("")}
+                aria-label="پاک کردن جستجو"
+              >
+                <X className="size-4" />
+              </Button>
+            )}
+          </div>
         </div>
 
         {products.length === 0 ? (
           <div className="p-10 text-center text-sm text-muted-foreground">
             هنوز محصولی ثبت نشده است.
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="p-10 text-center text-sm text-muted-foreground">
+            محصولی با این عبارت پیدا نشد.
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -767,7 +822,7 @@ function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {products.map((product) => {
+                {filteredProducts.map((product) => {
                   const category = categories.find(
                     (item) => item.id === product.category_id,
                   );
