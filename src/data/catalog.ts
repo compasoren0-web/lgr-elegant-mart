@@ -20,7 +20,6 @@ import penSet from "@/assets/products/pen-set.jpg";
 import menShirt from "@/assets/products/men-shirt.jpg";
 import womenManto from "@/assets/products/women-manto.jpg";
 import kidsSet from "@/assets/products/kids-set.jpg";
-import heroParty from "@/assets/hero-party.jpg";
 import { applianceSeeds } from "./appliances";
 import { importedProducts } from "./imported";
 import { riceSeeds } from "./rice";
@@ -147,20 +146,6 @@ export const categories: Category[] = [
     ],
   },
   {
-    slug: "party",
-    title: "جشن و تولد",
-    tagline: "بادکنک، تم تولد، شمع، فوم و ظروف جشن",
-    image: heroParty,
-    children: [
-      { slug: "decor", title: "تم و دکور جشن" },
-      { slug: "balloon", title: "بادکنک" },
-      { slug: "candle", title: "شمع و آتش‌بازی" },
-      { slug: "spray", title: "فوم و اسپری" },
-      { slug: "party-tableware", title: "ظروف جشن" },
-      { slug: "gift", title: "بسته‌بندی کادو" },
-    ],
-  },
-  {
     slug: "clothing",
     title: "پوشاک",
     tagline: "مردانه، زنانه و بچگانه",
@@ -177,9 +162,7 @@ export const categories: Category[] = [
 const img = (c: string) =>
   c === "home-appliances"
     ? heroAppliances
-    : c === "party"
-      ? heroParty
-      : c === "plastic-kitchenware"
+    : c === "plastic-kitchenware"
       ? ashkhaaneAsset.url
       : c === "stationery"
         ? lavazemTahrirAsset.url
