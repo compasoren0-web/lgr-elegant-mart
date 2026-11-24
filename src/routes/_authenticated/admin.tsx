@@ -1,5 +1,5 @@
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import {
   ShieldCheck,
@@ -287,6 +287,17 @@ function AdminPage() {
 
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [formScrollRequest, setFormScrollRequest] = useState(0);
+  const productFormRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!editingId || !showForm) return;
+
+    productFormRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [editingId, showForm, formScrollRequest]);
   const [form, setForm] = useState<ProductForm>(emptyForm);
   const [saving, setSaving] = useState(false);
   const [showCategoryForm, setShowCategoryForm] = useState(false);
@@ -312,6 +323,7 @@ function AdminPage() {
 
   function startEdit(product: (typeof products)[number]) {
     setEditingId(product.id);
+    setFormScrollRequest((request) => request + 1);
     setForm({
       name: product.name,
       slug: product.slug,
@@ -535,7 +547,7 @@ function AdminPage() {
       )}
 
       {showForm && (
-        <div className="mt-8 rounded-xl border border-border p-5">
+        <div ref={productFormRef} className="mt-8 scroll-mt-6 rounded-xl border border-border p-5">
           <div className="mb-5 flex items-center justify-between">
             <h2 className="text-lg font-bold">
               {editingId ? "ویرایش محصول" : "افزودن محصول جدید"}
