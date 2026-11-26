@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import {
   ShieldCheck,
@@ -15,6 +15,10 @@ import {
   Trash2,
   Tags,
   Search,
+  ImagePlus,
+  Upload,
+  Link2,
+  Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -29,6 +33,8 @@ import { getAdminAccess } from "@/lib/admin.functions";
 import { getAdminDashboard } from "@/lib/admin-dashboard.functions";
 import { AdminShell, type AdminSection } from "@/components/admin/AdminShell";
 import { AdminOperations } from "@/components/admin/AdminOperations";
+import { supabase } from "@/integrations/supabase/client";
+import { importAdminProductImage } from "@/lib/admin-product-images.functions";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -97,6 +103,10 @@ type ProductForm = {
   display_order: string;
   is_published: boolean;
 };
+
+const PRODUCT_IMAGE_BUCKET = "lgr-product-images";
+const MAX_PRODUCT_IMAGE_SIZE = 8 * 1024 * 1024;
+const ALLOWED_PRODUCT_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"] as const;
 
 const emptyForm: ProductForm = {
   name: "",
@@ -289,6 +299,8 @@ function AdminPage() {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [productSearch, setProductSearch] = useState("");
+  const [remoteImageUrl, setRemoteImageUrl] = useState("");
+  const [imageBusy, setImageBusy] = useState(false);
   const [formScrollRequest, setFormScrollRequest] = useState(0);
   const productFormRef = useRef<HTMLDivElement>(null);
 
@@ -339,8 +351,94 @@ function AdminPage() {
     setForm((previous) => ({ ...previous, [key]: value }));
   }
 
+  function addImageUrl(url: string) {
+    setForm((previous) => {
+      const current = previous.image_urls.split("\n").map((item) => item.trim()).filter(Boolean);
+      if (!current.includes(url)) current.push(url);
+      return { ...previous, image_urls: current.join("\n"), clear_images: false };
+    });
+  }
+
+  async function handleLocalImageUpload(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    if (!files.length) return;
+
+    setImageBusy(true);
+    let uploaded = 0;
+    try {
+      for (const file of files) {
+        if (!(ALLOWED_PRODUCT_IMAGE_TYPES as readonly string[]).includes(file.type)) {
+          toast.error(`فرمت فایل «${file.name}» پشتیبانی نمی‌شود`);
+          continue;
+        }
+        if (file.size > MAX_PRODUCT_IMAGE_SIZE) {
+          toast.error(`حجم فایل «${file.name}» بیشتر از ۸ مگابایت است`);
+          continue;
+        }
+
+        const extensionByType: Record<string, string> = {
+          "image/jpeg": "jpg",
+          "image/png": "png",
+          "image/webp": "webp",
+          "image/avif": "avif",
+          "image/gif": "gif",
+        };
+        const folder = editingId ?? "new-product";
+        const objectPath = `products/${folder}/${crypto.randomUUID()}.${extensionByType[file.type]}`;
+        const { data, error } = await supabase.storage
+          .from(PRODUCT_IMAGE_BUCKET)
+          .upload(objectPath, file, {
+            cacheControl: "31536000",
+            contentType: file.type,
+            upsert: false,
+          });
+        if (error) throw new Error(error.message || "آپلود تصویر ناموفق بود");
+
+        const { data: publicData } = supabase.storage
+          .from(PRODUCT_IMAGE_BUCKET)
+          .getPublicUrl(data.path);
+        addImageUrl(publicData.publicUrl);
+        uploaded += 1;
+      }
+      if (uploaded) toast.success(`${uploaded.toLocaleString("fa-IR")} تصویر در مخزن فروشگاه آپلود شد`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "آپلود تصویر ناموفق بود");
+    } finally {
+      setImageBusy(false);
+    }
+  }
+
+  async function handleRemoteImageImport() {
+    const url = remoteImageUrl.trim();
+    if (!url) {
+      toast.error("ابتدا نشانی تصویر را وارد کنید");
+      return;
+    }
+    setImageBusy(true);
+    try {
+      const result = await importAdminProductImage({ data: { url } });
+      addImageUrl(result.url);
+      setRemoteImageUrl("");
+      toast.success("تصویر دریافت و در مخزن فروشگاه ذخیره شد");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "انتقال تصویر ناموفق بود");
+    } finally {
+      setImageBusy(false);
+    }
+  }
+
+  function removeImageUrl(url: string) {
+    setForm((previous) => ({
+      ...previous,
+      image_urls: previous.image_urls.split("\n").map((item) => item.trim()).filter((item) => item && item !== url).join("\n"),
+      clear_images: false,
+    }));
+  }
+
   function startNewProduct() {
     setEditingId(null);
+    setRemoteImageUrl("");
     setForm({
       ...emptyForm,
       category_id: categories[0]?.id ?? "",
@@ -350,6 +448,7 @@ function AdminPage() {
 
   function startEdit(product: (typeof products)[number]) {
     setEditingId(product.id);
+    setRemoteImageUrl("");
     setFormScrollRequest((request) => request + 1);
     setForm({
       name: product.name,
@@ -443,6 +542,7 @@ function AdminPage() {
       setShowForm(false);
       setEditingId(null);
       setForm(emptyForm);
+      setRemoteImageUrl("");
 
       await router.invalidate();
       window.dispatchEvent(new Event("lgr:catalog-refresh"));
@@ -688,22 +788,65 @@ function AdminPage() {
               />
             </label>
 
-            <label className="grid gap-2 text-sm md:col-span-2">
-              نشانی تصاویر محصول (هر نشانی در یک خط)
-              <Textarea
-                rows={3}
-                value={form.image_urls}
-                onChange={(e) => updateField("image_urls", e.target.value)}
-                placeholder="https://example.com/product-image-1.jpg\nhttps://example.com/product-image-2.jpg"
-                dir="ltr"
-              />
-              <span className="text-xs text-muted-foreground">ترتیب نشانی‌ها، ترتیب نمایش تصاویر است. خالی‌گذاشتن این قسمت تصاویر فعلی را حفظ می‌کند.</span>
-            </label>
+            <section className="grid gap-4 rounded-lg border border-border p-4 md:col-span-2" aria-label="مدیریت تصاویر محصول">
+              <div>
+                <h3 className="flex items-center gap-2 font-semibold"><ImagePlus className="size-5" /> مدیریت تصاویر محصول</h3>
+                <p className="mt-1 text-xs text-muted-foreground">تصاویر پس از افزودن در مخزن اختصاصی فروشگاه ذخیره و به محصول متصل می‌شوند. حداکثر حجم هر تصویر ۸ مگابایت است.</p>
+              </div>
 
-            <label className="flex items-center gap-2 text-sm md:col-span-2">
-              <input type="checkbox" checked={form.clear_images} onChange={(e) => updateField("clear_images", e.target.checked)} className="size-4" />
-              حذف تمام تصاویر فعلی این محصول
-            </label>
+              <div className="grid gap-3 md:grid-cols-2">
+                <div className="rounded-md bg-muted/40 p-3">
+                  <p className="mb-2 text-sm font-medium">۱. آپلود از کامپیوتر</p>
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-border bg-background p-4 text-sm hover:bg-muted/50">
+                    {imageBusy ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
+                    انتخاب تصویر از دستگاه
+                    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple disabled={imageBusy} onChange={handleLocalImageUpload} className="sr-only" />
+                  </label>
+                  <p className="mt-2 text-xs text-muted-foreground">فرمت‌های مجاز: JPG، PNG، WebP، AVIF و GIF</p>
+                </div>
+
+                <div className="rounded-md bg-muted/40 p-3">
+                  <p className="mb-2 text-sm font-medium">۲. انتقال تصویر از اینترنت</p>
+                  <div className="flex gap-2">
+                    <Input value={remoteImageUrl} onChange={(e) => setRemoteImageUrl(e.target.value)} placeholder="https://example.com/image.jpg" dir="ltr" disabled={imageBusy} />
+                    <Button type="button" variant="outline" onClick={handleRemoteImageImport} disabled={imageBusy || !remoteImageUrl.trim()}>
+                      {imageBusy ? <Loader2 className="size-4 animate-spin" /> : <Link2 className="size-4" />}
+                      انتقال
+                    </Button>
+                  </div>
+                  <p className="mt-2 text-xs text-muted-foreground">نشانی مستقیم فایل تصویر را وارد کن؛ سیستم آن را در Storage فروشگاه ذخیره می‌کند.</p>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {form.image_urls.split("\n").map((url) => url.trim()).filter(Boolean).map((url, index) => (
+                  <div key={`${url}-${index}`} className="overflow-hidden rounded-md border border-border">
+                    <div className="aspect-square bg-muted">
+                      <img src={url} alt={`تصویر ${index + 1} محصول`} className="h-full w-full object-contain" loading="lazy" />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 p-2">
+                      <span className="min-w-0 truncate text-xs text-muted-foreground" dir="ltr">{index + 1}. {url.split("/").pop()}</span>
+                      <Button type="button" size="icon" variant="ghost" className="size-8 shrink-0 text-destructive" onClick={() => removeImageUrl(url)} aria-label="حذف تصویر از محصول"><Trash2 className="size-4" /></Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {!form.image_urls.trim() && <p className="text-sm text-muted-foreground">هنوز تصویری برای این محصول انتخاب نشده است.</p>}
+
+              <details className="text-sm">
+                <summary className="cursor-pointer font-medium">ورود یا اصلاح دستی نشانی تصاویر (پیشرفته)</summary>
+                <Textarea className="mt-2" rows={3} value={form.image_urls} onChange={(e) => updateField("image_urls", e.target.value)} placeholder="هر نشانی در یک خط" dir="ltr" />
+                <p className="mt-1 text-xs text-muted-foreground">برای انتقال خودکار به Storage، از بخش «انتقال تصویر از اینترنت» استفاده کن. این قسمت فقط نشانی‌ها را مستقیماً ثبت می‌کند.</p>
+              </details>
+
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={form.clear_images} onChange={(e) => {
+                  updateField("clear_images", e.target.checked);
+                  if (e.target.checked) updateField("image_urls", "");
+                }} className="size-4" />
+                حذف تمام تصاویر فعلی این محصول هنگام ذخیره
+              </label>
+            </section>
 
             <label className="grid gap-2 text-sm md:col-span-2">
               توضیحات محصول
