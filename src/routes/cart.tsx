@@ -34,9 +34,9 @@ function CartPage() {
   const [shippingConfig, setShippingConfig] = useState({ fee: 49_000, freeThreshold: 500_000 });
   useEffect(() => {
     let active = true;
-    (supabase as any).from("store_settings").select("settings").eq("id", 1).maybeSingle().then(({ data }: any) => {
-      if (!active || !data?.settings) return;
-      const config = data.settings;
+    (supabase as any).rpc("get_public_store_settings").then(({ data, error }: any) => {
+      if (!active || error || !data) return;
+      const config = data;
       setShippingConfig({
         fee: Math.max(0, Number(config.shipping_fee_toman ?? 49_000)),
         freeThreshold: Math.max(0, Number(config.free_shipping_threshold_toman ?? 500_000)),
