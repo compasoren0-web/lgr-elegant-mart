@@ -1,18 +1,17 @@
-
 # ---------- Stage 1: install dependencies ----------
-FROM node:22-slim AS deps
+FROM oven/bun:1 AS deps
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 # ---------- Stage 2: production build ----------
-FROM node:22-slim AS build
+FROM oven/bun:1 AS build
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN bun run build
 
 # ---------- Stage 3: production runtime ----------
 FROM node:22-slim AS runtime
