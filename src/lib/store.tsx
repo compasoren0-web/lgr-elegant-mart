@@ -9,7 +9,7 @@ import {
 } from "react";
 import type { Product, Category } from "@/data/catalog";
 import { formatPrice } from "@/lib/catalog-utils";
-import { supabase } from "@/integrations/supabase/client";
+import { getPublicCatalog } from "@/lib/catalog.functions";
 
 type CartLine = { slug: string; qty: number };
 type StoreValue = {
@@ -97,35 +97,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setCatalogLoading(true);
     setCatalogError(null);
     try {
-      const client = supabase as any;
-      const [categoryResult, productRows] = await Promise.all([
-        client.from("categories").select("id,parent_id,name,slug,image_url,sort_order,is_published").eq("is_published", true).order("sort_order", { ascending: true }).order("name", { ascending: true }),
-        (async () => {
-          const pageSize = 500;
-          const allProducts: any[] = [];
-          for (let from = 0; ; from += pageSize) {
-            const { data, error } = await client
-              .from("products")
-              .select("id,category_id,slug,sku,name,brand,description,specs,price_rial,compare_at_price_rial,stock,is_published,is_featured,is_best_seller,is_new_arrival,display_order,created_at,product_images(id,url,alt,sort_order)")
-              .eq("is_published", true)
-              .order("display_order", { ascending: true })
-              .order("created_at", { ascending: false })
-              .order("id", { ascending: true })
-              .range(from, from + pageSize - 1);
-            if (error) throw error;
-            allProducts.push(...(data ?? []));
-            if (!data || data.length < pageSize) break;
-          }
-          return allProducts;
-        })(),
-      ]);
-      if (categoryResult.error) throw categoryResult.error;
-      const mapped = mapCatalog(categoryResult.data ?? [], productRows);
+      const catalog = await getPublicCatalog();
+      const mapped = mapCatalog(
+        catalog.categories ?? [],
+        catalog.products ?? []
+      );
       setCategories(mapped.categories);
       setProducts(mapped.products);
     } catch (error) {
       console.error("[Store catalog] database read failed", error);
-      setCatalogError(error instanceof Error ? error.message : "دریافت کاتالوگ از پایگاه داده ناموفق بود");
+      setCatalogError(
+        error instanceof Error
+          ? error.message
+          : "دریافت کاتالوگ از پایگاه داده ناموفق بود"
+      );
     } finally {
       setCatalogLoading(false);
     }
