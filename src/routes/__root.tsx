@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { StoreProvider } from "@/lib/store";
+import { AuthSessionProvider } from "@/lib/auth-session";
 import { SITE_URL } from "@/lib/seo";
 import { Header } from "../components/store/Header";
 import { Footer } from "../components/store/Footer";
@@ -168,18 +169,20 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StoreProvider>
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1 pb-20 lg:pb-0">
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-          </main>
-          <Footer />
-          <MobileTabBar />
-        </div>
-        <Toaster position="top-center" />
-      </StoreProvider>
+      <AuthSessionProvider>
+        <StoreProvider>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1 pb-20 lg:pb-0">
+              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+              <Outlet />
+            </main>
+            <Footer />
+            <MobileTabBar />
+          </div>
+          <Toaster position="top-center" />
+        </StoreProvider>
+      </AuthSessionProvider>
     </QueryClientProvider>
   );
 }
