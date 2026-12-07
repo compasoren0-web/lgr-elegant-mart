@@ -10,6 +10,13 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
     if (error != null && typeof error === "object" && "statusCode" in error) {
       throw error;
     }
+
+    // The generated Supabase auth middleware uses a stable Unauthorized: prefix.
+    // Preserve a real HTTP 401 instead of turning missing/invalid sessions into 500s.
+    if (error instanceof Error && error.message.startsWith("Unauthorized:")) {
+      throw Object.assign(new Error("Unauthorized"), { statusCode: 401 });
+    }
+
     console.error(error);
     return new Response(renderErrorPage(), {
       status: 500,
