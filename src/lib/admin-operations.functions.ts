@@ -2,11 +2,13 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canAccessAdmin } from "./admin-access";
+import { createHttpError } from "./server-errors";
 
 async function assertAdmin(context: { supabase: any; userId: string }) {
   const { data, error } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
-  if (error || !canAccessAdmin((data ?? []).map((row: { role: string }) => row.role))) {
-    throw new Error("دسترسی مدیریت مجاز نیست");
+  if (error) throw new Error("بررسی مجوز مدیریت انجام نشد");
+  if (!canAccessAdmin((data ?? []).map((row: { role: string }) => row.role))) {
+    throw createHttpError("دسترسی مدیریت مجاز نیست", 403);
   }
 }
 
