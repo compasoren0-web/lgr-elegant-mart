@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canAccessAdmin } from "./admin-access";
+import { createHttpError } from "./server-errors";
 
 export const getAdminDashboard = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -10,8 +11,9 @@ export const getAdminDashboard = createServerFn({ method: "GET" })
       .select("role")
       .eq("user_id", context.userId);
 
-    if (roleError || !canAccessAdmin((roleRows ?? []).map((row: { role: string }) => row.role))) {
-      throw new Error("دسترسی مشاهده داشبورد مجاز نیست");
+    if (roleError) throw new Error("بررسی مجوز داشبورد انجام نشد");
+    if (!canAccessAdmin((roleRows ?? []).map((row: { role: string }) => row.role))) {
+      throw createHttpError("دسترسی مشاهده داشبورد مجاز نیست", 403);
     }
 
     const [
