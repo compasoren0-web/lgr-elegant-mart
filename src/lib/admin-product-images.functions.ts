@@ -4,6 +4,7 @@ import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canAccessAdmin } from "./admin-access";
+import { createHttpError } from "./server-errors";
 
 const IMAGE_BUCKET = "lgr-product-images";
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -151,7 +152,7 @@ export const importAdminProductImage = createServerFn({ method: "POST" })
 
     if (roleError) throw new Error("بررسی مجوز مدیریت انجام نشد");
     const roles = (roleRows ?? []).map((row: { role: string }) => row.role);
-    if (!canAccessAdmin(roles)) throw new Error("دسترسی مدیریت مجاز نیست");
+    if (!canAccessAdmin(roles)) throw createHttpError("دسترسی مدیریت مجاز نیست", 403);
 
     const { bytes, contentType } = await fetchRemoteImage(data.url);
     const extension = ({
