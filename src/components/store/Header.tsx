@@ -4,18 +4,14 @@ import {
   ChevronLeft,
   CreditCard,
   Menu,
-  PackagePlus,
   Search,
   ShoppingBag,
-  User,
   X,
 } from "lucide-react";
 import { formatPrice } from "@/lib/catalog-utils";
 import { useStore } from "@/lib/store";
-import { useAuthSession } from "@/lib/auth-session";
 
 export function Header() {
-  const { user } = useAuthSession();
   const { count, categories, products } = useStore();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -102,37 +98,6 @@ export function Header() {
             </form>
 
             <div className="flex shrink-0 items-center gap-1.5">
-              <Link
-                to="/account"
-                className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
-              >
-                <User className="size-4" />
-                {user ? "حساب کاربری" : "ورود | ثبت‌نام"}
-              </Link>
-              <Link
-                to="/order-request"
-                className="hidden items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-bold text-foreground hover:border-brand lg:flex"
-              >
-                <PackagePlus className="size-4" />
-                محصول سفارشی
-              </Link>
-
-              <Link
-                to="/account"
-                aria-label={user ? "حساب کاربری" : "ورود | ثبت‌نام"}
-                className="hidden items-center gap-1 rounded-xl border border-border px-2 py-2 text-[11px] font-bold text-foreground hover:border-brand md:flex lg:hidden"
-              >
-                <User className="size-4" />
-                {user ? "حساب" : "ورود"}
-              </Link>
-              <Link
-                to="/order-request"
-                aria-label="محصول سفارشی"
-                className="hidden items-center gap-1 rounded-xl border border-border px-2 py-2 text-[11px] font-bold text-foreground hover:border-brand md:flex lg:hidden"
-              >
-                <PackagePlus className="size-4" />
-                سفارشی
-              </Link>
               <Link
                 to="/cart"
                 aria-label="سبد خرید"
@@ -235,14 +200,6 @@ export function Header() {
               <span className="rounded-md bg-emerald px-1.5 py-0.5 text-[10px] text-emerald-foreground">
                  ۴ تا ۲۴ قسط
               </span>
-            </Link>
-            <Link
-              to="/order-request"
-              onClick={() => setMobileMenu(false)}
-              className="mb-3 flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-extrabold"
-            >
-              <PackagePlus className="size-4" />
-              محصول سفارشی
             </Link>
             <ul className="space-y-3">
               {categories.map((c) => (

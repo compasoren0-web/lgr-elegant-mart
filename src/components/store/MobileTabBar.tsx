@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Grid2x2, Heart, Home, ShoppingBag, User } from "lucide-react";
+import { Grid2x2, Heart, Home, ShoppingBag } from "lucide-react";
 import { useStore } from "@/lib/store";
 
 export function MobileTabBar() {
@@ -15,7 +15,7 @@ export function MobileTabBar() {
       aria-label="ناوبری موبایل"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      <div className="grid grid-cols-5 py-2 text-[11px] font-bold">
+      <div className="grid grid-cols-4 py-2 text-[11px] font-bold">
         <Link to="/" className={base} activeOptions={{ exact: true }} activeProps={active}>
           <Home className="size-5" />
           خانه
@@ -43,10 +43,6 @@ export function MobileTabBar() {
             )}
           </span>
           علاقه‌مندی
-        </Link>
-        <Link to="/account" className={base} activeProps={active}>
-          <User className="size-5" />
-          حساب من
         </Link>
       </div>
     </nav>

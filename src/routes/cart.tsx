@@ -1,9 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { absUrl } from "@/lib/seo";
 import { Trash2 } from "lucide-react";
-import { toast } from "sonner";
 import { formatPrice } from "@/lib/catalog-utils";
 import { useStore } from "@/lib/store";
 
@@ -13,11 +10,13 @@ export const Route = createFileRoute("/cart")({
       { title: "سبد خرید | گروه لشگری" },
       {
         name: "description",
-        content:
-          "بررسی سبد خرید و تکمیل سفارش با پرداخت امن از طریق درگاه‌های زرین‌پال، آیدی‌پی و نکست‌پی.",
+        content: "بررسی سبد خرید و مشاهده مبلغ کالاهای انتخاب‌شده.",
       },
       { property: "og:title", content: "سبد خرید | گروه لشگری" },
-      { property: "og:description", content: "تکمیل سفارش و پرداخت امن در فروشگاه گروه لشگری." },
+      {
+        property: "og:description",
+        content: "مشاهده و مدیریت کالاهای انتخاب‌شده در فروشگاه گروه لشگری.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absUrl("/cart") },
       { name: "robots", content: "noindex" },
@@ -27,50 +26,13 @@ export const Route = createFileRoute("/cart")({
   component: CartPage,
 });
 
-const gateways = ["زرین‌پال", "آیدی‌پی", "نکست‌پی"];
-
 function CartPage() {
   const { lines, setQty, remove, total, clear } = useStore();
-  const [shippingConfig, setShippingConfig] = useState({ fee: 49_000, freeThreshold: 500_000 });
-  useEffect(() => {
-    let active = true;
-    (supabase as any).rpc("get_public_store_settings").then(({ data, error }: any) => {
-      if (!active || error || !data) return;
-      const config = data;
-      setShippingConfig({
-        fee: Math.max(0, Number(config.shipping_fee_toman ?? 49_000)),
-        freeThreshold: Math.max(0, Number(config.free_shipping_threshold_toman ?? 500_000)),
-      });
-    });
-    return () => { active = false; };
-  }, []);
-  const shipping = total === 0 || (shippingConfig.freeThreshold > 0 && total >= shippingConfig.freeThreshold)
-    ? 0
-    : shippingConfig.fee;
-  const [contactBusy, setContactBusy] = useState(false);
 
-  async function requestSellerContact() {
-    if (contactBusy || lines.length === 0) return;
-    setContactBusy(true);
-    try {
-      const { data: authData, error: authError } = await supabase.auth.getUser();
-      if (authError || !authData.user) {
-        toast.error("برای ثبت درخواست تماس، ابتدا وارد حساب کاربری خود شوید.");
-        window.location.assign("/account");
-        return;
-      }
-      const items = lines.map(({ product, qty }) => ({ slug: product.slug, quantity: qty }));
-      const { data, error } = await (supabase as any).rpc("create_contact_order", { p_items: items });
-      if (error) throw error;
-      clear();
-      toast.success(`درخواست شما با شماره ${data?.order_number ?? ""} ثبت شد. فروشنده برای هماهنگی با شما تماس می‌گیرد.`);
-    } catch (error) {
-      console.error("[Contact order]", error);
-      toast.error(error instanceof Error ? error.message : "ثبت درخواست تماس ناموفق بود. دوباره تلاش کنید.");
-    } finally {
-      setContactBusy(false);
-    }
-  }
+  const shippingFee = 49_000;
+  const freeShippingThreshold = 500_000;
+  const shipping =
+    total === 0 || total >= freeShippingThreshold ? 0 : shippingFee;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
@@ -78,7 +40,9 @@ function CartPage() {
 
       {lines.length === 0 ? (
         <div className="rounded-3xl border border-border bg-card p-10 text-center">
-          <p className="text-sm text-muted-foreground">سبد خرید شما خالی است.</p>
+          <p className="text-sm text-muted-foreground">
+            سبد خرید شما خالی است.
+          </p>
           <Link
             to="/categories"
             className="mt-4 inline-block rounded-xl bg-brand px-5 py-3 text-sm font-bold text-brand-foreground"
@@ -106,6 +70,7 @@ function CartPage() {
                     className="size-full object-cover"
                   />
                 </Link>
+
                 <div className="min-w-0">
                   <Link
                     to="/product/$slug"
@@ -114,9 +79,11 @@ function CartPage() {
                   >
                     {product.title}
                   </Link>
+
                   <p className="num mt-1 text-sm font-extrabold">
                     {formatPrice(product.price * qty)} تومان
                   </p>
+
                   <div className="mt-2 flex items-center gap-3">
                     <div className="flex items-center gap-2 rounded-xl bg-secondary px-2 py-1">
                       <button
@@ -127,7 +94,11 @@ function CartPage() {
                       >
                         −
                       </button>
-                      <span className="num text-sm font-bold">{qty.toLocaleString("fa-IR")}</span>
+
+                      <span className="num text-sm font-bold">
+                        {qty.toLocaleString("fa-IR")}
+                      </span>
+
                       <button
                         type="button"
                         aria-label="افزایش"
@@ -137,6 +108,7 @@ function CartPage() {
                         +
                       </button>
                     </div>
+
                     <button
                       type="button"
                       onClick={() => remove(product.slug)}
@@ -149,6 +121,7 @@ function CartPage() {
                 </div>
               </li>
             ))}
+
             <li>
               <button
                 type="button"
@@ -161,51 +134,34 @@ function CartPage() {
           </ul>
 
           <aside className="h-fit rounded-3xl border border-border bg-card p-4 lg:sticky lg:top-40">
-            <p className="mb-3 text-sm font-bold">خلاصه سفارش</p>
+            <p className="mb-3 text-sm font-bold">خلاصه سبد خرید</p>
+
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">مبلغ کالاها</dt>
-                <dd className="num font-bold">{formatPrice(total)}</dd>
+                <dd className="num font-bold">
+                  {formatPrice(total)} تومان
+                </dd>
               </div>
+
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">هزینه ارسال</dt>
                 <dd className="num font-bold text-emerald">
-                  {shipping === 0 ? "رایگان" : formatPrice(shipping)}
+                  {shipping === 0 ? "رایگان" : `${formatPrice(shipping)} تومان`}
                 </dd>
               </div>
+
               <div className="flex justify-between border-t border-border pt-2">
-                <dt className="font-bold">مبلغ قابل پرداخت</dt>
-                <dd className="num text-base font-black">{formatPrice(total + shipping)} تومان</dd>
+                <dt className="font-bold">مبلغ کل</dt>
+                <dd className="num text-base font-black">
+                  {formatPrice(total + shipping)} تومان
+                </dd>
               </div>
             </dl>
-            <button
-              type="button"
-              onClick={() => toast.success("اتصال به درگاه پرداخت در مرحله بعد فعال می‌شود")}
-              className="mt-4 w-full rounded-xl bg-orange py-3.5 text-sm font-bold text-orange-foreground"
-            >
-              تکمیل خرید و پرداخت
-            </button>
-            <button
-              type="button"
-              onClick={() => void requestSellerContact()}
-              disabled={contactBusy || lines.length === 0}
-              className="mt-2 w-full rounded-xl border border-brand bg-card py-3.5 text-sm font-bold text-brand transition-colors hover:bg-brand/5 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {contactBusy ? "در حال ثبت درخواست…" : "تماس با فروشنده"}
-            </button>
-            <p className="mt-2 text-center text-xs text-muted-foreground">
-              ثبت درخواست تماس فقط برای کاربران واردشده امکان‌پذیر است.
+
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              امکان ثبت سفارش و پرداخت آنلاین در حال حاضر فعال نیست.
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {gateways.map((g) => (
-                <span
-                  key={g}
-                  className="rounded-full bg-secondary px-3 py-1 text-[11px] text-muted-foreground"
-                >
-                  {g}
-                </span>
-              ))}
-            </div>
           </aside>
         </div>
       )}

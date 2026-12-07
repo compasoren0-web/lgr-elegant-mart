@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { StoreProvider } from "@/lib/store";
-import { AuthSessionProvider } from "@/lib/auth-session";
 import { SITE_URL } from "@/lib/seo";
 import { Header } from "../components/store/Header";
 import { Footer } from "../components/store/Footer";
@@ -169,7 +168,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthSessionProvider>
       <StoreProvider>
         <div className="flex min-h-screen flex-col">
           <Header />
@@ -182,7 +180,6 @@ function RootComponent() {
         </div>
         <Toaster position="top-center" />
       </StoreProvider>
-      </AuthSessionProvider>
     </QueryClientProvider>
   );
 }
