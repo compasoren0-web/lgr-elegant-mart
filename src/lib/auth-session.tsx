@@ -11,6 +11,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const queryClient = useQueryClient();
+
   useEffect(() => {
     let active = true;
     let revision = 0;
@@ -18,7 +19,9 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
       revision++;
       setUser(session?.user ?? null);
       setLoading(false);
+
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
+
       // Defer queries outside the auth callback's internal lock.
       queueMicrotask(() => {
         if (!active) return;
@@ -27,14 +30,27 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
         void router.invalidate();
       });
     });
+
     const initialRevision = revision;
-    void supabase.auth.getUser().then(({ data }) => {
-      if (!active || revision !== initialRevision) return;
-      setUser(data.user);
-      setLoading(false);
-    });
-    return () => { active = false; data.subscription.unsubscribe(); };
+    void supabase.auth.getUser()
+      .then(({ data: result }) => {
+        if (!active || revision !== initialRevision) return;
+        setUser(result.user);
+        setLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (!active || revision !== initialRevision) return;
+        console.error("[Auth] Initial session lookup failed", error);
+        setUser(null);
+        setLoading(false);
+      });
+
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
   }, [router, queryClient]);
+
   return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
 }
 
