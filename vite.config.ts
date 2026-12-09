@@ -17,3 +17,5 @@ export default defineConfig({
     tsconfigPaths(),
   ],
 });
+
+// SakuCloud native runtime: verified public-registry dependency resolution.
