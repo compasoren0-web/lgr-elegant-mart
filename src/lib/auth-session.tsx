@@ -12,6 +12,11 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   useEffect(() => {
+    if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+      setLoading(false);
+      return;
+    }
+
     let active = true;
     let revision = 0;
     const { data } = supabase.auth.onAuthStateChange((event, session) => {

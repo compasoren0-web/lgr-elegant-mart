@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - sakoo-cloud-native-runtime
+      - fix/sakoo-postgres-catalog
     paths:
       - "package.json"
       - "bun.lock"
@@ -22,7 +23,7 @@ jobs:
       - name: Checkout migration branch
         uses: actions/checkout@v4
         with:
-          ref: sakoo-cloud-native-runtime
+          ref: ${{ github.ref_name }}
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
