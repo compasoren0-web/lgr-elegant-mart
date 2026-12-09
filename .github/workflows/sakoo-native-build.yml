@@ -27,8 +27,15 @@ jobs:
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Resolve dependencies from the public npm registry
-        run: bun install --registry https://registry.npmjs.org
+      - name: Verify the lockfile uses public npm registry URLs
+        run: |
+          if grep -q 'europe-west1-npm.pkg.dev/lovable-core-prod' bun.lock; then
+            echo 'Private Lovable registry URL found in bun.lock' >&2
+            exit 1
+          fi
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile --registry https://registry.npmjs.org
 
       - name: Commit regenerated lockfile
         run: |
