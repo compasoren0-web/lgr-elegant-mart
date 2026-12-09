@@ -14,10 +14,11 @@ export const getPublicCatalog = createServerFn({ method: "GET" }).handler(async 
       `,
       db`
         SELECT id, category_id, slug, sku, name, brand, description, specs,
-               price_rial, compare_at_price_rial, stock, is_published, created_at
+               price_rial, compare_at_price_rial, stock, is_published,
+               is_featured, is_best_seller, is_new_arrival, display_order, created_at
         FROM products
         WHERE is_published = true
-        ORDER BY created_at DESC, id ASC
+        ORDER BY display_order ASC, created_at DESC, id ASC
       `,
       db`
         SELECT id, product_id, url, alt, sort_order
