@@ -6,6 +6,13 @@ import { supabase } from './client'
 // the browser never attaches the bearer token to serverFn RPCs.
 export const attachSupabaseAuth = createMiddleware({ type: 'function' }).client(
   async ({ next }) => {
+    // Public server functions (for example, the PostgreSQL storefront catalog)
+    // must remain usable when the deployment has no Supabase configuration.
+    // Protected functions still enforce authentication in their server middleware.
+    if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+      return next()
+    }
+
     const { data } = await supabase.auth.getSession()
     const token = data.session?.access_token
     return next({

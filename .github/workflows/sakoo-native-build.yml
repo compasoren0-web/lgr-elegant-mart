@@ -5,6 +5,7 @@ on:
     branches:
       - sakoo-cloud-native-runtime
       - fix/sakoo-postgres-catalog
+      - fix/optional-supabase-global-middleware
     paths:
       - "package.json"
       - "bun.lock"
